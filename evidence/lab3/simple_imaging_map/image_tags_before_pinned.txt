@@ -1,0 +1,5 @@
+simple_app-x64-workstation-dgpu-linux-amd64:1.0
+moby/buildkit:buildx-stable-1
+iris-api:v1
+kindest/node:<none>
+nvidia/cuda:12.4.1-base-ubuntu22.04

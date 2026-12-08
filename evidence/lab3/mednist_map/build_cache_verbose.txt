@@ -1,0 +1,632 @@
+ID:           2fos1kxlcw2w1890zzoq8gwnz
+Parents:
+ - qqyj9ri2db99jpiw935f19eey
+Created at:   2026-12-08 09:33:19.380807646 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         4.128kB
+Description:  [release 12/20] WORKDIR /var/holoscan
+Usage count:  3
+Last used:    7 minutes ago
+Type:         regular
+
+ID:           2v1w4yrrv6v5ormemue4vvech
+Parents:
+ - d7iy8px8q7s02mhdzht8wpkma
+Created at:   2026-12-08 09:33:18.806759785 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         4.128kB
+Description:  [release  8/20] WORKDIR /var/holoscan
+Usage count:  11
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           hxv3atq4f6uzsxb90k3ptouc1
+Created at:   2026-12-08 09:26:41.542322524 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         8.192kB
+Description:  local source for context
+Usage count:  1
+Last used:    34 minutes ago
+Type:         source.local
+
+ID:           j9oyiciocssjs9ht6v4z4h7s9
+Created at:   2026-12-08 09:51:25.112244657 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         8.192kB
+Description:  local source for context
+Usage count:  1
+Last used:    7 minutes ago
+Type:         source.local
+
+ID:           xnznqt9qm6pa7o0x47mtm3fka
+Created at:   2026-12-08 09:36:43.415148517 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         8.192kB
+Description:  local source for context
+Usage count:  1
+Last used:    32 minutes ago
+Type:         source.local
+
+ID:           881gd4c7s19hlukdo9l9fcea0
+Created at:   2026-12-08 09:36:41.953923746 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         12.29kB
+Description:  local source for dockerfile
+Usage count:  1
+Last used:    32 minutes ago
+Type:         source.local
+
+ID:           ibtqkc7imwpohubpd579aa2f7
+Parents:
+ - 2fos1kxlcw2w1890zzoq8gwnz
+Created at:   2026-12-08 09:51:27.984722999 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         12.29kB
+Description:  [release 13/21] COPY ./pip/requirements.txt /tmp/requirements.txt
+Usage count:  1
+Last used:    7 minutes ago
+Type:         regular
+
+ID:           lxegpc8jy2ci6acm9dqvs1ikj
+Created at:   2026-12-08 09:26:39.161409689 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         12.29kB
+Description:  local source for dockerfile
+Usage count:  1
+Last used:    34 minutes ago
+Type:         source.local
+
+ID:           vahmc1xennkne0dx289buz2b2
+Created at:   2026-12-08 09:51:23.417143548 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         12.29kB
+Description:  local source for dockerfile
+Usage count:  1
+Last used:    7 minutes ago
+Type:         source.local
+
+ID:           vqy0rlfq7f4xfovqpfrq2w02e
+Parents:
+ - 2fos1kxlcw2w1890zzoq8gwnz
+Created at:   2026-12-08 09:33:19.485281996 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         12.48kB
+Description:  [release 13/20] COPY ./pip/requirements.txt /tmp/requirements.txt
+Usage count:  1
+Last used:    34 minutes ago
+Type:         regular
+
+ID:           7i6drfh11b3vpg5h28w99ja27
+Parents:
+ - 2fos1kxlcw2w1890zzoq8gwnz
+Created at:   2026-12-08 09:36:46.012095468 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         12.55kB
+Description:  [release 13/20] COPY ./pip/requirements.txt /tmp/requirements.txt
+Usage count:  1
+Last used:    32 minutes ago
+Type:         regular
+
+ID:           bdubqxqvurx94fwkpix2g04yr
+Parents:
+ - w5tvqhxmt6clggazrvmcxt0nf
+Created at:   2026-12-08 09:26:43.101657328 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         16.57kB
+Description:  pulled from nvcr.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+Usage count:  27
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           xxvej2evj1lznglm8modjo9oa
+Parents:
+ - gbeoymhearmj7bblef3xo7yyj
+Created at:   2026-12-08 09:26:43.370841596 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         17.91kB
+Description:  pulled from nvcr.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+Usage count:  27
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           exnv1kqqwvb9zfh99w5z381le
+Parents:
+ - vp9duib7gm0he6k7zczpa5wex
+Created at:   2026-12-08 09:34:30.787771958 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         20.77kB
+Description:  [release 19/20] COPY ./map/pkg.json /etc/holoscan/pkg.json
+Usage count:  1
+Last used:    34 minutes ago
+Type:         regular
+
+ID:           ul6dpcf2w8mwed0wgsp0pj1au
+Parents:
+ - ijucud0j9tq46gclzd4935rze
+Created at:   2026-12-08 09:38:10.397036244 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         20.77kB
+Description:  [release 19/20] COPY ./map/pkg.json /etc/holoscan/pkg.json
+Usage count:  1
+Last used:    32 minutes ago
+Type:         regular
+
+ID:           3znfak6b0ocjwmubk1l7kr5w1
+Parents:
+ - s5msrfqocsh5dilpozzq5zg9c
+Created at:   2026-12-08 09:34:30.524218882 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         20.97kB
+Description:  [release 17/20] COPY ./map/app.json /etc/holoscan/app.json
+Usage count:  1
+Last used:    34 minutes ago
+Type:         regular
+
+ID:           ycc3xk9rs3xgzvvnc52dg6aqv
+Parents:
+ - 2qg3cbla051a7ddulzp3r72gi
+Created at:   2026-12-08 09:38:08.537668871 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         20.97kB
+Description:  [release 17/20] COPY ./map/app.json /etc/holoscan/app.json
+Usage count:  1
+Last used:    32 minutes ago
+Type:         regular
+
+ID:           ijucud0j9tq46gclzd4935rze
+Parents:
+ - ycc3xk9rs3xgzvvnc52dg6aqv
+Created at:   2026-12-08 09:38:08.650189574 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         21.17kB
+Description:  [release 18/20] COPY ./app.config /var/holoscan/app.yaml
+Usage count:  1
+Last used:    32 minutes ago
+Type:         regular
+
+ID:           vp9duib7gm0he6k7zczpa5wex
+Parents:
+ - 3znfak6b0ocjwmubk1l7kr5w1
+Created at:   2026-12-08 09:34:30.650535429 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         21.17kB
+Description:  [release 18/20] COPY ./app.config /var/holoscan/app.yaml
+Usage count:  1
+Last used:    34 minutes ago
+Type:         regular
+
+ID:           qqyj9ri2db99jpiw935f19eey
+Parents:
+ - m2tjkx0viwyrmdymdpujptm73
+Created at:   2026-12-08 09:33:19.261564183 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         24.77kB
+Description:  mount / from exec /bin/sh -c rm -rf /usr/lib/python3.12/EXTERNALLY-MANAGED
+Usage count:  5
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           d7iy8px8q7s02mhdzht8wpkma
+Parents:
+ - nctctw477wit1rb7pgm56u1j6
+Created at:   2026-12-08 09:33:18.696815066 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         28.83kB
+Description:  mount / from exec /bin/sh -c chown -R holoscan /var/holoscan &&     chown -R holoscan /var/holoscan/input &&     chown -R holoscan /var/holoscan/output
+Usage count:  13
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           1olk66pxo6vt8zovi0scn40d5
+Parents:
+ - uh3pd47s1gsomcbyue29mlirb
+Created at:   2026-12-08 09:33:18.23645024 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         29.29kB
+Description:  mount / from exec /bin/sh -c groupadd -f -g $GID $UNAME
+Usage count:  17
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           3wa5i4qaels57qd9q1j9c0ro3
+Parents:
+ - bdubqxqvurx94fwkpix2g04yr
+Created at:   2026-12-08 09:26:43.147858404 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         31.46kB
+Description:  pulled from nvcr.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+Usage count:  27
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           k1t0t69ajiaj90h2d6zua1g4s
+Parents:
+ - 2v1w4yrrv6v5ormemue4vvech
+Created at:   2026-12-08 09:33:18.911157946 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         36.38kB
+Description:  [release  9/20] COPY ./tools /var/holoscan/tools
+Usage count:  9
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           m2tjkx0viwyrmdymdpujptm73
+Parents:
+ - k1t0t69ajiaj90h2d6zua1g4s
+Created at:   2026-12-08 09:33:19.099876572 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         40.47kB
+Description:  mount / from exec /bin/sh -c chmod +x /var/holoscan/tools
+Usage count:  7
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           vp1uh4kp79tu1wpn5dqffd1o9
+Parents:
+ - 5q6qcpgqnuthv4rj2caiejb4x
+Created at:   2026-12-08 09:32:41.575957544 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         41.16kB
+Description:  mount / from exec /bin/sh -c mkdir -p /etc/holoscan/         && mkdir -p /opt/holoscan/         && mkdir -p /var/holoscan         && mkdir -p /opt/holoscan/app         && mkdir -p /var/holoscan/input         && mkdir -p /var/holoscan/output
+Usage count:  25
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           gbeoymhearmj7bblef3xo7yyj
+Parents:
+ - oyl1euay2hp68pnv3xobuu7jo
+Created at:   2026-12-08 09:26:43.29832982 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         46.74kB
+Description:  pulled from nvcr.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+Usage count:  27
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           nctctw477wit1rb7pgm56u1j6
+Parents:
+ - 1olk66pxo6vt8zovi0scn40d5
+Created at:   2026-12-08 09:33:18.524937712 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         68.91kB
+Description:  mount / from exec /bin/sh -c useradd -rm -d /home/$UNAME -s /bin/bash -g $GID -G sudo -u $UID $UNAME
+Usage count:  15
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           uh3pd47s1gsomcbyue29mlirb
+Parents:
+ - ytx6xh0cbb0g18orj8hvkeae8
+Created at:   2026-12-08 09:33:18.004954939 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         75.03kB
+Description:  mount / from exec /bin/sh -c if id "ubuntu" >/dev/null 2>&1; then touch /var/mail/ubuntu && chown ubuntu /var/mail/ubuntu && userdel -r ubuntu; fi
+Usage count:  19
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           naz20ogpn42tm0dotndwm0wnh
+Created at:   2026-12-08 09:26:42.921894067 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         254kB
+Description:  local source for context
+Usage count:  1
+Last used:    34 minutes ago
+Type:         source.local
+
+ID:           w3qguzzm26w8hja01je5t7jyk
+Created at:   2026-12-08 09:36:44.748052005 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         254kB
+Description:  local source for context
+Usage count:  1
+Last used:    32 minutes ago
+Type:         source.local
+
+ID:           oyl1euay2hp68pnv3xobuu7jo
+Parents:
+ - 6vvpt28x7y0k6103v0fclb7va
+Created at:   2026-12-08 09:26:43.251625897 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         325.9kB
+Description:  pulled from nvcr.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+Usage count:  27
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           aula8qyzbkvlll2n7bsikla28
+Parents:
+ - exnv1kqqwvb9zfh99w5z381le
+Created at:   2026-12-08 09:34:30.920228949 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         382.1kB
+Description:  [release 20/20] COPY ./app /opt/holoscan/app
+Usage count:  1
+Last used:    34 minutes ago
+Type:         regular
+
+ID:           q0mrlou7eimm38d1doedsb0dl
+Parents:
+ - ul6dpcf2w8mwed0wgsp0pj1au
+Created at:   2026-12-08 09:38:10.506733968 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         382.2kB
+Description:  [release 20/20] COPY ./app /opt/holoscan/app
+Usage count:  1
+Last used:    32 minutes ago
+Type:         regular
+
+ID:           5q6qcpgqnuthv4rj2caiejb4x
+Parents:
+ - xxvej2evj1lznglm8modjo9oa
+Created at:   2026-12-08 09:32:41.366714849 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         10.08MB
+Description:  mount / from exec /bin/sh -c apt-get update     && apt-get install -y --no-install-recommends --no-install-suggests         curl         jq     && rm -rf /var/lib/apt/lists/*
+Usage count:  27
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           we38miwt4lk1btt44b6zzxvex
+Parents:
+ - ibtqkc7imwpohubpd579aa2f7
+Created at:   2026-12-08 09:51:30.611804363 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         16.51MB
+Description:  mount / from exec /bin/sh -c pip install --upgrade pip
+Usage count:  1
+Last used:    7 minutes ago
+Type:         regular
+
+ID:           t30xb2qdzyaaiyzo6o1vdv9b3
+Parents:
+ - 7i6drfh11b3vpg5h28w99ja27
+Created at:   2026-12-08 09:36:48.557857988 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         22.37MB
+Description:  mount / from exec /bin/sh -c pip install --upgrade pip
+Usage count:  1
+Last used:    32 minutes ago
+Type:         regular
+
+ID:           6elv6r6xvdz7v1aw413j8aosp
+Parents:
+ - vqy0rlfq7f4xfovqpfrq2w02e
+Created at:   2026-12-08 09:33:21.760021851 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         22.37MB
+Description:  mount / from exec /bin/sh -c pip install --upgrade pip
+Usage count:  1
+Last used:    34 minutes ago
+Type:         regular
+
+ID:           gew5lk91hyjztvloxr1jl8z0l
+Parents:
+ - phhoscuxdss8t6k6jka4rym2o
+Created at:   2026-12-08 09:26:42.9027603 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         25.5MB
+Description:  pulled from nvcr.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+Usage count:  27
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           7yyzqjbyx6fi6thxg6ocsfwju
+Created at:   2026-12-08 09:51:26.434356013 +0000 UTC
+Mutable:      true
+Reclaimable:  true
+Shared:       false
+Size:         28.65MB
+Description:  local source for context
+Usage count:  1
+Last used:    7 minutes ago
+Type:         source.local
+
+ID:           ytx6xh0cbb0g18orj8hvkeae8
+Parents:
+ - dpskosqgd0gy7hc05d2d1fs3z
+Created at:   2026-12-08 09:33:17.619366934 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         89.44MB
+Description:  mount / from exec /bin/sh -c apt update     && apt-get install -y --no-install-recommends --no-install-suggests         python3-minimal=${PYTHON_VERSION}         libpython3-stdlib=${PYTHON_VERSION}         python3=${PYTHON_VERSION}         python3-venv=${PYTHON_VERSION}         python3-pip=${PYTHON_PIP_VERSION}     && rm -rf /var/lib/apt/lists/*
+Usage count:  21
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           dpskosqgd0gy7hc05d2d1fs3z
+Parents:
+ - vp1uh4kp79tu1wpn5dqffd1o9
+Created at:   2026-12-08 09:33:00.779394807 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         103.1MB
+Description:  mount / from exec /bin/sh -c rm -f /etc/apt/sources.list.d/cuda*.list     && curl -OL https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb     && dpkg -i cuda-keyring_1.1-1_all.deb     && rm -f cuda-keyring_1.1-1_all.deb     && apt-get update
+Usage count:  23
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           phhoscuxdss8t6k6jka4rym2o
+Created at:   2026-12-08 09:26:42.848862542 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         117.4MB
+Description:  pulled from nvcr.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+Usage count:  27
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           w5tvqhxmt6clggazrvmcxt0nf
+Parents:
+ - gew5lk91hyjztvloxr1jl8z0l
+Created at:   2026-12-08 09:26:43.02136845 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         267.9MB
+Description:  pulled from nvcr.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+Usage count:  27
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           2qg3cbla051a7ddulzp3r72gi
+Parents:
+ - zjmkhqh8beb4xfexd4lp2pas9
+Created at:   2026-12-08 09:38:08.411771333 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         337.2MB
+Description:  mount / from exec /bin/sh -c pip install monai-deploy-app-sdk==3.5.0
+Usage count:  1
+Last used:    32 minutes ago
+Type:         regular
+
+ID:           dbprubbwypa838smfuq1udsv7
+Parents:
+ - 6elv6r6xvdz7v1aw413j8aosp
+Created at:   2026-12-08 09:33:44.284033376 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         389.3MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir --user -r /tmp/requirements.txt
+Usage count:  1
+Last used:    34 minutes ago
+Type:         regular
+
+ID:           zjmkhqh8beb4xfexd4lp2pas9
+Parents:
+ - t30xb2qdzyaaiyzo6o1vdv9b3
+Created at:   2026-12-08 09:37:47.879177428 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         920.7MB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir --user -r /tmp/requirements.txt
+Usage count:  1
+Last used:    32 minutes ago
+Type:         regular
+
+ID:           s5msrfqocsh5dilpozzq5zg9c
+Parents:
+ - dbprubbwypa838smfuq1udsv7
+Created at:   2026-12-08 09:34:30.335810638 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         1.164GB
+Description:  mount / from exec /bin/sh -c pip install monai-deploy-app-sdk==3.5.0
+Usage count:  1
+Last used:    34 minutes ago
+Type:         regular
+
+ID:           6vvpt28x7y0k6103v0fclb7va
+Parents:
+ - 3wa5i4qaels57qd9q1j9c0ro3
+Created at:   2026-12-08 09:26:43.198348693 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         5.168GB
+Description:  pulled from nvcr.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+Usage count:  27
+Last used:    19 minutes ago
+Type:         regular
+
+ID:           c06aozyf4x6lx2kkv62d7pa82
+Parents:
+ - we38miwt4lk1btt44b6zzxvex
+Created at:   2026-12-08 10:03:30.656780379 +0000 UTC
+Mutable:      false
+Reclaimable:  true
+Shared:       false
+Size:         7.81GB
+Description:  mount / from exec /bin/sh -c pip install --no-cache-dir --user -r /tmp/requirements.txt
+Usage count:  1
+Last used:    7 minutes ago
+Type:         regular
+
+Reclaimable:	16.5GB
+Total:		16.5GB

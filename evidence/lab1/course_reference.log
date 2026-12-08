@@ -1,0 +1,137 @@
+PDF: 20261201_MONAI_Deploy.pdf SHA-256: 1f3ecbb64da849b1f0aba86d37fa7d35e579e5a01cb3f00f6b48006d7afbbf72
+Temporary PDF reader metadata: https://pypi.org/pypi/pypdf/5.9.0/json
+Reader wheel URL: https://files.pythonhosted.org/packages/48/d9/6cff57c80a6963e7dd183bf09e9f21604a77716644b1e580e97b259f7612/pypdf-5.9.0-py3-none-any.whl
+PDF pages: 31
+Reader loaded from the temporary wheel without installing it.
+
+PDF page 17
+04  LAB 1 · SIMPLE IMAGING
+Lab 1｜修改並擴充
+比較原始版本與修改後版本。
+｜MONAI Deploy · SDK 3.5.0 教學基準 19
+讀程式
+找出 app.py 的
+compose()
+確認每個 port 的資料型別
+修改
+調整濾波順序或參數
+例如 Median filter kernel
+擴充
+新增可接收 Image 的
+Operator
+例如 intensity clipping
+Checkpoint 2：Git diff 顯示實質修改，且修改後仍可執行。
+
+PDF page 18
+04  LAB 1 · SIMPLE IMAGING
+Lab 1｜結果與自我檢查
+請保存兩組結果，並回答下列問題。
+｜MONAI Deploy · SDK 3.5.0 教學基準 20
+檢查項目 應提供的證據
+Baseline 原始 app 輸出、原始 commit
+Modified 修改後輸出及 Git diff
+Interface 一張 port mapping 或資料流圖
+Question 若換成 AI inference，哪些 Operators 可以保留？
+本 Lab 評估的是重用與擴充能力，不是濾波演算法的優劣。
+
+PDF page 19
+05  LAB 2 · AI INFERENCE
+Lab 2｜MedNIST 預訓練分類
+25 分鐘：將既有模型整合到可部署 Application。
+｜MONAI Deploy · SDK 3.5.0 教學基準 21
+LoadPILOperator
+JPEG → Image
+ClassifierOperator
+Transform + TorchScript
+Result
+JSON / result_text
+六類資料
+AbdomenCT、BreastMRI、CXR、ChestCT、
+Hand、HeadCT
+注意
+教學用影像類型分類，不是疾病診斷模型。
+不重新訓練模型；重點是前處理、模型載入、I/O 及可重現性。
+
+PDF page 20
+05  LAB 2 · AI INFERENCE
+Lab 2｜本地推論
+｜MONAI Deploy · SDK 3.5.0 教學基準 22
+APP=examples/apps/mednist_classifier_monaideploy
+export HOLOSCAN_INPUT_PATH=./input/sample.jpeg
+export HOLOSCAN_MODEL_PATH=./classifier.zip
+export HOLOSCAN_OUTPUT_PATH=./out_lab2
+python "$APP/mednist_classifier_monaideploy.py"
+cat out_lab2/output.json
+閱讀重點
+先確認模型路徑。
+使用單張測試影像。
+確認 JSON 結果。
+若 input 是資料夾，官方
+loader 可能只取第一張。
+Checkpoint 3：本地程式成功讀取既有模型並輸出 JSON。
+
+Course slide numbers are the footer numbers. In this copy, footer slides 17–20 correspond to PDF pages 15–18.
+
+PDF page 15
+04  LAB 1 · SIMPLE IMAGING
+Lab 1｜Simple Imaging App
+25 分鐘：先排除 AI 模型，專注於 Operator 與資料流。
+｜MONAI Deploy · SDK 3.5.0 教學基準 17
+SobelOperator
+讀檔、邊緣偵測
+MedianOperator
+中值濾波
+GaussianOperator
+平滑、輸出檔案
+Input
+Path（測試影像）
+Output
+影像檔案；觀察各階段差異
+官方範例已有 Gaussian；任務改為調整流程或新增第四個 Operator。
+
+PDF page 16
+04  LAB 1 · SIMPLE IMAGING
+Lab 1｜執行官方範例
+從 repository 根目錄操作。
+｜MONAI Deploy · SDK 3.5.0 教學基準 18
+APP=examples/apps/simple_imaging_app
+export HOLOSCAN_INPUT_PATH="$APP/input"
+export HOLOSCAN_OUTPUT_PATH=./out_lab1
+python "$APP/app.py"
+ls -lh out_lab1
+閱讀重點
+查看 input 資料夾。
+執行原始程式。
+檢查結果檔案。
+保留原始輸出。
+Checkpoint 1：能執行未修改的 app，並找出產生的影像。
+
+PDF page 17
+04  LAB 1 · SIMPLE IMAGING
+Lab 1｜修改並擴充
+比較原始版本與修改後版本。
+｜MONAI Deploy · SDK 3.5.0 教學基準 19
+讀程式
+找出 app.py 的
+compose()
+確認每個 port 的資料型別
+修改
+調整濾波順序或參數
+例如 Median filter kernel
+擴充
+新增可接收 Image 的
+Operator
+例如 intensity clipping
+Checkpoint 2：Git diff 顯示實質修改，且修改後仍可執行。
+
+PDF page 18
+04  LAB 1 · SIMPLE IMAGING
+Lab 1｜結果與自我檢查
+請保存兩組結果，並回答下列問題。
+｜MONAI Deploy · SDK 3.5.0 教學基準 20
+檢查項目 應提供的證據
+Baseline 原始 app 輸出、原始 commit
+Modified 修改後輸出及 Git diff
+Interface 一張 port mapping 或資料流圖
+Question 若換成 AI inference，哪些 Operators 可以保留？
+本 Lab 評估的是重用與擴充能力，不是濾波演算法的優劣。

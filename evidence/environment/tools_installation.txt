@@ -1,0 +1,17 @@
+========== DATE ==========
+Tue Dec  8 15:01:02 CST 2026
+========== NVM ==========
+0.40.3
+========== NODE.JS ==========
+v22.23.5
+10.9.9
+========== CODEX ==========
+codex-cli 0.174.0
+========== PYTHON VENV ==========
+/home/nicole819021/projects/monai-deploy-labs/.venv/bin/python
+Python 3.12.3
+pip 26.3 from /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/pip (python 3.12)
+========== DPKG AUDIT ==========
+========== APT TIMERS ==========
+active
+active

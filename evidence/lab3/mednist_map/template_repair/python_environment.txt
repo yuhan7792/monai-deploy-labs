@@ -1,0 +1,58 @@
+16:ARG GPU_TYPE=dgpu
+17:ARG LIBTORCH_VERSION=2.8.0
+18:ARG LIBTORCH_VISION_VERSION="0.23.0"
+23:ENV DEBIAN_FRONTEND=noninteractive
+57:ARG GPU_TYPE
+58:ARG ONNX_RUNTIME_VERSION=1.22.1
+75:ENV DEBIAN_FRONTEND=noninteractive
+76:ENV TERM=xterm-256color
+78:ARG GPU_TYPE
+79:ARG UNAME
+80:ARG UID
+81:ARG GID
+82:ARG LIBTORCH_VERSION
+83:ARG LIBTORCH_VISION_VERSION
+102:ENV HOLOSCAN_INPUT_PATH={{ full_input_path }}
+103:ENV HOLOSCAN_OUTPUT_PATH={{ full_output_path }}
+104:ENV HOLOSCAN_WORKDIR={{ working_dir }}
+105:ENV HOLOSCAN_APPLICATION={{ app_dir }}
+106:ENV HOLOSCAN_TIMEOUT={{ timeout }}
+107:ENV HOLOSCAN_MODEL_PATH={{ models_dir }}
+108:ENV HOLOSCAN_DOCS_PATH={{ docs_dir }}
+109:ENV HOLOSCAN_CONFIG_PATH={{ config_file_path }}
+110:ENV HOLOSCAN_APP_MANIFEST_PATH={{ app_json }}
+111:ENV HOLOSCAN_PKG_MANIFEST_PATH={{ pkg_json }}
+112:ENV HOLOSCAN_LOGS_PATH={{ logs_dir }}
+113:ENV HOLOSCAN_VERSION={{ holoscan_sdk_version }}
+157:ENV PYTHON_VERSION=3.12.3-*
+158:ENV PYTHON_PIP_VERSION=24.0+dfsg-*
+159:ENV LIBTORCH=/opt/libtorch
+160:ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${LIBTORCH}
+164:        python3-minimal=${PYTHON_VERSION} \
+165:        libpython3-stdlib=${PYTHON_VERSION} \
+166:        python3=${PYTHON_VERSION} \
+167:        python3-venv=${PYTHON_VERSION} \
+168:        python3-pip=${PYTHON_PIP_VERSION} \
+169:        python3-dev \
+180:RUN rm -rf /usr/lib/python3.12/EXTERNALLY-MANAGED \
+189:    python3 -m pip install --break-system-packages --force-reinstall torch==${PYTORCH_WHEEL_VERSION} torchvision==${LIBTORCH_VISION_VERSION} torchaudio --index-url $INDEX_URL; \
+190:    if ! find /usr/local/lib/python3.12/dist-packages/torch -name libtorch_cuda.so | grep -q .; then \
+195:RUN echo $(python3 -c "import torch; print(torch.__path__[0])")/lib > /etc/ld.so.conf.d/libtorch.conf \
+205:ENV ONNX_RUNTIME=/opt/onnxruntime
+206:ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${ONNX_RUNTIME}
+239:ENV PYTHON_VERSION=3.12.3-*
+240:ENV PYTHON_PIP_VERSION=24.0+dfsg-*
+244:        python3-minimal=${PYTHON_VERSION} \
+245:        libpython3-stdlib=${PYTHON_VERSION} \
+246:        python3=${PYTHON_VERSION} \
+247:        python3-venv=${PYTHON_VERSION} \
+248:        python3-pip=${PYTHON_PIP_VERSION} \
+253:# Requires python3-dev on aarch64
+257:        python3-dev \
+265:ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/nvidia/holoscan/lib
+322:RUN rm -rf /usr/lib/python3.12/EXTERNALLY-MANAGED
+327:USER $UNAME
+329:ENV PATH=/home/${UNAME}/.local/bin:/opt/nvidia/holoscan/bin:$PATH
+330:ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/${UNAME}/.local/lib/python3.12/site-packages/holoscan/lib
+386:ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:{{ additional_lib_paths }}:{{ lib_dir }}
+390:ENV PYTHONPATH=$PYTHONPATH:{{ additional_lib_paths }}:{{ lib_dir }}

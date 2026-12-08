@@ -1,0 +1,14 @@
+{
+  "path": "assets/mednist/input/AbdomenCT_007000.jpeg",
+  "bytes": 858,
+  "sha256": "6d51b4c697cd3d44e2fbfb0cc8122c47541cad1eb9bf4d96115c33671857eae3",
+  "format": "JPEG",
+  "size": [
+    64,
+    64
+  ],
+  "mode": "L",
+  "documented_sample_class": "AbdomenCT",
+  "label_basis": "Official ZIP sample filename and the SDK 3.5.0 tutorial (no separate annotation file)."
+}
+JPEG verify and decode: PASS

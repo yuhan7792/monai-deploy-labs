@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+set -euo pipefail
+evidence=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+project=$(cd -- "$evidence/../../.." && pwd -P)
+repo="$project/experiments/lab2/refactored-mednist"
+upstream="$project/upstream/monai-deploy-app-sdk"
+source "$project/.venv/bin/activate"
+ulimit -c 0
+ulimit -S -s 32768
+export PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR="$project/.cache/matplotlib"
+export LD_LIBRARY_PATH="$project/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export HOLOSCAN_INPUT_PATH="$project/assets/mednist/input/AbdomenCT_007000.jpeg"
+export HOLOSCAN_MODEL_PATH="$project/assets/mednist/model/classifier.zip"
+cd "$project"
+sha256sum -c --quiet "$evidence/baseline_preservation.sha256"
+printf '%s  %s\n' cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319 "$HOLOSCAN_MODEL_PATH"     6d51b4c697cd3d44e2fbfb0cc8122c47541cad1eb9bf4d96115c33671857eae3 "$HOLOSCAN_INPUT_PATH" | sha256sum -c
+cd "$repo"
+test -z "$(git --no-optional-locks status --porcelain=v1)"
+test "$(git rev-parse '3.5.0^{commit}')" = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+git diff --binary --no-ext-diff 3.5.0 HEAD | cmp - "$evidence/refactored_git_diff.patch"
+APP=examples/apps/mednist_classifier_monaideploy/refactored_mednist.py
+
+run_case() {
+    local run="$evidence/$1" threshold="$2" status
+    shift 2
+    local args=("$@")
+    mkdir "$run"
+    export HOLOSCAN_OUTPUT_PATH="$run"
+    local TIMEFORMAT='Wall clock: %3R seconds | User CPU: %3U seconds | System CPU: %3S seconds'
+    {
+        date -Is
+        printf 'Working directory: %s\nExpected threshold: %s\n' "$PWD" "$threshold"
+        printf 'HOLOSCAN_INPUT_PATH=%s\nHOLOSCAN_MODEL_PATH=%s\nHOLOSCAN_OUTPUT_PATH=%s\n'           "$HOLOSCAN_INPUT_PATH" "$HOLOSCAN_MODEL_PATH" "$HOLOSCAN_OUTPUT_PATH"
+        printf '$ '; printf '%q ' "${args[@]}" python -u -X faulthandler "$APP"; printf '\n'
+    } | tee "$run/execution.log"
+    if { time "${args[@]}" python -u -X faulthandler "$APP" >"$run/stdout.log" 2>"$run/stderr.log"; } 2>"$run/timing.txt"; then
+        status=0
+    else
+        status=$?
+    fi
+    {
+        printf 'Finished: %s\nExit Code: %s\n' "$(date -Is)" "$status"
+        cat "$run/timing.txt"
+        printf '\n--- stdout ---\n'; cat "$run/stdout.log"
+        printf '\n--- stderr ---\n'; cat "$run/stderr.log"
+    } | tee -a "$run/execution.log"
+    if [ "$status" -eq 135 ] || rg -qi 'Bus error|Input/output error|No space left on device|Errno 5\]|Errno 28\]' "$run"/{stdout,stderr}.log "$run/timing.txt"; then
+        echo 'STOP: Bus error or storage failure' | tee -a "$run/execution.log"
+        return 135
+    fi
+    if [ "$status" -ne 0 ]; then return "$status"; fi
+    {
+        for operator in LoaderOperator InferenceOperator ConfidenceCheckOperator ResultWriterOperator; do
+            test "$(rg -c "^OPERATOR_COMPLETED $operator$" "$run/stdout.log")" -eq 1
+        done
+        test -s "$run/output.json"
+        printf '\n--- output.json ---\n'
+        cat "$run/output.json"
+    } | tee -a "$run/execution.log"
+}
+
+run_case threshold_080 0.8 env -u MEDNIST_CONFIDENCE_THRESHOLD
+run_case threshold_010 0.1 env MEDNIST_CONFIDENCE_THRESHOLD=0.1
+cd "$project"
+sha256sum -c --quiet "$evidence/baseline_preservation.sha256"
+git -C "$upstream" diff --exit-code HEAD

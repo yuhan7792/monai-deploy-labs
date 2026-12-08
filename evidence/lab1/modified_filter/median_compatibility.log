@@ -1,0 +1,16 @@
+Python: /home/nicole819021/projects/monai-deploy-labs/.venv/bin/python
+Versions: {'scikit-image': '0.26.0', 'scipy': '1.17.1', 'numpy': '1.26.4'}
+Median source: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/skimage/filters/_median.py
+Median signature: (image, footprint=None, out=None, mode='nearest', cval=0.0, behavior='ndimage')
+SSIM signature: (im1, im2, *, win_size=None, gradient=False, data_range=None, channel_axis=None, gaussian_weights=False, full=False, **kwargs)
+Installed Median default path:
+    if footprint is None:
+        footprint = ndi.generate_binary_structure(image.ndim, image.ndim)
+    return ndi.median_filter(
+        image, footprint=footprint, output=out, mode=mode, cval=cval
+    )
+
+Input after Sobel: shape=(512, 416, 3), dtype=float64
+Implicit default matches explicit (3, 3, 3) footprint with 27 true entries.
+Candidate (5, 5, 3) with 75 true entries accepted.
+Output shape and dtype: (512, 416, 3) float64

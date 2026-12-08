@@ -1,0 +1,11 @@
+Mounted on                                            Avail
+/home/nicole819021/projects/monai-deploy-labs 1004486729728
+/mnt/c                                          63698321408
+/mnt/d                                         460304093184
+2026-12-08T17:29:45+08:00
+2026-12-08T17:37:50+08:00
+$ df -B1 . /mnt/c /mnt/d
+Filesystem         1B-blocks         Used     Available Use% Mounted on
+/dev/sdf       1081101176832  24372686848 1001736134656   3% /home/nicole819021/projects/monai-deploy-labs
+C:\             482532986880 435210592256   47322394624  91% /mnt/c
+D:\            1000186310656 539882217472  460304093184  54% /mnt/d

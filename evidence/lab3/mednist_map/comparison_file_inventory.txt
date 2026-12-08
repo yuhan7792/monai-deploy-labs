@@ -1,0 +1,6 @@
+========== LOCAL BASELINE OUTPUT ==========
+-rw-r--r-- 1 nicole819021 nicole819021 1.5K Dec  8 17:07 /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output/1.2.826.0.1.3680043.8.498.98290780752383428247226205072065232318.dcm
+-rw-r--r-- 1 nicole819021 nicole819021 11 Dec  8 17:07 /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output/output.json
+========== MAP OUTPUT ==========
+-rw-r--r-- 1 nicole819021 nicole819021 11 Dec  8 18:44 /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/mednist_map/runner_output_retry/output.json
+-rw-r--r-- 1 nicole819021 nicole819021 1.5K Dec  8 18:44 /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/mednist_map/runner_output_retry/1.2.826.0.1.3680043.8.498.44432287265251541335780674047071125787.dcm

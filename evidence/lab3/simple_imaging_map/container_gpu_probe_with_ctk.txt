@@ -1,0 +1,5 @@
+2026-12-08T17:40:56+08:00
+$ docker run --rm --pull=never --gpus all --entrypoint nvidia-smi simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310 --query-gpu=name,driver_version,memory.total --format=csv
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4060 Laptop GPU, 592.00, 8188 MiB
+Exit Code: 0

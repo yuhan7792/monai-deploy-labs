@@ -1,0 +1,36 @@
++ date -Is
+2026-12-08T16:24:51+08:00
++ ls -l /dev/dxg
+crw-rw-rw- 1 root root 10, 258 Dec  8 15:58 /dev/dxg
++ timeout 15 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4060 Laptop GPU, 592.00, 8188 MiB
++ echo 'nvidia-smi Exit Code: 0'
+nvidia-smi Exit Code: 0
++ check_cuda 'CUDA availability' 'import torch; available = torch.cuda.is_available(); print("torch", torch.__version__, "CUDA", torch.version.cuda, "available", available); assert available'
++ local 'label=CUDA availability'
++ local 'code=import torch; available = torch.cuda.is_available(); print("torch", torch.__version__, "CUDA", torch.version.cuda, "available", available); assert available'
++ timeout 30 .venv/bin/python -X faulthandler -c 'import torch; available = torch.cuda.is_available(); print("torch", torch.__version__, "CUDA", torch.version.cuda, "available", available); assert available'
+torch 2.8.0+cu128 CUDA 12.8 available True
++ local status=0
++ echo 'CUDA availability Exit Code: 0'
+CUDA availability Exit Code: 0
++ '[' 0 -eq 135 ']'
++ check_cuda 'GPU name' 'import torch; print(torch.cuda.get_device_name(0)); assert torch.cuda.get_device_name(0)'
++ local 'label=GPU name'
++ local 'code=import torch; print(torch.cuda.get_device_name(0)); assert torch.cuda.get_device_name(0)'
++ timeout 30 .venv/bin/python -X faulthandler -c 'import torch; print(torch.cuda.get_device_name(0)); assert torch.cuda.get_device_name(0)'
+NVIDIA GeForce RTX 4060 Laptop GPU
++ local status=0
++ echo 'GPU name Exit Code: 0'
+GPU name Exit Code: 0
++ '[' 0 -eq 135 ']'
++ check_cuda 'CUDA tensor operation' 'import torch; x = torch.tensor([1., 2., 3.], device="cuda:0"); y = x + torch.tensor([4., 5., 6.], device="cuda:0"); torch.cuda.synchronize(); print(y); assert y.is_cuda and y.tolist() == [5., 7., 9.]'
++ local 'label=CUDA tensor operation'
++ local 'code=import torch; x = torch.tensor([1., 2., 3.], device="cuda:0"); y = x + torch.tensor([4., 5., 6.], device="cuda:0"); torch.cuda.synchronize(); print(y); assert y.is_cuda and y.tolist() == [5., 7., 9.]'
++ timeout 30 .venv/bin/python -X faulthandler -c 'import torch; x = torch.tensor([1., 2., 3.], device="cuda:0"); y = x + torch.tensor([4., 5., 6.], device="cuda:0"); torch.cuda.synchronize(); print(y); assert y.is_cuda and y.tolist() == [5., 7., 9.]'
+tensor([5., 7., 9.], device='cuda:0')
++ local status=0
++ echo 'CUDA tensor operation Exit Code: 0'
+CUDA tensor operation Exit Code: 0
++ '[' 0 -eq 135 ']'

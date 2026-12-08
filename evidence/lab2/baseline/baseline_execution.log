@@ -1,0 +1,60 @@
++ command -v python
+/home/nicole819021/projects/monai-deploy-labs/.venv/bin/python
++ python -V
+Python 3.12.3
++ python -c 'import torch; assert torch.cuda.is_available(); print("PyTorch", torch.__version__, torch.version.cuda, torch.cuda.device_count(), torch.cuda.get_device_name(0))'
+PyTorch 2.8.0+cu128 12.8 1 NVIDIA GeForce RTX 4060 Laptop GPU
++ printf 'APP=%s\nHOLOSCAN_INPUT_PATH=%s\nHOLOSCAN_MODEL_PATH=%s\nHOLOSCAN_OUTPUT_PATH=%s\n' examples/apps/mednist_classifier_monaideploy /home/nicole819021/projects/monai-deploy-labs/assets/mednist/input/AbdomenCT_007000.jpeg /home/nicole819021/projects/monai-deploy-labs/assets/mednist/model/classifier.zip /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output
+APP=examples/apps/mednist_classifier_monaideploy
+HOLOSCAN_INPUT_PATH=/home/nicole819021/projects/monai-deploy-labs/assets/mednist/input/AbdomenCT_007000.jpeg
+HOLOSCAN_MODEL_PATH=/home/nicole819021/projects/monai-deploy-labs/assets/mednist/model/classifier.zip
+HOLOSCAN_OUTPUT_PATH=/home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output
++ printf 'LD_LIBRARY_PATH=%s\n' /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
+LD_LIBRARY_PATH=/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
++ set +x
+
+$ LAB2_OPERATOR_EVENTS=<evidence>/operator_events.jsonl PYTHONPATH=<evidence>/observer python "examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py"
+Started: 2026-12-08T17:07:22+08:00
+Finished: 2026-12-08T17:07:30+08:00
+Exit Code: 0
+Wall clock: 8.144 seconds | User CPU: 5.328 seconds | System CPU: 4.312 seconds
+
+--- stdout ---
+AbdomenCT
+
+--- stderr ---
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[info] [fragment.cpp:1186] Loading extensions from configs...
+[2026-12-08 17:07:25,992] [INFO] (root) - Parsed args: Namespace(log_level=None, input=None, output=None, model=None, workdir=None, triton_server_netloc=None, argv=['examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py'])
+[2026-12-08 17:07:25,997] [INFO] (root) - AppContext object: AppContext(input_path=/home/nicole819021/projects/monai-deploy-labs/assets/mednist/input/AbdomenCT_007000.jpeg, output_path=/home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output, model_path=/home/nicole819021/projects/monai-deploy-labs/assets/mednist/model/classifier.zip, workdir=), triton_server_netloc=
+[info] [gxf_executor.cpp:400] Creating context
+[info] [gxf_executor.cpp:2427] Activating Graph...
+[info] [gxf_executor.cpp:2607] Running Graph...
+[info] [gxf_executor.cpp:2609] Waiting for completion...
+[info] [greedy_scheduler.cpp:191] Scheduling 3 entities
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/data/meta_tensor.py:117: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  return torch.as_tensor(x, *args, **_kwargs).as_subclass(cls)
+[2026-12-08 17:07:29,547] [INFO] (root) - Finished writing DICOM instance to file /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output/1.2.826.0.1.3680043.8.498.98290780752383428247226205072065232318.dcm
+[2026-12-08 17:07:29,548] [INFO] (monai.deploy.operators.dicom_text_sr_writer_operator.DICOMTextSRWriterOperator) - DICOM SOP instance saved in /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output/1.2.826.0.1.3680043.8.498.98290780752383428247226205072065232318.dcm
+[info] [greedy_scheduler.cpp:405] Scheduler stopped: Some entities are waiting for execution, but there are no periodic or async entities to get out of the deadlock.
+[info] [greedy_scheduler.cpp:435] Scheduler finished.
+[info] [gxf_executor.cpp:2616] Deactivating Graph...
+[info] [gxf_executor.cpp:2625] Graph execution finished.
+[info] [gxf_executor.cpp:435] Destroying context
++ find /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output -maxdepth 1 -type f -printf '%f (%s bytes)\n'
++ sort
+1.2.826.0.1.3680043.8.498.98290780752383428247226205072065232318.dcm (1452 bytes)
+output.json (11 bytes)
++ cat /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output/output.json
+"AbdomenCT"+ printf '\n'
+
++ mkdir /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/input
++ cp -a /home/nicole819021/projects/monai-deploy-labs/assets/mednist/input/AbdomenCT_007000.jpeg /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/input/
++ cp -a /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output/output.json /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/baseline_output.json
++ cmp /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output/output.json /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/baseline_output.json
++ cat /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/operator_events.jsonl
+{"operator_type": "LoadPILOperator", "name": "pil_loader_op"}
+{"operator_type": "MedNISTClassifierOperator", "name": "classifier_op", "input_tensor": {"shape": [1, 1, 64, 64], "dtype": "torch.float32", "device": "cuda:0"}, "output_tensor": {"shape": [1, 6], "dtype": "torch.float32", "device": "cuda:0"}}
+{"operator_type": "DICOMTextSRWriterOperator", "name": "unnamed_operator_1"}
++ set +x

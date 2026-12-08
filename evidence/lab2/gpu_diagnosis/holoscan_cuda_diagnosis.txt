@@ -1,0 +1,58 @@
++ ldconfig -p
++ rg 'libcuda|libcudart'
+	libcudadebugger.so.1 (libc6,x86-64) => /usr/lib/wsl/lib/libcudadebugger.so.1
+	libcuda.so.1 (libc6,x86-64) => /usr/lib/wsl/lib/libcuda.so.1
++ ls -l .venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12 /usr/lib/wsl/lib/libcuda.so /usr/lib/wsl/lib/libcuda.so.1 /usr/lib/wsl/lib/libdxcore.so
+-rw-r--r-- 1 nicole819021 nicole819021 728800 Dec  8 15:36 .venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+-r-xr-xr-x 4 nobody       nogroup      175360 May 28  2026 /usr/lib/wsl/lib/libcuda.so
+-r-xr-xr-x 4 nobody       nogroup      175360 May 28  2026 /usr/lib/wsl/lib/libcuda.so.1
+-r-xr-xr-x 1 nobody       nogroup      942048 Mar 31  2024 /usr/lib/wsl/lib/libdxcore.so
++ readelf -d .venv/lib/python3.12/site-packages/holoscan/lib/libgxf_cuda.so
++ rg 'NEEDED|RPATH|RUNPATH'
+ 0x0000000000000001 (NEEDED)             Shared library: [libgxf_std.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcudart.so.12]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgxf_core.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgxf_logger.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN:$ORIGIN/../core:$ORIGIN/../std]
++ rg -n 'failed with.*\(35\)|support for CPU data only|mapped:|cudaRuntimeGetVersion|cudaGetDeviceCount status|cuDriverGetVersion status' evidence/lab2/gpu_diagnosis/gpu_environment.txt evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:45:mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:46:mapped: /usr/lib/wsl/drivers/nvam.inf_amd64_6c98bb76a18a5f20/libcuda.so.1.1
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:47:mapped: /usr/lib/wsl/lib/libcuda.so.1
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:48:mapped: /usr/lib/wsl/lib/libdxcore.so
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:61:mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/lib/libgxf_cuda.so
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:62:mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:63:mapped: /usr/lib/wsl/drivers/nvam.inf_amd64_6c98bb76a18a5f20/libcuda.so.1.1
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:64:mapped: /usr/lib/wsl/lib/libcuda.so.1
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:65:mapped: /usr/lib/wsl/lib/libdxcore.so
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:71:mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/lib/libgxf_cuda.so
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:72:mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:73:mapped: /usr/lib/wsl/drivers/nvam.inf_amd64_6c98bb76a18a5f20/libcuda.so.1.1
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:74:mapped: /usr/lib/wsl/lib/libcuda.so.1
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:75:mapped: /usr/lib/wsl/lib/libdxcore.so
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:80:cuDriverGetVersion status=0 version=13010
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:82:mapped: /usr/lib/wsl/drivers/nvam.inf_amd64_6c98bb76a18a5f20/libcuda.so.1.1
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:83:mapped: /usr/lib/wsl/lib/libcuda.so.1
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:84:mapped: /usr/lib/wsl/lib/libdxcore.so
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:88:cudaRuntimeGetVersion status=0 version=12080
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:89:cudaGetDeviceCount status=0 count=1
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:91:mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:92:mapped: /usr/lib/wsl/drivers/nvam.inf_amd64_6c98bb76a18a5f20/libcuda.so.1.1
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:93:mapped: /usr/lib/wsl/lib/libcuda.so.1
+evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log:94:mapped: /usr/lib/wsl/lib/libdxcore.so
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:41:[warning] [gxf_cuda.cpp:45] CUDA Runtime call cudaGetDeviceCount(&gpu_count) in line 45 of file /workspace/holoscan-sdk/src/core/gxf/gxf_cuda.cpp failed with 'CUDA driver version is insufficient for CUDA runtime version' (35).
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:42:[warning] [gxf_cuda.cpp:45] Initializing CudaObjectHandler with support for CPU data only
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:48:mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/lib/libgxf_cuda.so
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:49:mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:50:mapped: /usr/lib/wsl/lib/libcuda.so.1
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:56:mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/lib/libgxf_cuda.so
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:57:mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:58:mapped: /usr/lib/wsl/lib/libcuda.so.1
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:63:cuDriverGetVersion status=100 version=-1
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:65:mapped: /usr/lib/wsl/lib/libcuda.so.1
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:69:cudaRuntimeGetVersion status=0 version=12080
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:70:cudaGetDeviceCount status=35 count=-1
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:72:mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+evidence/lab2/gpu_diagnosis/gpu_environment.txt:73:mapped: /usr/lib/wsl/lib/libcuda.so.1

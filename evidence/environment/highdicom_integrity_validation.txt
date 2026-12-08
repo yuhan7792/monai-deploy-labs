@@ -1,0 +1,24 @@
+
+$ .venv/bin/python evidence/environment/final_repair_audit.py targets highdicom --wheel .cache/monai-wheels/highdicom-0.29.1-py3-none-any.whl
+FAIL highdicom==0.29.1 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/highdicom/_standard/module_attribute_map.json
+installed size=16777216 SHA-256=02715850eab83198a13991c91f2f37a9c6f33b0b1f16ce7550df39d7099b1743
+expected  size=22657586 SHA-256=9026a2f2037e868396bf74c55fef77183a7a69979b83e4cd3cc2b425e87f8fa6
+Exit Code: 1
+
+$ .venv/bin/python evidence/environment/final_repair_audit.py targets highdicom --wheel .cache/monai-wheels/highdicom-0.29.1-py3-none-any.whl
+PASS highdicom==0.29.1 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/highdicom/_standard/module_attribute_map.json
+installed size=22657586 SHA-256=9026a2f2037e868396bf74c55fef77183a7a69979b83e4cd3cc2b425e87f8fa6
+expected  size=22657586 SHA-256=9026a2f2037e868396bf74c55fef77183a7a69979b83e4cd3cc2b425e87f8fa6
+Exit Code: 0
+
+$ timeout 40 .venv/bin/python -X faulthandler -c import\ highdicom\;\ print\(highdicom.__version__\,\ highdicom.__file__\)
+0.29.1 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/highdicom/__init__.py
+Exit Code: 0
+
+$ timeout 40 .venv/bin/python -X faulthandler -c import\ json\;\ from\ importlib.metadata\ import\ distribution\;\ f=distribution\(\"highdicom\"\).locate_file\(\"highdicom/_standard/module_attribute_map.json\"\)\;\ d=json.loads\(f.read_bytes\(\)\)\;\ assert\ d\;\ print\(f\,\ \"type\"\,\ type\(d\).__name__\,\ \"entries\"\,\ len\(d\)\,\ \"bytes\"\,\ f.stat\(\).st_size\)
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/highdicom/_standard/module_attribute_map.json type dict entries 436 bytes 22657586
+Exit Code: 0
+
+$ .venv/bin/python -m pip check
+No broken requirements found.
+Exit Code: 0

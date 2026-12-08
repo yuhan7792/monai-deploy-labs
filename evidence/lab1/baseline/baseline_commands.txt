@@ -1,0 +1,109 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Course command block from footer slide 18, run from the official repository root.
+# APP=examples/apps/simple_imaging_app
+# export HOLOSCAN_INPUT_PATH="$APP/input"
+# export HOLOSCAN_OUTPUT_PATH=./out_lab1
+# python "$APP/app.py"
+# ls -lh out_lab1
+
+evidence_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+project=$(cd -- "$evidence_dir/../../.." && pwd -P)
+repo="$project/upstream/monai-deploy-app-sdk"
+expected=b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+
+# Session environment from the validated environment records.
+source "$project/.venv/bin/activate"
+ulimit -c 0
+ulimit -S -s 32768
+export PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR="$project/.cache/matplotlib"
+export LD_LIBRARY_PATH="$project/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export PIP_CACHE_DIR="$project/.cache/pip"
+cd "$repo"
+
+APP=examples/apps/simple_imaging_app
+export HOLOSCAN_INPUT_PATH="$APP/input"
+export HOLOSCAN_OUTPUT_PATH=./out_lab1
+
+{
+    set -x
+    date -Is
+    pwd -P
+    git remote get-url origin
+    git rev-parse HEAD 'refs/tags/3.5.0^{commit}'
+    test "$(git rev-parse HEAD)" = "$expected"
+    test "$(git rev-parse 'refs/tags/3.5.0^{commit}')" = "$expected"
+    git --no-optional-locks status --short --untracked-files=all
+    test -z "$(git --no-optional-locks status --porcelain=v1 --untracked-files=all)"
+    git diff --exit-code HEAD -- "$APP"
+    git ls-files "$APP"
+    test -s "$HOLOSCAN_INPUT_PATH/brain_mr_input.jpg"
+    sha256sum "$HOLOSCAN_INPUT_PATH/brain_mr_input.jpg"
+    test ! -e "$HOLOSCAN_OUTPUT_PATH" && test ! -L "$HOLOSCAN_OUTPUT_PATH"
+    test ! -e "$evidence_dir/baseline_stdout.log"
+    test ! -e "$evidence_dir/baseline_stderr.log"
+    test ! -e "$evidence_dir/input"
+    test ! -e "$evidence_dir/output"
+    set +x
+} 2>&1 | tee -a "$evidence_dir/baseline_git_status.txt"
+
+{
+    set -x
+    date -Is
+    df -hP . /mnt/c
+    command -v python
+    python -V
+    python -c 'import pathlib, sys; from importlib.metadata import version; assert pathlib.Path(sys.prefix) == pathlib.Path(sys.argv[1]); print("venv:", sys.prefix); print(*(f"{n}=={version(n)}" for n in ("monai-deploy-app-sdk","holoscan-cu12","scikit-image","numpy","Pillow")), sep="\n")' "$project/.venv"
+    printf 'APP=%s\nHOLOSCAN_INPUT_PATH=%s\nHOLOSCAN_OUTPUT_PATH=%s\n' "$APP" "$HOLOSCAN_INPUT_PATH" "$HOLOSCAN_OUTPUT_PATH"
+    printf 'Stack KiB: %s\nLD_LIBRARY_PATH=%s\nMPLCONFIGDIR=%s\n' "$(ulimit -s)" "$LD_LIBRARY_PATH" "$MPLCONFIGDIR"
+    set +x
+} 2>&1 | tee -a "$evidence_dir/baseline_execution.log"
+
+TIMEFORMAT='Wall clock: %3R seconds | User CPU: %3U seconds | System CPU: %3S seconds'
+printf '\n$ python "%s/app.py"\nStarted: %s\n' "$APP" "$(date -Is)" | tee -a "$evidence_dir/baseline_execution.log"
+if { time python "$APP/app.py" >"$evidence_dir/baseline_stdout.log" 2>"$evidence_dir/baseline_stderr.log"; } 2>"$evidence_dir/baseline_timing.txt"; then
+    status=0
+else
+    status=$?
+fi
+{
+    printf 'Finished: %s\nExit Code: %s\n' "$(date -Is)" "$status"
+    cat "$evidence_dir/baseline_timing.txt"
+    printf '\n--- stdout ---\n'
+    cat "$evidence_dir/baseline_stdout.log"
+    printf '\n--- stderr ---\n'
+    cat "$evidence_dir/baseline_stderr.log"
+} | tee -a "$evidence_dir/baseline_execution.log"
+
+if [ "$status" -eq 135 ] || rg -qi 'Bus error|Input/output error|No space left on device|Errno 5\]|Errno 28\]' "$evidence_dir"/baseline_{stdout,stderr}.log "$evidence_dir/baseline_timing.txt" 2>/dev/null; then
+    printf 'STOP: Bus error or storage failure\n' | tee -a "$evidence_dir/baseline_execution.log"
+    exit 135
+fi
+if [ "$status" -ne 0 ]; then
+    exit "$status"
+fi
+
+{
+    set -x
+    ls -lh out_lab1
+    find out_lab1 -type f -printf '%p (%s bytes)\n' | sort
+    test -s out_lab1/final_output.png
+    mkdir "$evidence_dir/input" "$evidence_dir/output"
+    cp -a "$HOLOSCAN_INPUT_PATH/." "$evidence_dir/input/"
+    cp -a "$HOLOSCAN_OUTPUT_PATH/." "$evidence_dir/output/"
+    cmp "$HOLOSCAN_INPUT_PATH/brain_mr_input.jpg" "$evidence_dir/input/brain_mr_input.jpg"
+    cmp "$HOLOSCAN_OUTPUT_PATH/final_output.png" "$evidence_dir/output/final_output.png"
+    set +x
+} 2>&1 | tee -a "$evidence_dir/baseline_execution.log"
+{
+    set -x
+    date -Is
+    git rev-parse HEAD
+    git --no-optional-locks status --short --untracked-files=all
+    git diff --exit-code HEAD -- "$APP"
+    test -z "$(git --no-optional-locks status --porcelain=v1 -- "$APP")"
+    test -z "$(git --no-optional-locks status --porcelain=v1 --untracked-files=no)"
+    set +x
+} 2>&1 | tee -a "$evidence_dir/baseline_git_status.txt"

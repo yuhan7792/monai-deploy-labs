@@ -1,0 +1,281 @@
+[
+    {
+        "Id": "d373a637429e3af2fcec994b2de47e764fa475d4ac2bc1dbe950918b03fd8156",
+        "Created": "2026-12-08T09:40:52.642891431Z",
+        "Path": "/var/holoscan/tools",
+        "Args": [],
+        "State": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-08T09:40:52.893873299Z",
+            "FinishedAt": "2026-12-08T09:40:55.864058908Z"
+        },
+        "Image": "sha256:8db18e3adbfc3fca9b31cff7d15c0ce226e463c83d1c442aeab8b2467ad11835",
+        "ResolvConfPath": "/var/lib/docker/containers/d373a637429e3af2fcec994b2de47e764fa475d4ac2bc1dbe950918b03fd8156/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/d373a637429e3af2fcec994b2de47e764fa475d4ac2bc1dbe950918b03fd8156/hostname",
+        "HostsPath": "/var/lib/docker/containers/d373a637429e3af2fcec994b2de47e764fa475d4ac2bc1dbe950918b03fd8156/hosts",
+        "LogPath": "",
+        "Name": "/determined_dirac",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input:/var/holoscan/input",
+                "/home/nicole819021/projects/monai-deploy-labs/evidence/lab3/simple_imaging_map/output_with_ctk:/var/holoscan/output"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "local",
+                "Config": {}
+            },
+            "NetworkMode": "host",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": [
+                "CAP_SYS_PTRACE"
+            ],
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": [
+                "44"
+            ],
+            "IpcMode": "host",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": [
+                "label=disable"
+            ],
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "nvidia",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": [
+                {
+                    "Name": "memlock",
+                    "Hard": -1,
+                    "Soft": -1
+                },
+                {
+                    "Name": "stack",
+                    "Hard": 67108864,
+                    "Soft": 67108864
+                }
+            ],
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input",
+                "Destination": "/var/holoscan/input",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            },
+            {
+                "Type": "bind",
+                "Source": "/home/nicole819021/projects/monai-deploy-labs/evidence/lab3/simple_imaging_map/output_with_ctk",
+                "Destination": "/var/holoscan/output",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "docker-desktop",
+            "Domainname": "",
+            "User": "1000:1000",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "NVIDIA_DRIVER_CAPABILITIES=all",
+                "HOLOSCAN_APPLICATION=/opt/holoscan/app",
+                "HOLOSCAN_WORKDIR=/var/holoscan",
+                "HOLOSCAN_CONFIG_PATH=/var/holoscan/app.yaml",
+                "HOLOSCAN_PKG_MANIFEST_PATH=/etc/holoscan/pkg.json",
+                "HOLOSCAN_DOCS_PATH=/opt/holoscan/docs",
+                "HOLOSCAN_LOGS_PATH=/var/holoscan/logs",
+                "HOLOSCAN_ENABLE_HEALTH_CHECK=true",
+                "HOLOSCAN_OUTPUT_PATH=/var/holoscan/output",
+                "HOLOSCAN_MODEL_PATH=/opt/holoscan/models",
+                "NVIDIA_VISIBLE_DEVICES=0",
+                "HOLOSCAN_HOSTING_SERVICE=HOLOSCAN_RUN",
+                "UCX_CM_USE_ALL_DEVICES=n",
+                "HOLOSCAN_INPUT_PATH=/var/holoscan/input",
+                "HOLOSCAN_APP_MANIFEST_PATH=/etc/holoscan/app.json",
+                "PATH=/home/holoscan/.local/bin:/opt/nvidia/holoscan/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NVARCH=x86_64",
+                "NVIDIA_REQUIRE_CUDA=cuda\u003e=12.8 brand=unknown,driver\u003e=470,driver\u003c471 brand=grid,driver\u003e=470,driver\u003c471 brand=tesla,driver\u003e=470,driver\u003c471 brand=nvidia,driver\u003e=470,driver\u003c471 brand=quadro,driver\u003e=470,driver\u003c471 brand=quadrortx,driver\u003e=470,driver\u003c471 brand=nvidiartx,driver\u003e=470,driver\u003c471 brand=vapps,driver\u003e=470,driver\u003c471 brand=vpc,driver\u003e=470,driver\u003c471 brand=vcs,driver\u003e=470,driver\u003c471 brand=vws,driver\u003e=470,driver\u003c471 brand=cloudgaming,driver\u003e=470,driver\u003c471 brand=unknown,driver\u003e=535,driver\u003c536 brand=grid,driver\u003e=535,driver\u003c536 brand=tesla,driver\u003e=535,driver\u003c536 brand=nvidia,driver\u003e=535,driver\u003c536 brand=quadro,driver\u003e=535,driver\u003c536 brand=quadrortx,driver\u003e=535,driver\u003c536 brand=nvidiartx,driver\u003e=535,driver\u003c536 brand=vapps,driver\u003e=535,driver\u003c536 brand=vpc,driver\u003e=535,driver\u003c536 brand=vcs,driver\u003e=535,driver\u003c536 brand=vws,driver\u003e=535,driver\u003c536 brand=cloudgaming,driver\u003e=535,driver\u003c536 brand=unknown,driver\u003e=550,driver\u003c551 brand=grid,driver\u003e=550,driver\u003c551 brand=tesla,driver\u003e=550,driver\u003c551 brand=nvidia,driver\u003e=550,driver\u003c551 brand=quadro,driver\u003e=550,driver\u003c551 brand=quadrortx,driver\u003e=550,driver\u003c551 brand=nvidiartx,driver\u003e=550,driver\u003c551 brand=vapps,driver\u003e=550,driver\u003c551 brand=vpc,driver\u003e=550,driver\u003c551 brand=vcs,driver\u003e=550,driver\u003c551 brand=vws,driver\u003e=550,driver\u003c551 brand=cloudgaming,driver\u003e=550,driver\u003c551 brand=unknown,driver\u003e=560,driver\u003c561 brand=grid,driver\u003e=560,driver\u003c561 brand=tesla,driver\u003e=560,driver\u003c561 brand=nvidia,driver\u003e=560,driver\u003c561 brand=quadro,driver\u003e=560,driver\u003c561 brand=quadrortx,driver\u003e=560,driver\u003c561 brand=nvidiartx,driver\u003e=560,driver\u003c561 brand=vapps,driver\u003e=560,driver\u003c561 brand=vpc,driver\u003e=560,driver\u003c561 brand=vcs,driver\u003e=560,driver\u003c561 brand=vws,driver\u003e=560,driver\u003c561 brand=cloudgaming,driver\u003e=560,driver\u003c561 brand=unknown,driver\u003e=565,driver\u003c566 brand=grid,driver\u003e=565,driver\u003c566 brand=tesla,driver\u003e=565,driver\u003c566 brand=nvidia,driver\u003e=565,driver\u003c566 brand=quadro,driver\u003e=565,driver\u003c566 brand=quadrortx,driver\u003e=565,driver\u003c566 brand=nvidiartx,driver\u003e=565,driver\u003c566 brand=vapps,driver\u003e=565,driver\u003c566 brand=vpc,driver\u003e=565,driver\u003c566 brand=vcs,driver\u003e=565,driver\u003c566 brand=vws,driver\u003e=565,driver\u003c566 brand=cloudgaming,driver\u003e=565,driver\u003c566",
+                "NV_CUDA_CUDART_VERSION=12.8.90-1",
+                "CUDA_VERSION=12.8.1",
+                "LD_LIBRARY_PATH=/usr/local/cuda/lib64:/home/holoscan/.local/lib/python3.12/site-packages/holoscan/lib",
+                "NV_CUDA_LIB_VERSION=12.8.1-1",
+                "NV_NVTX_VERSION=12.8.90-1",
+                "NV_LIBNPP_VERSION=12.3.3.100-1",
+                "NV_LIBNPP_PACKAGE=libnpp-12-8=12.3.3.100-1",
+                "NV_LIBCUSPARSE_VERSION=12.5.8.93-1",
+                "NV_LIBCUBLAS_PACKAGE_NAME=libcublas-12-8",
+                "NV_LIBCUBLAS_VERSION=12.8.4.1-1",
+                "NV_LIBCUBLAS_PACKAGE=libcublas-12-8=12.8.4.1-1",
+                "NV_LIBNCCL_PACKAGE_NAME=libnccl2",
+                "NV_LIBNCCL_PACKAGE_VERSION=2.25.1-1",
+                "NCCL_VERSION=2.25.1-1",
+                "NV_LIBNCCL_PACKAGE=libnccl2=2.25.1-1+cuda12.8",
+                "NVIDIA_PRODUCT_NAME=CUDA",
+                "DEBIAN_FRONTEND=noninteractive",
+                "TERM=xterm-256color",
+                "HOLOSCAN_TIMEOUT=0",
+                "HOLOSCAN_VERSION=3.10.0",
+                "PYTHON_VERSION=3.12.3-*",
+                "PYTHON_PIP_VERSION=24.0+dfsg-*"
+            ],
+            "Cmd": null,
+            "Image": "simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310",
+            "Volumes": null,
+            "WorkingDir": "/var/holoscan",
+            "Entrypoint": [
+                "/var/holoscan/tools"
+            ],
+            "Labels": {
+                "base": "nvcr.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04",
+                "desktop.docker.io/wsl-distro": "Ubuntu",
+                "maintainer": "NVIDIA CORPORATION \u003ccudatools@nvidia.com\u003e",
+                "org.monai.deploy.app-sdk": "3.5.0",
+                "org.nvidia.holoscan": "3.10.0",
+                "org.opencontainers.image.ref.name": "ubuntu",
+                "org.opencontainers.image.title": "MONAI Deploy App Package - Simple Imaging App",
+                "org.opencontainers.image.version": "1.0",
+                "tag": "simple_app:1.0-holoscan310"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "Networks": {
+                "host": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "2f943bb15888be264b7058082dd05fe1494159176383b41f1a4149b4b4fa488d",
+                    "EndpointID": "",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:8db18e3adbfc3fca9b31cff7d15c0ce226e463c83d1c442aeab8b2467ad11835",
+            "size": 5991,
+            "annotations": {
+                "io.containerd.image.name": "docker.io/library/simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310",
+                "org.opencontainers.image.created": "2026-12-08T09:38:29Z",
+                "org.opencontainers.image.ref.name": "1.0-holoscan310"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

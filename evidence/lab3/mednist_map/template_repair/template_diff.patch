@@ -1,0 +1,11 @@
+--- /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/mednist_map/template_repair/Dockerfile-cu12.original.jinja2	2026-12-08 18:14:27.404851032 +0800
++++ /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/mednist_map/template_repair/Dockerfile-cu12.patched.jinja2	2026-12-08 18:15:39.278194681 +0800
+@@ -357,7 +357,7 @@
+ {% else %}
+ 
+ # Install MONAI Deploy from PyPI org
+-RUN pip install monai-deploy-app-sdk=={{ monai_deploy_app_sdk_version }}
++RUN python3 -m pip --version && python3 -m pip install --no-cache-dir --user monai-deploy-app-sdk=={{ monai_deploy_app_sdk_version }} && python3 -m pip check
+ 
+ {% endif %}
+ {% endif %}

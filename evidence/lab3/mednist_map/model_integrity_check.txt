@@ -1,0 +1,5 @@
+========== LOCAL MODEL ==========
+cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319  /home/nicole819021/projects/monai-deploy-labs/assets/mednist/model/classifier.zip
+========== CONTAINER MODEL ==========
+-rw-r--r-- 1 root root 28M Dec  8 10:26 /opt/holoscan/models/classifier/classifier.zip
+cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319  /opt/holoscan/models/classifier/classifier.zip

@@ -1,0 +1,21 @@
+
+$ docker image inspect simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310
+Exit Code: 0 | /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/simple_imaging_map/image_inspect.json
+
+$ docker run --rm simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310 show
+Exit Code: 0 | /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/simple_imaging_map/manifest_show.log
+
+$ docker run --rm --pull=never --entrypoint /bin/cat simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310 /etc/holoscan/app.json
+Exit Code: 0 | /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/simple_imaging_map/manifests/app.json
+
+$ docker run --rm --pull=never --entrypoint /bin/cat simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310 /etc/holoscan/pkg.json
+Exit Code: 0 | /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/simple_imaging_map/manifests/pkg.json
+
+$ docker run --rm --pull=never --entrypoint python3 simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310 -m pip list --format=json
+Exit Code: 0 | /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/simple_imaging_map/container_packages.json
+
+$ docker run --rm --pull=never --entrypoint /bin/sh simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310 -c python3\ -V\;\ cat\ /etc/os-release\;\ printf\ \"CUDA_VERSION=%s\\n\"\ \"\$CUDA_VERSION\"\;\ printf\ \"LD_LIBRARY_PATH=%s\\n\"\ \"\$LD_LIBRARY_PATH\"\;\ ls\ -ld\ /usr/local/cuda\ /opt/holoscan/app\;\ cd\ /opt/holoscan/app\ \&\&\ sha256sum\ __main__.py\ app.py\ app.yaml\ requirements.txt\ sobel_operator.py\ median_operator.py\ gaussian_operator.py\ input/brain_mr_input.jpg
+Exit Code: 0 | /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/simple_imaging_map/container_environment.txt
+
+$ docker run --rm --pull=never --entrypoint python3 simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310 -c from\ importlib.metadata\ import\ version\;\ import\ holoscan\,\ skimage\;\ from\ monai.deploy.core\ import\ Application\;\ print\(Application\)\;\ print\(\*\(f\"\{p\}==\{version\(p\)\}\"\ for\ p\ in\ \(\"monai-deploy-app-sdk\"\,\ \"holoscan-cu12\"\,\ \"numpy\"\,\ \"scikit-image\"\,\ \"setuptools\"\)\)\,\ sep=\"\\n\"\)
+Exit Code: 0 | /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/simple_imaging_map/container_import_check.txt

@@ -1,0 +1,15 @@
++ '[' 0 -ne 0 ']'
++ image=nvidia/cuda:12.4.1-base-ubuntu22.04
++ timeout 15 docker image inspect --format '{{.Id}} {{json .RepoDigests}}' nvidia/cuda:12.4.1-base-ubuntu22.04
+sha256:0f6bfcbf267e65123bcc2287e2153dedfc0f24772fb5ce84afe16ac4b2fada95 ["nvidia/cuda@sha256:0f6bfcbf267e65123bcc2287e2153dedfc0f24772fb5ce84afe16ac4b2fada95"]
++ status=0
++ echo 'Cached CUDA image inspection Exit Code: 0'
+Cached CUDA image inspection Exit Code: 0
++ test 0 -eq 0
++ timeout 45 docker run --rm --pull=never --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4060 Laptop GPU, 592.00, 8188 MiB
++ status=0
++ echo 'Ubuntu Docker GPU passthrough Exit Code: 0'
+Ubuntu Docker GPU passthrough Exit Code: 0
++ exit 0

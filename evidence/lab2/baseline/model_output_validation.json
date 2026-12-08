@@ -1,0 +1,121 @@
+{
+  "official_json": "AbdomenCT",
+  "official_operator_counts": {
+    "LoadPILOperator": 1,
+    "MedNISTClassifierOperator": 1,
+    "DICOMTextSRWriterOperator": 1
+  },
+  "official_classifier_event": {
+    "operator_type": "MedNISTClassifierOperator",
+    "name": "classifier_op",
+    "input_tensor": {
+      "shape": [
+        1,
+        1,
+        64,
+        64
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0"
+    },
+    "output_tensor": {
+      "shape": [
+        1,
+        6
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0"
+    }
+  },
+  "decoded_image": {
+    "shape": [
+      64,
+      64
+    ],
+    "dtype": "uint8"
+  },
+  "post_transform": {
+    "shape": [
+      1,
+      64,
+      64
+    ],
+    "dtype": "torch.float32"
+  },
+  "model_input": {
+    "shape": [
+      1,
+      1,
+      64,
+      64
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "min": 0.0,
+    "max": 1.0
+  },
+  "model_output": {
+    "type": "logits (verified final Linear head with no softmax)",
+    "shape": [
+      1,
+      6
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+  },
+  "model_loading": {
+    "format": "TorchScript via SDK ModelFactory",
+    "in_eval_mode": true,
+    "gradient_context": "torch.no_grad"
+  },
+  "classes": [
+    {
+      "index": 0,
+      "label": "AbdomenCT",
+      "logit": 0.1399252861738205,
+      "probability": 0.19368872818556734
+    },
+    {
+      "index": 1,
+      "label": "BreastMRI",
+      "logit": 0.029880383983254433,
+      "probability": 0.17350518339307933
+    },
+    {
+      "index": 2,
+      "label": "CXR",
+      "logit": -0.07934166491031647,
+      "probability": 0.15555283137298043
+    },
+    {
+      "index": 3,
+      "label": "ChestCT",
+      "logit": -0.13700249791145325,
+      "probability": 0.1468372150416053
+    },
+    {
+      "index": 4,
+      "label": "Hand",
+      "logit": 0.1308049112558365,
+      "probability": 0.19193024556689198
+    },
+    {
+      "index": 5,
+      "label": "HeadCT",
+      "logit": -0.1955593228340149,
+      "probability": 0.13848579643987563
+    }
+  ],
+  "prediction_index": 0,
+  "prediction_label": "AbdomenCT",
+  "confidence": 0.19368872818556734,
+  "probability_sum": 1.0,
+  "finite_scores": true,
+  "baseline_agreement": true,
+  "diagnostic_single_forward_ms": 705.0516839999545,
+  "diagnostic_timing_method": "One forward, no warm-up; excludes model loading and preprocessing; CUDA synchronized before and after.",
+  "dicom_sr": {
+    "filename": "1.2.826.0.1.3680043.8.498.98290780752383428247226205072065232318.dcm",
+    "modality": "SR"
+  }
+}

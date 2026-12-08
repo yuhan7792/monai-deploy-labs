@@ -1,0 +1,8 @@
++ .venv/bin/python -c 'import sys; print(sys.executable,sys.prefix,sys.base_prefix,sep="\n")'
+/home/nicole819021/projects/monai-deploy-labs/.venv/bin/python
+/home/nicole819021/projects/monai-deploy-labs/.venv
+/usr
++ .venv/bin/python -m pip --no-cache-dir check
+No broken requirements found.
+
+SDK、Holoscan、MONAI、PyTorch、CUDA Tensor 和三個 CLI help 檢查待安裝後執行。官方範例檔案待 checkout 後檢查。

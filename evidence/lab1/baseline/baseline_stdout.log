@@ -1,0 +1,6 @@
+Number of times operator sobel_op whose class is defined in sobel_operator called: 1
+Input from: examples/apps/simple_imaging_app/input, whose absolute path: /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input
+Number of times operator median_op whose class is defined in median_operator called: 1
+Number of times operator gaussian_op whose class is defined in gaussian_operator called: 1
+Data type of output: <class 'numpy.ndarray'>, max = 0.3480125635568479
+Data type of output post conversion: <class 'numpy.ndarray'>, max = 88

@@ -1,0 +1,29 @@
+diff --git a/examples/apps/mednist_classifier_monaideploy/requirements.txt b/examples/apps/mednist_classifier_monaideploy/requirements.txt
+index aa0926f..294696e 100644
+--- a/examples/apps/mednist_classifier_monaideploy/requirements.txt
++++ b/examples/apps/mednist_classifier_monaideploy/requirements.txt
+@@ -1,7 +1,18 @@
+-monai>=1.2.0
+-Pillow>=8.4.0
+-pydicom>=2.3.0
+-highdicom>=0.18.2
+-SimpleITK>=2.0.0
+-setuptools>=59.5.0 # for pkg_resources
++# Match the verified Lab 2 environment.
+ 
++monai==1.5.1
++Pillow==13.0.0
++pydicom==3.0.2
++highdicom==0.29.1
++SimpleITK==2.5.8
++setuptools==81.0.0
++numpy==1.26.4
++scipy==1.17.1
++
++# MONAI Deploy SDK 3.5.0 compatible Holoscan stack.
++holoscan-cu12==3.10.0
++holoscan-cli==3.10.0
++
++# PyTorch CUDA 12.8.
++--extra-index-url https://download.pytorch.org/whl/cu128
++torch==2.8.0+cu128

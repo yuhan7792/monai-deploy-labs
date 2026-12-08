@@ -1,0 +1,41 @@
++ .venv/bin/python -u -X faulthandler -
+torch.jit.load(map_location='cpu'): PASS
+Saved training state: True
+Module: DenseNet121
+Model-level forward code:
+ def forward(self,
+    x: Tensor) -> Tensor:
+  features = self.features
+  x0 = (features).forward(x, )
+  class_layers = self.class_layers
+  return (class_layers).forward(x0, )
+
+Output layer forward code: def forward(self,
+    input: Tensor) -> Tensor:
+  relu = self.relu
+  pool = self.pool
+  flatten = self.flatten
+  out = self.out
+  input0 = (relu).forward(input, )
+  input1 = (pool).forward(input0, )
+  input2 = (flatten).forward(input1, )
+  return (out).forward(input2, )
+
+A parameter device: cpu
+Final module: Linear
+def forward(self,
+    input: Tensor) -> Tensor:
+  weight = self.weight
+  bias = self.bias
+  _0 = __torch__.torch.nn.functional.linear(input, weight, bias, )
+  return _0
+
+graph(%self.1 : __torch__.torch.nn.modules.linear.Linear,
+      %input.1 : Tensor):
+  %7 : Function = prim::Constant[name="linear"]()
+  %weight : Tensor = prim::GetAttr[name="weight"](%self.1)
+  %bias : Tensor = prim::GetAttr[name="bias"](%self.1)
+  %8 : Tensor = prim::CallFunction(%7, %input.1, %weight, %bias) # /home/gbae/miniconda3/envs/monai/lib/python3.6/site-packages/torch/nn/modules/linear.py:96:15
+  return (%8)
+
+Output module weight shape: (6, 1024)

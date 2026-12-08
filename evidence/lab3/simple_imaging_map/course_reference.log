@@ -1,0 +1,125 @@
+20261201_MONAI_Deploy.pdf SHA-256: 1f3ecbb64da849b1f0aba86d37fa7d35e579e5a01cb3f00f6b48006d7afbbf72
+
+Slide footer 26, PDF page 24
+06  LAB 3 · PACKAGING
+MAP：把應用程式與環境一起交付
+MONAI Application Package (MAP)是具有規範的容器映像。
+｜MONAI Deploy · SDK 3.5.0 教學基準 26
+App + Model
+原始碼／權重
+Config + deps
+YAML、套件及
+metadata
+Packager
+建立 container 
+image
+MAP Runner
+執行輸入／輸出
+打包前
+Python 本地測試
+打包後
+容器化整合測試
+MAP 使另一個相容環境能執行同一個 AI Application。
+
+Slide footer 27, PDF page 25
+06  LAB 3 · PACKAGING
+模型封裝與應用程式封裝
+不要把 model artifact、Bundle 與 MAP 混為一談。
+｜MONAI Deploy · SDK 3.5.0 教學基準 27
+格式 主要內容 用途
+.pth 權重或 checkpoint 保存訓練成果
+TorchScript / 
+ONNX 序列化模型／運算圖 模型推論與交換
+MONAI Bundle 模型＋設定＋metadata 分享與重現模型流程
+Docker image 程式與依賴環境 一般容器部署
+MAP 容器＋標準化執行與 I/O 規範 部署醫療 AI Application
+
+Slide footer 28, PDF page 26
+06  LAB 3 · PACKAGING
+封裝前的檔案與設定
+以官方 simple_imaging_app 為起點。
+｜MONAI Deploy · SDK 3.5.0 教學基準 28
+程式
+app.py
+__main__.py（資料夾入口）
+Operators
+設定
+app.yaml
+requirements.txt
+I/O 與 resource 配置
+模型與資料
+模型檔（AI App 才需要）
+測試輸入／預期輸出
+版本及授權
+不要把本機絕對路徑、病患資料或憑證寫進 MAP。
+
+Slide footer 29, PDF page 27
+06  LAB 3 · PACKAGING
+Lab 3｜建立 MAP
+20 分鐘：先封裝 Simple Imaging App，AI 版本可稍後完成。
+｜MONAI Deploy · SDK 3.5.0 教學基準 29
+APP=examples/apps/simple_imaging_app
+monai-deploy package "$APP" \
+-c "$APP/app.yaml" \
+-t simple_app:1.0 \
+--platform x86_64 \
+-l DEBUG
+docker images | grep simple_app
+閱讀重點
+-c：設定檔
+-t：tag
+--platform：目標平台
+DEBUG：建置記錄
+Checkpoint 5：docker images 顯示成功建立的映像；記下完整 tag。
+
+Slide footer 30, PDF page 28
+06  LAB 3 · PACKAGING
+Lab 3｜執行 MAP 與檢視 manifest
+使用 docker images 顯示的實際 tag。
+｜MONAI Deploy · SDK 3.5.0 教學基準 30
+TAG=simple_app-x64-workstation-dgpu-linux-amd64:1.0
+APP=examples/apps/simple_imaging_app
+docker run --rm "$TAG" show
+monai-deploy run "$TAG" \
+-i "$APP/input" \
+-o ./out_map
+ls -lh out_map
+閱讀重點
+show：查看 manifest。
+-i：輸入路徑。
+-o：輸出路徑。
+輸出應與本地流程一致。
+Checkpoint 6：確認 MAP 產生結果；比較 local vs MAP。
+
+Slide footer 31, PDF page 29
+06  LAB 3 · PACKAGING
+進階｜將 MedNIST 模型封裝入 MAP
+課後作業：沿用 Lab 2 的模型與設定。
+｜MONAI Deploy · SDK 3.5.0 教學基準 31
+APP=examples/apps/mednist_classifier_monaideploy
+monai-deploy package \
+"$APP/mednist_classifier_monaideploy.py" \
+-c "$APP/app.yaml" \
+-t mednist_app:1.0 \
+--models ./mednist_model/classifier.zip \
+--platform x86_64 -l DEBUG
+閱讀重點
+將模型放在指定路徑。
+確認 requirements 與
+YAML。
+完成後用實際 tag 執行
+Runner。
+作業: 寫一份報告記錄每一步驟做了甚麼, 
+
+Slide footer 32, PDF page 30
+06  LAB 3 · PACKAGING
+Lab 3｜部署驗證與故障定位
+根據錯誤發生階段定位問題。
+｜MONAI Deploy · SDK 3.5.0 教學基準 32
+症狀 檢查方向
+ImportError／CUDA 錯誤 SDK、Holoscan、driver、Python / CUDA 版本
+Build 失敗 base image、網路、requirements、app.yaml
+容器無法使用 GPU NVIDIA Container Toolkit、driver、runtime 權限
+找不到輸入或模型 容器路徑、掛載、--models、I/O contract
+Local / MAP 不一致 模型 checksum、前後處理、版本、設定及 tolerance
+先確認本地 app 正常，再處理容器與部署環境。

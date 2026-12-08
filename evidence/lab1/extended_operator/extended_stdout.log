@@ -1,0 +1,8 @@
+Number of times operator sobel_op whose class is defined in sobel_operator called: 1
+Input from: examples/apps/simple_imaging_app/input, whose absolute path: /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator/examples/apps/simple_imaging_app/input
+Number of times operator median_op whose class is defined in median_operator called: 1
+Number of times operator intensity_clipping_op whose class is defined in intensity_clipping_operator called: 1
+Clipping statistics: {"lower": 0.0, "upper": 0.11370576795407478, "shape": [512, 416, 3], "dtype": "float64", "before": {"min": 0.0, "max": 0.27578717739905306, "mean": 0.030615827969901314, "std_population": 0.036350658527932754}, "after": {"min": 0.0, "max": 0.11370576795407478, "mean": 0.029159396856157198, "std_population": 0.03168090443007123}, "total_channel_elements": 638976, "below_lower": 0, "above_upper": 31935, "clipped_channel_elements": 31935, "clipped_ratio": 0.049978402944711536}
+Number of times operator gaussian_op whose class is defined in gaussian_operator called: 1
+Data type of output: <class 'numpy.ndarray'>, max = 0.11370576795407478
+Data type of output post conversion: <class 'numpy.ndarray'>, max = 28

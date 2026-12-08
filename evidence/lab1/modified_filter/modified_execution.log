@@ -1,0 +1,112 @@
++ date -Is
+2026-12-08T16:46:05+08:00
++ pwd -P
+/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter
++ df -hP . /mnt/c
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   21G  936G   3% /home/nicole819021/projects/monai-deploy-labs
+C:\             450G  389G   61G  87% /mnt/c
++ git rev-parse HEAD
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git rev-parse HEAD
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git diff --name-only HEAD
++ test examples/apps/simple_imaging_app/median_operator.py = examples/apps/simple_imaging_app/median_operator.py
++ git diff --check HEAD
++ git diff --no-ext-diff --binary HEAD
++ cmp - /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_git_diff.patch
++ cmp examples/apps/simple_imaging_app/input/brain_mr_input.jpg /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/input/brain_mr_input.jpg
++ sha256sum examples/apps/simple_imaging_app/input/brain_mr_input.jpg
+be9c43c5c785e86c4bac33a742e7e08084764458c375edc2734a8b047ccef1a6  examples/apps/simple_imaging_app/input/brain_mr_input.jpg
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/output
++ test '!' -L /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/output
++ for log in modified_stdout.log modified_stderr.log modified_timing.txt
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_stdout.log
++ test '!' -L /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_stdout.log
++ for log in modified_stdout.log modified_stderr.log modified_timing.txt
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_stderr.log
++ test '!' -L /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_stderr.log
++ for log in modified_stdout.log modified_stderr.log modified_timing.txt
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_timing.txt
++ test '!' -L /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_timing.txt
++ command -v python
+/home/nicole819021/projects/monai-deploy-labs/.venv/bin/python
++ python -V
+Python 3.12.3
++ python -c 'import pathlib, sys; from importlib.metadata import version; assert pathlib.Path(sys.prefix) == pathlib.Path(sys.argv[1]); print("venv:", sys.prefix); print(*(f"{n}=={version(n)}" for n in ("monai-deploy-app-sdk","holoscan-cu12","scikit-image","numpy","Pillow")), sep="\n")' /home/nicole819021/projects/monai-deploy-labs/.venv
+venv: /home/nicole819021/projects/monai-deploy-labs/.venv
+monai-deploy-app-sdk==3.5.0
+holoscan-cu12==3.10.0
+scikit-image==0.26.0
+numpy==1.26.4
+Pillow==13.0.0
++ printf 'APP=%s\nHOLOSCAN_INPUT_PATH=%s\nHOLOSCAN_OUTPUT_PATH=%s\n' examples/apps/simple_imaging_app examples/apps/simple_imaging_app/input /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/output
+APP=examples/apps/simple_imaging_app
+HOLOSCAN_INPUT_PATH=examples/apps/simple_imaging_app/input
+HOLOSCAN_OUTPUT_PATH=/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/output
+++ ulimit -s
++ printf 'Stack KiB: %s\nLD_LIBRARY_PATH=%s\nMPLCONFIGDIR=%s\n' 32768 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib /home/nicole819021/projects/monai-deploy-labs/.cache/matplotlib
+Stack KiB: 32768
+LD_LIBRARY_PATH=/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
+MPLCONFIGDIR=/home/nicole819021/projects/monai-deploy-labs/.cache/matplotlib
++ set +x
+
+$ python "examples/apps/simple_imaging_app/app.py"
+Started: 2026-12-08T16:46:05+08:00
+Finished: 2026-12-08T16:46:11+08:00
+Exit Code: 0
+Wall clock: 6.006 seconds | User CPU: 4.432 seconds | System CPU: 1.873 seconds
+
+--- stdout ---
+Number of times operator sobel_op whose class is defined in sobel_operator called: 1
+Input from: examples/apps/simple_imaging_app/input, whose absolute path: /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/input
+Number of times operator median_op whose class is defined in median_operator called: 1
+Number of times operator gaussian_op whose class is defined in gaussian_operator called: 1
+Data type of output: <class 'numpy.ndarray'>, max = 0.2757870517127889
+Data type of output post conversion: <class 'numpy.ndarray'>, max = 70
+
+--- stderr ---
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[info] [fragment.cpp:1186] Loading extensions from configs...
+[2026-12-08 16:46:10,650] [INFO] (root) - Parsed args: Namespace(log_level=None, input=None, output=None, model=None, workdir=None, triton_server_netloc=None, argv=['examples/apps/simple_imaging_app/app.py'])
+[2026-12-08 16:46:10,650] [INFO] (root) - AppContext object: AppContext(input_path=examples/apps/simple_imaging_app/input, output_path=/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/output, model_path=models, workdir=), triton_server_netloc=
+[2026-12-08 16:46:10,650] [INFO] (root) - sample_data_path: examples/apps/simple_imaging_app/input
+[info] [gxf_executor.cpp:400] Creating context
+[warning] [gxf_cuda.cpp:45] CUDA Runtime call cudaGetDeviceCount(&gpu_count) in line 45 of file /workspace/holoscan-sdk/src/core/gxf/gxf_cuda.cpp failed with 'CUDA driver version is insufficient for CUDA runtime version' (35).
+[warning] [gxf_cuda.cpp:45] Initializing CudaObjectHandler with support for CPU data only
+[info] [gxf_executor.cpp:2427] Activating Graph...
+[info] [gxf_executor.cpp:2607] Running Graph...
+[info] [gxf_executor.cpp:2609] Waiting for completion...
+[info] [greedy_scheduler.cpp:191] Scheduling 3 entities
+[info] [greedy_scheduler.cpp:405] Scheduler stopped: Some entities are waiting for execution, but there are no periodic or async entities to get out of the deadlock.
+[info] [greedy_scheduler.cpp:435] Scheduler finished.
+[info] [gxf_executor.cpp:2616] Deactivating Graph...
+[info] [gxf_executor.cpp:2625] Graph execution finished.
+[info] [gxf_executor.cpp:435] Destroying context
+[2026-12-08 16:46:10,947] [INFO] (root) - End __main__
++ ls -lh /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/output
+total 92K
+-rw-r--r-- 1 nicole819021 nicole819021 89K Dec  8 16:46 final_output.png
++ find /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/output -type f -printf '%P (%s bytes)\n'
++ sort
+final_output.png (90430 bytes)
++ test -s /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/output/final_output.png
++ for operator in sobel_op median_op gaussian_op
+++ grep -c 'Number of times operator sobel_op ' /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_stdout.log
++ test 1 -eq 1
++ grep -E 'Number of times operator sobel_op .* called: 1$' /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_stdout.log
+Number of times operator sobel_op whose class is defined in sobel_operator called: 1
++ for operator in sobel_op median_op gaussian_op
+++ grep -c 'Number of times operator median_op ' /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_stdout.log
++ test 1 -eq 1
++ grep -E 'Number of times operator median_op .* called: 1$' /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_stdout.log
+Number of times operator median_op whose class is defined in median_operator called: 1
++ for operator in sobel_op median_op gaussian_op
+++ grep -c 'Number of times operator gaussian_op ' /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_stdout.log
++ test 1 -eq 1
++ grep -E 'Number of times operator gaussian_op .* called: 1$' /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_stdout.log
+Number of times operator gaussian_op whose class is defined in gaussian_operator called: 1
++ grep -F 'Graph execution finished.' /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_stderr.log
+[info] [gxf_executor.cpp:2625] Graph execution finished.
++ set +x

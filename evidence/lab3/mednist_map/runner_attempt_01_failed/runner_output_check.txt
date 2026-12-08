@@ -1,0 +1,8 @@
+========== OUTPUT FILES ==========
+========== JSON RESULT ==========
+
+========== DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             450G  440G   11G  98% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
+/dev/sdf       1007G   28G  929G   3% /

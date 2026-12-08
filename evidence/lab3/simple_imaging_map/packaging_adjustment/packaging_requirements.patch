@@ -1,0 +1,12 @@
+diff --git a/examples/apps/simple_imaging_app/requirements.txt b/examples/apps/simple_imaging_app/requirements.txt
+index 613bfd9..9417df9 100644
+--- a/examples/apps/simple_imaging_app/requirements.txt
++++ b/examples/apps/simple_imaging_app/requirements.txt
+@@ -1,2 +1,5 @@
+ scikit-image
+-setuptools>=59.5.0 # for pkg_resources
+\ No newline at end of file
++setuptools>=59.5.0 # for pkg_resources
++# Match the verified MONAI Deploy SDK 3.5.0 and Holoscan 3.10 stack.
++holoscan-cu12==3.10.0
++holoscan-cli==3.10.0

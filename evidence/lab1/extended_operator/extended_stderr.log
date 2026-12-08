@@ -1,0 +1,19 @@
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[info] [fragment.cpp:1186] Loading extensions from configs...
+[2026-12-08 16:54:51,880] [INFO] (root) - Parsed args: Namespace(log_level=None, input=None, output=None, model=None, workdir=None, triton_server_netloc=None, argv=['examples/apps/simple_imaging_app/app.py'])
+[2026-12-08 16:54:51,881] [INFO] (root) - AppContext object: AppContext(input_path=examples/apps/simple_imaging_app/input, output_path=/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/extended_operator/output, model_path=models, workdir=), triton_server_netloc=
+[2026-12-08 16:54:51,881] [INFO] (root) - sample_data_path: examples/apps/simple_imaging_app/input
+[info] [gxf_executor.cpp:400] Creating context
+[warning] [gxf_cuda.cpp:45] CUDA Runtime call cudaGetDeviceCount(&gpu_count) in line 45 of file /workspace/holoscan-sdk/src/core/gxf/gxf_cuda.cpp failed with 'CUDA driver version is insufficient for CUDA runtime version' (35).
+[warning] [gxf_cuda.cpp:45] Initializing CudaObjectHandler with support for CPU data only
+[info] [gxf_executor.cpp:2427] Activating Graph...
+[info] [gxf_executor.cpp:2607] Running Graph...
+[info] [gxf_executor.cpp:2609] Waiting for completion...
+[info] [greedy_scheduler.cpp:191] Scheduling 4 entities
+[info] [greedy_scheduler.cpp:405] Scheduler stopped: Some entities are waiting for execution, but there are no periodic or async entities to get out of the deadlock.
+[info] [greedy_scheduler.cpp:435] Scheduler finished.
+[info] [gxf_executor.cpp:2616] Deactivating Graph...
+[info] [gxf_executor.cpp:2625] Graph execution finished.
+[info] [gxf_executor.cpp:435] Destroying context
+[2026-12-08 16:54:52,188] [INFO] (root) - End __main__

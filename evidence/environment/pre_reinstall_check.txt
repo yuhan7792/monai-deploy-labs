@@ -1,0 +1,37 @@
+========== DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   18G  938G   2% /
+/dev/sdf       1007G   18G  938G   2% /
+C:\             450G  389G   61G  87% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
+========== MEMORY ==========
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       1.5Gi       2.6Gi        37Mi       3.5Gi       5.9Gi
+Swap:          2.0Gi          0B       2.0Gi
+========== PYTORCH WHEEL ==========
+-rw-r--r-- 1 nicole819021 nicole819021 848M Dec  8 15:29 .cache/monai-wheels/torch-2.8.0+cu128-cp312-cp312-manylinux_2_28_x86_64.whl
+========== WHEEL INTEGRITY CHECK ==========
+Done testing
+========== TORCH REQUIREMENT ==========
+torch @ file:///home/nicole819021/projects/monai-deploy-labs/.cache/monai-wheels/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c
+========== GPU CHECK ==========
+Tue Dec  8 16:04:49 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 590.62                 Driver Version: 592.00         CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 ...    On  |   00000000:01:00.0  On |                  N/A |
+| N/A   60C    P0             20W /   76W |    1205MiB /   8188MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+

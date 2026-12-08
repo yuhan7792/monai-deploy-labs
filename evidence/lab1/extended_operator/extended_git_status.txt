@@ -1,0 +1,127 @@
++ date -Is
+2026-12-08T16:53:02+08:00
++ git --no-optional-locks -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk status --porcelain=v1 --untracked-files=all
+?? out_lab1/final_output.png
++ git -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk diff --exit-code HEAD
++ git -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk rev-parse HEAD 'refs/tags/3.5.0^{commit}'
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git --no-optional-locks -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter status --porcelain=v1 --untracked-files=all
+ M examples/apps/simple_imaging_app/median_operator.py
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter diff --no-ext-diff --binary HEAD
++ cmp - /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_git_diff.patch
++ find /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app -type f -print0
++ sort -z
++ xargs -0 sha256sum
++ git clone --no-hardlinks --single-branch --branch 3.5.0 /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator
+Cloning into '/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator'...
+Note: switching to 'b37d0946c9b2d2e8d52e7a85134599e07e2079cf'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator rev-parse HEAD
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator switch -c lab1-extended-operator
+Switched to a new branch 'lab1-extended-operator'
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator apply --check /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_git_diff.patch
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator apply /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_git_diff.patch
++ diff -qr /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator/examples/apps/simple_imaging_app
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator add examples/apps/simple_imaging_app/median_operator.py
++ git -c 'user.name=MONAI Deploy Labs' -c user.email=monai-deploy-labs@localhost -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator commit -m 'Record Lab 1 Version B median footprint'
+[lab1-extended-operator 0e45655] Record Lab 1 Version B median footprint
+ 1 file changed, 4 insertions(+), 1 deletion(-)
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator branch lab1-version-b
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator diff --no-ext-diff --binary 3.5.0 lab1-version-b
++ cmp - /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_git_diff.patch
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator log -2 '--format=%H %s'
+0e45655f4fa50d711f87122853ce4efaf1df1b15 Record Lab 1 Version B median footprint
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf Bump version: 3.4.0 → 3.5.0
++ git --no-optional-locks -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator status --porcelain=v1 --untracked-files=all
++ cmp /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator/examples/apps/simple_imaging_app/input/brain_mr_input.jpg /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/input/brain_mr_input.jpg
++ set +x
++ git -C experiments/lab1/extended-operator add examples/apps/simple_imaging_app/app.py examples/apps/simple_imaging_app/intensity_clipping_operator.py
++ git -C experiments/lab1/extended-operator diff --cached --check
++ git -c 'user.name=MONAI Deploy Labs' -c user.email=monai-deploy-labs@localhost -C experiments/lab1/extended-operator commit -m 'Add Lab 1 Version C intensity clipping operator'
+[lab1-extended-operator 7a177f6] Add Lab 1 Version C intensity clipping operator
+ 2 files changed, 76 insertions(+), 15 deletions(-)
+ create mode 100644 examples/apps/simple_imaging_app/intensity_clipping_operator.py
++ git -C experiments/lab1/extended-operator log -3 '--format=%H %s'
+7a177f66acd96be79781099fc394b30cf927162e Add Lab 1 Version C intensity clipping operator
+0e45655f4fa50d711f87122853ce4efaf1df1b15 Record Lab 1 Version B median footprint
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf Bump version: 3.4.0 → 3.5.0
++ git -C experiments/lab1/extended-operator diff --no-ext-diff --binary 3.5.0 HEAD
++ git -C experiments/lab1/extended-operator diff --no-ext-diff --binary lab1-version-b HEAD
++ git -C experiments/lab1/extended-operator diff --name-status 3.5.0 HEAD
+M	examples/apps/simple_imaging_app/app.py
+A	examples/apps/simple_imaging_app/intensity_clipping_operator.py
+M	examples/apps/simple_imaging_app/median_operator.py
++ git -C experiments/lab1/extended-operator diff --name-status lab1-version-b HEAD
+M	examples/apps/simple_imaging_app/app.py
+A	examples/apps/simple_imaging_app/intensity_clipping_operator.py
++ git -C experiments/lab1/extended-operator apply --reverse --check /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/extended_operator/extended_git_diff_from_baseline.patch
++ git -C experiments/lab1/extended-operator apply --reverse --check /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/extended_operator/extended_git_diff_from_modified.patch
++ git --no-optional-locks -C experiments/lab1/extended-operator status --porcelain=v1 --untracked-files=all
++ set +x
++ date -Is
+2026-12-08T16:54:52+08:00
++ git rev-parse HEAD
+7a177f66acd96be79781099fc394b30cf927162e
++ git --no-optional-locks status --porcelain=v1 --untracked-files=all
+++ git --no-optional-locks status --porcelain=v1 --untracked-files=all
++ test -z ''
++ git --no-optional-locks -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk status --porcelain=v1 --untracked-files=all
+?? out_lab1/final_output.png
++ git -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk diff --exit-code HEAD
++ cmp /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk/out_lab1/final_output.png /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/output/final_output.png
++ sha256sum -c /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/extended_operator/prior_versions_sha256.txt
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/baseline_commands.txt: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/baseline_comparison.png: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/baseline_execution.log: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/baseline_git_status.txt: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/baseline_image_info.txt: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/baseline_stderr.log: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/baseline_stdout.log: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/baseline_timing.txt: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/input/brain_mr_input.jpg: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/output/final_output.png: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/baseline_checksums_before.txt: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/compare_images.py: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/image_metrics.json: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/median_compatibility.log: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_commands.txt: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_comparison.png: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_execution.log: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_git_diff.patch: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_git_status.txt: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_image_info.txt: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_stderr.log: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_stdout.log: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_summary.md: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_timing.txt: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/original_source.tar: OK
+/home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/output/final_output.png: OK
+/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/__init__.py: OK
+/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/__main__.py: OK
+/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/_version.py: OK
+/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/app.py: OK
+/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/app.yaml: OK
+/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/final_output.png: OK
+/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/gaussian_operator.py: OK
+/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/input/brain_mr_input.jpg: OK
+/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/median_operator.py: OK
+/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/requirements.txt: OK
+/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/sobel_operator.py: OK
++ set +x

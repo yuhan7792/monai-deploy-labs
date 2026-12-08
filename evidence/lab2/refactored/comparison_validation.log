@@ -1,0 +1,21 @@
++ ulimit -c 0
++ ulimit -S -s 32768
++ export PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/home/nicole819021/projects/monai-deploy-labs/.cache/matplotlib PYTHONPATH=/home/nicole819021/projects/monai-deploy-labs/experiments/lab2/refactored-mednist/examples/apps/mednist_classifier_monaideploy
++ PYTHONDONTWRITEBYTECODE=1
++ MPLCONFIGDIR=/home/nicole819021/projects/monai-deploy-labs/.cache/matplotlib
++ PYTHONPATH=/home/nicole819021/projects/monai-deploy-labs/experiments/lab2/refactored-mednist/examples/apps/mednist_classifier_monaideploy
++ export LD_LIBRARY_PATH=/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
++ LD_LIBRARY_PATH=/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
++ .venv/bin/python -u -X faulthandler evidence/lab2/refactored/verify_and_render.py
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+refactored_dataflow.png: (3510, 2340), PNG verification PASS
+confidence_comparison.png: (4500, 1950), PNG verification PASS
+threshold_080 schema, threshold, execution, and baseline agreement PASS {'logits': 0.0, 'probabilities': 0.0}
+threshold_010 schema, threshold, execution, and baseline agreement PASS {'logits': 0.0, 'probabilities': 0.0}
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+refactored_dataflow.png: (3510, 2340), PNG verification PASS
+confidence_comparison.png: (4500, 1950), PNG verification PASS
+threshold_080 schema, threshold, execution, and baseline agreement PASS {'logits': 0.0, 'probabilities': 0.0}
+threshold_010 schema, threshold, execution, and baseline agreement PASS {'logits': 0.0, 'probabilities': 0.0}

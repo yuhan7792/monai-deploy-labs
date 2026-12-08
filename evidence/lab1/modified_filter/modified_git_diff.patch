@@ -1,0 +1,19 @@
+diff --git a/examples/apps/simple_imaging_app/median_operator.py b/examples/apps/simple_imaging_app/median_operator.py
+index db92ac0..81e2acf 100644
+--- a/examples/apps/simple_imaging_app/median_operator.py
++++ b/examples/apps/simple_imaging_app/median_operator.py
+@@ -40,10 +40,13 @@ class MedianOperator(Operator):
+         spec.output("out1")
+ 
+     def compute(self, op_input, op_output, context):
++        import numpy as np
+         from skimage.filters import median
+ 
+         self.index += 1
+         print(f"Number of times operator {self.name} whose class is defined in {__name__} called: {self.index}")
+         data_in = op_input.receive("in1")
+-        data_out = median(data_in)
++        # Expand the height and width neighborhood while keeping the channel extent at three.
++        footprint = np.ones((5, 5, 3), dtype=bool)
++        data_out = median(data_in, footprint=footprint)
+         op_output.emit(data_out, "out1")

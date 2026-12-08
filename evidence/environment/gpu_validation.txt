@@ -1,0 +1,22 @@
+2026-12-08T15:11:19+08:00
++ timeout 8 docker version
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:42:08 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
++ timeout 8 docker run --rm --pull=never --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi
+permission denied while trying to connect to the docker API at unix:///var/run/docker.sock
++ command -v nvidia-smi
+/usr/lib/wsl/lib/nvidia-smi
++ command -v nvidia-smi
++ timeout 8 nvidia-smi
+Failed to initialize NVML: GPU access blocked by the operating system
+Failed to properly shut down NVML: GPU access blocked by the operating system
+
+
+PyTorch CUDA 可用性、CUDA runtime 版本、PyTorch GPU 名稱及 Tensor 運算待安裝後測試。既有成功測試另見 docker_gpu_check.txt。

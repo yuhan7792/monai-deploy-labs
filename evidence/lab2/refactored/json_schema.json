@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MedNIST four-Operator result",
+  "description": "Educational image-category classification result.",
+  "type": "object",
+  "properties": {
+    "image": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prediction": {
+      "enum": [
+        "AbdomenCT",
+        "BreastMRI",
+        "CXR",
+        "ChestCT",
+        "Hand",
+        "HeadCT"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "model_version": {
+      "type": "string",
+      "pattern": "^local-sha256-[0-9a-f]{12}$"
+    },
+    "inference_time_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "prediction_index": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "class_probabilities": {
+      "type": "object",
+      "properties": {
+        "AbdomenCT": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "BreastMRI": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "CXR": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "ChestCT": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Hand": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "HeadCT": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "AbdomenCT",
+        "BreastMRI",
+        "CXR",
+        "ChestCT",
+        "Hand",
+        "HeadCT"
+      ],
+      "additionalProperties": false
+    },
+    "device": {
+      "type": "string",
+      "pattern": "^(cpu|cuda:[0-9]+)$"
+    },
+    "model_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "confidence_threshold": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "review_required": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "image",
+    "prediction",
+    "confidence",
+    "model_version",
+    "inference_time_ms",
+    "prediction_index",
+    "class_probabilities",
+    "device",
+    "model_sha256",
+    "confidence_threshold",
+    "review_required"
+  ],
+  "additionalProperties": false
+}

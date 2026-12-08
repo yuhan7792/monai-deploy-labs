@@ -1,0 +1,6 @@
+PyTorch Version: 2.8.0+cu128
+CUDA Version: 12.8
+CUDA Available: True
+GPU Name: NVIDIA GeForce RTX 4060 Laptop GPU
+CUDA Tensor Result: tensor([5., 7., 9.], device='cuda:0')
+CUDA Test: PASS

@@ -1,0 +1,18 @@
+
+$ check_space
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   20G  936G   3% /home/nicole819021/projects/monai-deploy-labs
+/dev/sdf       1007G   20G  936G   3% /tmp
+C:\             450G  395G   55G  88% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
+Exit Code: 0
+
+$ .venv/bin/python -m pip install --force-reinstall --no-deps --no-index --report evidence/environment/cusolver_reinstall_report.json .cache/monai-wheels/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl
+Processing ./.cache/monai-wheels/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl
+Installing collected packages: nvidia-cusolver-cu12
+  Attempting uninstall: nvidia-cusolver-cu12
+    Found existing installation: nvidia-cusolver-cu12 11.7.3.90
+    Uninstalling nvidia-cusolver-cu12-11.7.3.90:
+      Successfully uninstalled nvidia-cusolver-cu12-11.7.3.90
+Successfully installed nvidia-cusolver-cu12-11.7.3.90
+Exit Code: 0

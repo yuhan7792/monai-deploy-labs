@@ -1,0 +1,87 @@
+========== DATE ==========
+Tue Dec  8 17:46:27 CST 2026
+========== PROJECT ==========
+/home/nicole819021/projects/monai-deploy-labs
+========== PYTHON ==========
+/home/nicole819021/projects/monai-deploy-labs/.venv/bin/python
+Python 3.12.3
+========== DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   24G  933G   3% /
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             450G  409G   41G  91% /mnt/c
+Filesystem      Size  Used Avail Use% Mounted on
+D:\             932G  503G  429G  54% /mnt/d
+========== WINDOWS DISK ==========
+
+Name         Used         Free
+----         ----         ----
+C    438735147008  43797839872
+D    539882217472 460304093184
+
+
+========== DOCKER VERSION ==========
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:42:08 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Desktop 4.99.0 (245822)
+ Engine:
+  Version:          29.9.3
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.26.10
+  Git commit:       70efc0e
+  Built:            Tue Nov  3 21:41:42 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.2
+  GitCommit:        v1.5.2-0-g29dd3dc2
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+========== DOCKER IMAGES ==========
+IMAGE                                                                                  ID             DISK USAGE   CONTENT SIZE   EXTRA
+iris-api:v1                                                                            f804906e4e7b        570MB          133MB        
+kindest/node@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5   a1ed56cfb0e7       1.34GB          388MB   U    
+moby/buildkit:buildx-stable-1                                                          baf6138eb8c3        366MB          115MB   U    
+nvidia/cuda:12.4.1-base-ubuntu22.04                                                    0f6bfcbf267e        348MB         91.8MB        
+simple_app-x64-workstation-dgpu-linux-amd64:1.0                                        69a71eb9d8a6       7.36GB         2.74GB        
+simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310                            8db18e3adbfc       7.06GB         2.59GB   U    
+========== DOCKER DISK USAGE ==========
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          6         3         11.27GB   2.494GB (22%)
+Containers      3         2         4.112MB   127kB (3%)
+Local Volumes   2         2         10.37GB   0B (0%)
+Build Cache     11        0         570.1MB   192.5kB
+========== NVIDIA GPU ==========
+Tue Dec  8 17:46:29 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 590.62                 Driver Version: 592.00         CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 ...    On  |   00000000:01:00.0  On |                  N/A |
+| N/A   55C    P5              8W /   85W |    1206MiB /   8188MiB |      4%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+========== NVIDIA CTK ==========
+lrwxrwxrwx 1 nicole819021 nicole819021 119 Dec  8 17:40 .cache/lab3/nvidia-ctk/bin/nvidia-ctk -> /home/nicole819021/projects/monai-deploy-labs/.cache/lab3/nvidia-ctk/nvidia-package.FNNhyX/extracted/usr/bin/nvidia-ctk

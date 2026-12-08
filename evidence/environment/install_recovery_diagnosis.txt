@@ -1,0 +1,104 @@
+========== DATE ==========
+Tue Dec  8 16:02:10 CST 2026
+========== PROJECT CACHE ==========
+4.9G	.cache
+2.9G	.cache/monai-wheels
+2.0G	.cache/pip
+========== WHEEL FILES ==========
+-rw-r--r-- 1 nicole819021 nicole819021 275M Dec  8 15:27 .cache/monai-wheels/nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 567M Dec  8 15:25 .cache/monai-wheels/nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 308M Dec  8 15:27 .cache/monai-wheels/nvidia_nccl_cu12-2.27.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 675M Dec  8 15:22 .cache/monai-wheels/nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 84M Dec  8 15:22 .cache/monai-wheels/nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 848M Dec  8 15:29 .cache/monai-wheels/torch-2.8.0+cu128-cp312-cp312-manylinux_2_28_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 9.8M Dec  8 15:22 .cache/monai-wheels/nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 185M Dec  8 15:27 .cache/monai-wheels/nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 933K Dec  8 15:22 .cache/monai-wheels/nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+========== RESOLVED REQUIREMENTS ==========
+total 2.9G
+-rw-r--r-- 1 nicole819021 nicole819021 567M Dec  8 15:25 nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 9.8M Dec  8 15:22 nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021  84M Dec  8 15:22 nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 933K Dec  8 15:22 nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 675M Dec  8 15:22 nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 185M Dec  8 15:27 nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 275M Dec  8 15:27 nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021 308M Dec  8 15:27 nvidia_nccl_cu12-2.27.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+-rw-r--r-- 1 nicole819021 nicole819021  23K Dec  8 15:31 resolved-requirements.txt
+-rw-r--r-- 1 nicole819021 nicole819021 848M Dec  8 15:29 torch-2.8.0+cu128-cp312-cp312-manylinux_2_28_x86_64.whl
+========== PYTORCH FILES ==========
+drwxr-xr-x 43 nicole819021 nicole819021 4096 Dec  8 15:38 .venv/lib/python3.12/site-packages/torch
+========== PYTORCH IMPORT ==========
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/torch/__init__.py", line 415, in <module>
+    _load_global_deps()
+  File "/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/torch/__init__.py", line 371, in _load_global_deps
+    raise err
+  File "/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/torch/__init__.py", line 320, in _load_global_deps
+    ctypes.CDLL(global_deps_lib_path, mode=ctypes.RTLD_GLOBAL)
+  File "/usr/lib/python3.12/ctypes/__init__.py", line 379, in __init__
+    self._handle = _dlopen(self._name, mode)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/torch/lib/libtorch_global_deps.so: cannot open shared object file: No such file or directory
+========== KERNEL ERROR LOG ==========
+[Tue Dec  8 15:58:50 2026] loop0: detected capacity change from 0 to 1622400
+[Tue Dec  8 15:58:50 2026] ISO 9660 Extensions: Microsoft Joliet Level 3
+[Tue Dec  8 15:58:50 2026] ISO 9660 Extensions: RRIP_1991A
+[Tue Dec  8 15:58:50 2026] loop1: detected capacity change from 0 to 1251984
+[Tue Dec  8 15:58:50 2026] ISO 9660 Extensions: RRIP_1991A
+[Tue Dec  8 15:58:51 2026] /proc/cgroups lists only v1 controllers, use cgroup.controllers of root cgroup for v2 info
+[Tue Dec  8 15:58:51 2026] netlink: 'initd-services': attribute type 4 has an invalid length.
+[Tue Dec  8 15:58:51 2026] virtiofs: Unknown parameter 'negative_dentry_timeout'
+[Tue Dec  8 15:58:51 2026] RPC: Registered named UNIX socket transport module.
+[Tue Dec  8 15:58:51 2026] RPC: Registered udp transport module.
+[Tue Dec  8 15:58:51 2026] RPC: Registered tcp transport module.
+[Tue Dec  8 15:58:51 2026] RPC: Registered tcp-with-tls transport module.
+[Tue Dec  8 15:58:51 2026] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[Tue Dec  8 15:58:52 2026] Initializing XFRM netlink socket
+[Tue Dec  8 15:58:53 2026] br-5cd6239c1525: port 1(veth5683937) entered blocking state
+[Tue Dec  8 15:58:53 2026] br-5cd6239c1525: port 1(veth5683937) entered disabled state
+[Tue Dec  8 15:58:53 2026] veth5683937: entered allmulticast mode
+[Tue Dec  8 15:58:53 2026] veth5683937: entered promiscuous mode
+[Tue Dec  8 15:58:53 2026] eth0: renamed from vethe9039e2
+[Tue Dec  8 15:58:53 2026] br-5cd6239c1525: port 1(veth5683937) entered blocking state
+[Tue Dec  8 15:58:53 2026] br-5cd6239c1525: port 1(veth5683937) entered forwarding state
+[Tue Dec  8 15:58:53 2026] ICMPv6: NA: ae:d8:5b:de:14:c8 advertised our address fc00:f853:ccd:e793::2 on eth0!
+[Tue Dec  8 15:58:53 2026] systemd-journald[89]: Collecting audit messages is disabled.
+[Tue Dec  8 15:58:53 2026] systemd-journald[89]: Received client request to flush runtime journal.
+[Tue Dec  8 15:58:54 2026] ICMPv6: NA: ae:d8:5b:de:14:c8 advertised our address fc00:f853:ccd:e793::2 on eth0!
+[Tue Dec  8 15:58:54 2026] WSL (158) ERROR: CheckConnection: getaddrinfo() failed: -5
+[Tue Dec  8 15:58:55 2026] ICMPv6: NA: ae:d8:5b:de:14:c8 advertised our address fc00:f853:ccd:e793::2 on eth0!
+[Tue Dec  8 15:59:00 2026] scsi 0:0:0:5: Direct-Access     Msft     Virtual Disk     1.0  PQ: 0 ANSI: 5
+[Tue Dec  8 15:59:00 2026] sd 0:0:0:5: Attached scsi generic sg5 type 0
+[Tue Dec  8 15:59:00 2026] sd 0:0:0:5: [sdf] 2147483648 512-byte logical blocks: (1.10 TB/1.00 TiB)
+[Tue Dec  8 15:59:00 2026] sd 0:0:0:5: [sdf] 4096-byte physical blocks
+[Tue Dec  8 15:59:00 2026] sd 0:0:0:5: [sdf] Write Protect is off
+[Tue Dec  8 15:59:00 2026] sd 0:0:0:5: [sdf] Mode Sense: 0f 00 00 00
+[Tue Dec  8 15:59:00 2026] sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[Tue Dec  8 15:59:00 2026] /dev/sdf: Can't lookup blockdev
+[Tue Dec  8 15:59:00 2026] sd 0:0:0:5: [sdf] Attached SCSI disk
+[Tue Dec  8 15:59:02 2026] EXT4-fs (sdf): recovery complete
+[Tue Dec  8 15:59:02 2026] EXT4-fs (sdf): mounted filesystem 3801e985-a1fa-4ad4-ba87-919670e8cee1 r/w with ordered data mode. Quota mode: none.
+[Tue Dec  8 15:59:02 2026] misc dxg: dxgk: dxgkio_is_feature_enabled: Ioctl failed: -22
+[Tue Dec  8 15:59:02 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Tue Dec  8 15:59:02 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Tue Dec  8 15:59:02 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Tue Dec  8 15:59:02 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+[Tue Dec  8 15:59:02 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Tue Dec  8 15:59:02 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Tue Dec  8 15:59:02 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -22
+[Tue Dec  8 15:59:02 2026] misc dxg: dxgk: dxgkio_query_adapter_info: Ioctl failed: -2
+[Tue Dec  8 15:59:03 2026] systemd-journald[54]: Collecting audit messages is disabled.
+[Tue Dec  8 15:59:03 2026] systemd-journald[54]: Received client request to flush runtime journal.
+[Tue Dec  8 15:59:03 2026] systemd-journald[54]: File /var/log/journal/f545c887d00245fa89a45940fe078a68/system.journal corrupted or uncleanly shut down, renaming and replacing.
+[Tue Dec  8 15:59:03 2026] ACPI: AC: AC Adapter [AC1] (on-line)
+[Tue Dec  8 15:59:03 2026] ACPI: battery: Slot [BAT1] (battery present)
+[Tue Dec  8 15:59:03 2026] kvm_amd: TSC scaling supported
+[Tue Dec  8 15:59:03 2026] kvm_amd: Nested Virtualization enabled
+[Tue Dec  8 15:59:03 2026] kvm_amd: Nested Paging enabled
+[Tue Dec  8 15:59:03 2026] kvm_amd: kvm_amd: Hyper-V enlightened NPT TLB flush enabled
+[Tue Dec  8 15:59:03 2026] kvm_amd: kvm_amd: Hyper-V Direct TLB Flush enabled
+[Tue Dec  8 15:59:03 2026] kvm_amd: Virtual VMLOAD VMSAVE supported
+[Tue Dec  8 15:59:05 2026] systemd-journald[54]: /var/log/journal/f545c887d00245fa89a45940fe078a68/user-1000.journal: Journal file uses a different sequence number ID, rotating.
+[Tue Dec  8 15:59:36 2026] hv_balloon: Max. dynamic memory size: 7804 MB

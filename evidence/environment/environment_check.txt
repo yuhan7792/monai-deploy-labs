@@ -1,0 +1,97 @@
+========== SYSTEM ==========
+PRETTY_NAME="Ubuntu 24.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.1 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+x86_64
+========== GPU ==========
+Tue Dec  8 14:33:26 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 590.62                 Driver Version: 592.00         CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 ...    On  |   00000000:01:00.0  On |                  N/A |
+| N/A   58C    P0             20W /   79W |    1150MiB /   8188MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+========== PYTHON ==========
+Python 3.12.3
+========== PIP ==========
+pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)
+========== GIT ==========
+git version 2.43.0
+========== DOCKER ==========
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:42:08 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Desktop 4.99.0 (245822)
+ Engine:
+  Version:          29.9.3
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.26.10
+  Git commit:       70efc0e
+  Built:            Tue Nov  3 21:41:42 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.2
+  GitCommit:        v1.5.2-0-g29dd3dc2
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+========== DOCKER IMAGES ==========
+IMAGE                                                                                  ID             DISK USAGE   CONTENT SIZE   EXTRA
+iris-api:v1                                                                            f804906e4e7b        570MB          133MB        
+kindest/node@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5   a1ed56cfb0e7       1.34GB          388MB   U    
+========== MONAI DEPLOY ==========
+monai-deploy: command not found
+========== SDK VERSION ==========
+WARNING: Package(s) not found: monai-deploy-app-sdk
+========== HOLOSCAN ==========
+WARNING: Package(s) not found: holoscan, holoscan-cli
+========== DEPENDENCY CHECK ==========
+No broken requirements found.
+========== NODE.JS ==========
+Command 'node' not found, but can be installed with:
+sudo apt install nodejs
+Command 'npm' not found, but can be installed with:
+sudo apt install npm
+========== CODEX ==========
+Command 'codex' not found, did you mean:
+  command 'code' from snap code (18e3a1ec)
+  command 'codec' from snap codec (1.0.0)
+  command 'coder' from snap coder (2.23.1)
+  command 'godex' from deb golang-golang-x-tools (1:0.18.0+ds-1ubuntu0.24.04.3)
+See 'snap info <snapname>' for additional versions.
+========== DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  6.1G  950G   1% /

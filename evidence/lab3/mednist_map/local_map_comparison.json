@@ -1,0 +1,25 @@
+{
+    "local_prediction": "AbdomenCT",
+    "map_prediction": "AbdomenCT",
+    "prediction_match": true,
+    "json_sha256_match": true,
+    "local_json_sha256": "71d549675be4d48329662adefbbcf4b5a9c35b6890fb93bc44bb51118cf052fd",
+    "map_json_sha256": "71d549675be4d48329662adefbbcf4b5a9c35b6890fb93bc44bb51118cf052fd",
+    "local_dicom_sha256": "ed3998f0f7f8bdbcb0749c573b627ee201e67ad7a051eee99626337acb8b1ee8",
+    "map_dicom_sha256": "e955ed25c5379ae95a0cb610da22ed1d596b50c601051992ef7146c840b4168b",
+    "local_sr_text": [
+        "AbdomenCT"
+    ],
+    "map_sr_text": [
+        "AbdomenCT"
+    ],
+    "sr_text_match": true,
+    "modality_match": true,
+    "sop_class_match": true,
+    "sop_instance_uid_match": false,
+    "local_time_seconds": 8.144,
+    "map_time_seconds": 11.977,
+    "time_difference_seconds": 3.833,
+    "time_increase_percent": 47.07,
+    "comparison_passed": true
+}

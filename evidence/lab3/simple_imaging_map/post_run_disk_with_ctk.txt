@@ -1,0 +1,12 @@
+2026-12-08T17:40:57+08:00
+$ docker system df
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          6         3         11.27GB   2.494GB (22%)
+Containers      3         2         4.112MB   127kB (3%)
+Local Volumes   2         2         10.37GB   0B (0%)
+Build Cache     11        0         570.1MB   192.5kB
+$ df -B1 . /mnt/c /mnt/d
+Filesystem         1B-blocks         Used     Available Use% Mounted on
+/dev/sdf       1081101176832  24772153344 1001336668160   3% /
+C:\             482532986880 438702170112   43830816768  91% /mnt/c
+D:\            1000186310656 539882217472  460304093184  54% /mnt/d

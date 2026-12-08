@@ -1,0 +1,96 @@
++ repo=upstream/monai-deploy-app-sdk
++ git -C upstream/monai-deploy-app-sdk remote get-url origin
+https://github.com/Project-MONAI/monai-deploy-app-sdk.git
++ git -C upstream/monai-deploy-app-sdk rev-parse 'refs/tags/3.5.0^{commit}' HEAD
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git --no-optional-locks -C upstream/monai-deploy-app-sdk status --porcelain=v1
++ git -C upstream/monai-deploy-app-sdk show --no-patch --format=fuller HEAD
+commit b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+Author:     M Q <mingmelvinq@nvidia.com>
+AuthorDate: Fri Jan 16 20:58:48 2026 -0800
+Commit:     M Q <mingmelvinq@nvidia.com>
+CommitDate: Fri Jan 16 20:58:48 2026 -0800
+
+    Bump version: 3.4.0 → 3.5.0
+    
+    Signed-off-by: M Q <mingmelvinq@nvidia.com>
++ git -C upstream/monai-deploy-app-sdk ls-tree -r --name-only HEAD -- examples/apps/simple_imaging_app examples/apps/mednist_classifier_monaideploy
+examples/apps/mednist_classifier_monaideploy/app.yaml
+examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py
+examples/apps/mednist_classifier_monaideploy/requirements.txt
+examples/apps/simple_imaging_app/__init__.py
+examples/apps/simple_imaging_app/__main__.py
+examples/apps/simple_imaging_app/_version.py
+examples/apps/simple_imaging_app/app.py
+examples/apps/simple_imaging_app/app.yaml
+examples/apps/simple_imaging_app/final_output.png
+examples/apps/simple_imaging_app/gaussian_operator.py
+examples/apps/simple_imaging_app/input/brain_mr_input.jpg
+examples/apps/simple_imaging_app/median_operator.py
+examples/apps/simple_imaging_app/requirements.txt
+examples/apps/simple_imaging_app/sobel_operator.py
++ repo=upstream/monai-deploy-app-sdk
++ expected=b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git -C upstream/monai-deploy-app-sdk remote get-url origin
++ test https://github.com/Project-MONAI/monai-deploy-app-sdk.git = https://github.com/Project-MONAI/monai-deploy-app-sdk.git
+++ git -C upstream/monai-deploy-app-sdk rev-parse 'refs/tags/3.5.0^{commit}'
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git -C upstream/monai-deploy-app-sdk rev-parse HEAD
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git --no-optional-locks -C upstream/monai-deploy-app-sdk status --porcelain=v1
++ test -z ''
++ simple=upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app
++ mednist=upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy
++ for file in "$simple"/{app.py,__main__.py,app.yaml,requirements.txt,gaussian_operator.py,median_operator.py,sobel_operator.py,input/brain_mr_input.jpg} "$mednist"/{mednist_classifier_monaideploy.py,app.yaml,requirements.txt}
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py
+33d3a6e9ec4ae875c503f98a7283129772b7937809d3fb32143b70c32aab0ee1  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py
++ for file in "$simple"/{app.py,__main__.py,app.yaml,requirements.txt,gaussian_operator.py,median_operator.py,sobel_operator.py,input/brain_mr_input.jpg} "$mednist"/{mednist_classifier_monaideploy.py,app.yaml,requirements.txt}
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/__main__.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/__main__.py
+674bf2848f7a0d4c7b039ee5f429a17da5fda96edc2be6873ece41a12bf74d93  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/__main__.py
++ for file in "$simple"/{app.py,__main__.py,app.yaml,requirements.txt,gaussian_operator.py,median_operator.py,sobel_operator.py,input/brain_mr_input.jpg} "$mednist"/{mednist_classifier_monaideploy.py,app.yaml,requirements.txt}
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.yaml
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.yaml
+ab9380ef657efc8be4d292797e819c19f306dee073e73d01abdb346f4d54ef84  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.yaml
++ for file in "$simple"/{app.py,__main__.py,app.yaml,requirements.txt,gaussian_operator.py,median_operator.py,sobel_operator.py,input/brain_mr_input.jpg} "$mednist"/{mednist_classifier_monaideploy.py,app.yaml,requirements.txt}
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt
+bf8747be379f8a5e89a085f01bdd0cb29aa55aa385922f108e693feee56c646c  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt
++ for file in "$simple"/{app.py,__main__.py,app.yaml,requirements.txt,gaussian_operator.py,median_operator.py,sobel_operator.py,input/brain_mr_input.jpg} "$mednist"/{mednist_classifier_monaideploy.py,app.yaml,requirements.txt}
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/gaussian_operator.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/gaussian_operator.py
+99f515e61caf5394dd76173d8811887293fd4b96400a1b736f10f3e512d8c82d  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/gaussian_operator.py
++ for file in "$simple"/{app.py,__main__.py,app.yaml,requirements.txt,gaussian_operator.py,median_operator.py,sobel_operator.py,input/brain_mr_input.jpg} "$mednist"/{mednist_classifier_monaideploy.py,app.yaml,requirements.txt}
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/median_operator.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/median_operator.py
+f964ba60a4e1063a099e1ca2d2f05c78fd15f4d21a6541de815f1ca17e4dd33b  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/median_operator.py
++ for file in "$simple"/{app.py,__main__.py,app.yaml,requirements.txt,gaussian_operator.py,median_operator.py,sobel_operator.py,input/brain_mr_input.jpg} "$mednist"/{mednist_classifier_monaideploy.py,app.yaml,requirements.txt}
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/sobel_operator.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/sobel_operator.py
+98eb46223660ff27412be5a1636fc73a25b2fe0b9db30dc329634118315ffe9c  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/sobel_operator.py
++ for file in "$simple"/{app.py,__main__.py,app.yaml,requirements.txt,gaussian_operator.py,median_operator.py,sobel_operator.py,input/brain_mr_input.jpg} "$mednist"/{mednist_classifier_monaideploy.py,app.yaml,requirements.txt}
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg
+be9c43c5c785e86c4bac33a742e7e08084764458c375edc2734a8b047ccef1a6  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg
++ for file in "$simple"/{app.py,__main__.py,app.yaml,requirements.txt,gaussian_operator.py,median_operator.py,sobel_operator.py,input/brain_mr_input.jpg} "$mednist"/{mednist_classifier_monaideploy.py,app.yaml,requirements.txt}
++ test -s upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py
+fad57f35b1a77970bf1210a96c3eeaccaf4114c86b9d2fa5cd4010fe2cc18d7e  upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py
++ for file in "$simple"/{app.py,__main__.py,app.yaml,requirements.txt,gaussian_operator.py,median_operator.py,sobel_operator.py,input/brain_mr_input.jpg} "$mednist"/{mednist_classifier_monaideploy.py,app.yaml,requirements.txt}
++ test -s upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/app.yaml
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/app.yaml
+2de950fcf05dcc537e40a7ce634059f852d2d180ee6fde5753bb1015ec488f51  upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/app.yaml
++ for file in "$simple"/{app.py,__main__.py,app.yaml,requirements.txt,gaussian_operator.py,median_operator.py,sobel_operator.py,input/brain_mr_input.jpg} "$mednist"/{mednist_classifier_monaideploy.py,app.yaml,requirements.txt}
++ test -s upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt
+f90392e41e72ab1a443af2fdb85b76636ca3c5a1fb58fc85dd600a9db1d43321  upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt
++ find upstream/monai-deploy-app-sdk .cache -iname classifier.zip -o -iname mednist_classifier_data.zip -o -iname AbdomenCT_007000.jpeg
++ echo 'Git and official example files: PASS'
+Git and official example files: PASS
++ timeout 12 git ls-remote https://github.com/Project-MONAI/monai-deploy-app-sdk.git refs/tags/3.5.0 'refs/tags/3.5.0^{}'
+08b6b7ce770b8447a4ae2d8f3d2fa19449d702c2	refs/tags/3.5.0
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf	refs/tags/3.5.0^{}
++ echo 'Remote tag query exit status: 0'
+Remote tag query exit status: 0

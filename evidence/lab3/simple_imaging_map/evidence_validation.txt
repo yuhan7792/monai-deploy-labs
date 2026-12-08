@@ -1,0 +1,16 @@
+$ cmp Lab1/mAP output bytes
+app.json matches show
+pkg.json matches show
+Container source matches official SHA256: __main__.py
+Container source matches official SHA256: app.py
+Container source matches official SHA256: app.yaml
+Container source matches official SHA256: sobel_operator.py
+Container source matches official SHA256: median_operator.py
+Container source matches official SHA256: gaussian_operator.py
+Container source matches official SHA256: input/brain_mr_input.jpg
+Comparison plot: (2672, 1172), RGB, DPI (299.9994, 299.9994)
+Checkpoint evidence verified
+Exit Code: 0
+?? out_lab1/
+ M examples/apps/simple_imaging_app/requirements.txt
+Scoped source Git verification Exit Code: 0

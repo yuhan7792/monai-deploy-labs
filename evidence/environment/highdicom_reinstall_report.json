@@ -1,0 +1,93 @@
+{
+  "version": "1",
+  "pip_version": "26.3",
+  "install": [
+    {
+      "download_info": {
+        "url": "file:///home/nicole819021/projects/monai-deploy-labs/.cache/monai-wheels/highdicom-0.29.1-py3-none-any.whl",
+        "archive_info": {
+          "hashes": {
+            "sha256": "ef1d4c4098363c5223a8ff0679f32bdc6e90bab2c21a82e6e0d532b5e5076477"
+          },
+          "hash": "sha256=ef1d4c4098363c5223a8ff0679f32bdc6e90bab2c21a82e6e0d532b5e5076477"
+        }
+      },
+      "is_direct": true,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "highdicom",
+        "version": "0.29.1",
+        "dynamic": [
+          "license-file"
+        ],
+        "summary": "High-level DICOM abstractions.",
+        "description": "[![Build Status](https://github.com/imagingdatacommons/highdicom/actions/workflows/run_unit_tests.yml/badge.svg)](https://github.com/imagingdatacommons/highdicom/actions)\n[![Documentation Status](https://readthedocs.org/projects/highdicom/badge/?version=latest)](https://highdicom.readthedocs.io/en/latest/?badge=latest)\n[![PyPi Distribution](https://img.shields.io/pypi/v/highdicom.svg)](https://pypi.python.org/pypi/highdicom/)\n[![Python Versions](https://img.shields.io/pypi/pyversions/highdicom.svg)](https://pypi.org/project/highdicom/)\n[![Downloads](https://pepy.tech/badge/highdicom)](https://pepy.tech/project/highdicom)\n[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](code_of_conduct.md)\n\n# Highdicom\n\n`highdicom` is a pure Python package built on top of `pydicom` to provide a higher-level application programming interface (API) for working with DICOM files. Its focus is on common operations required for machine learning, computer vision, and other similar computational analyses. Broadly speaking, the package helps with three types of task:\n\n1. Reading existing DICOM image files of a wide variety of modalities (covering radiology, pathology, and more) and selecting and formatting their frames for computational analysis. This includes considerations such as spatial arrangements of frames and application of pixel transforms, which are not handled by `pydicom`.\n2. Storing image-derived information, for example from computational analyses or human annotation, in derived DICOM objects for communication and storage. This includes:\n    * Annotations\n    * Parametric Map images\n    * Segmentation images\n    * Structured Report documents (containing numerical results, qualitative evaluations, and/or vector graphic annotations)\n    * Secondary Capture images\n    * Key Object Selection documents\n    * Legacy Converted Enhanced CT/PET/MR images (e.g., for single frame to multi-frame conversion)\n    * Softcopy Presentation State instances (including Grayscale, Color, and Pseudo-Color)\n\n3. Reading existing derived DICOM files of the above types and filtering and accessing the information contained within them.\n\n## Documentation\n\nPlease refer to the online documentation at [highdicom.readthedocs.io](https://highdicom.readthedocs.io), which includes installation instructions, a user guide with examples, a developer guide, and complete documentation of the application programming interface of the `highdicom` package.\n\n## Citation\n\nFor more information about the motivation of the library and the design of highdicom's API, please see the following article:\n\n> [Highdicom: A Python library for standardized encoding of image annotations and machine learning model outputs in pathology and radiology](https://link.springer.com/article/10.1007/s10278-022-00683-y)\n> C.P. Bridge, C. Gorman, S. Pieper, S.W. Doyle, J.K. Lennerz, J. Kalpathy-Cramer, D.A. Clunie, A.Y. Fedorov, and M.D. Herrmann.\n> Journal of Digital Imaging, August 2022\n\nIf you use highdicom in your research, please cite the above article.\n\n## Support\n\nThe developers gratefully acknowledge their support:\n* The [Alliance for Digital Pathology](https://digitalpathologyalliance.org/)\n* The MGH & BWH Center for Clinical Data Science, now [MGB AI](https://www.massgeneralbrigham.org/en/research-and-innovation/centers-and-programs/artificial-intelligence)\n* [Quantitative Image Informatics for Cancer Research (QIICR)](https://qiicr.org/)\n* [Radiomics](https://www.radiomics.io/)\n* The NCI [Imaging Data Commons](https://imaging.datacommons.cancer.gov)\n* The [APOLLO Network](https://www.cancer.gov/about-nci/organization/cbiit/projects/apollo)\n\nThis software is maintained in part by the [NCI Imaging Data Commons](https://imaging.datacommons.cancer.gov/) project,\nwhich has been funded in whole or in part with Federal funds from the National Cancer Institute, National Institutes of Health, Department of Health and Human Services, under task order no. HHSN26110071 under contract no. HHSN261201500003I. The statements do not necessarily reflect the views or policies of the Department of Health and Human Services, nor does mention of trade names, commercial products, or organizations imply endorsement by the U.S. Government.\n",
+        "description_content_type": "text/markdown",
+        "author": "Markus D. Herrmann, Christopher P. Bridge",
+        "maintainer": "Markus D. Herrmann, Christopher P. Bridge",
+        "license_expression": "MIT",
+        "license_file": [
+          "LICENSE"
+        ],
+        "classifier": [
+          "Development Status :: 4 - Beta",
+          "Intended Audience :: Science/Research",
+          "Operating System :: MacOS",
+          "Operating System :: Microsoft :: Windows",
+          "Operating System :: POSIX :: Linux",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Programming Language :: Python :: 3.14",
+          "Topic :: Multimedia :: Graphics",
+          "Topic :: Scientific/Engineering :: Information Analysis"
+        ],
+        "requires_dist": [
+          "numpy>=1.19",
+          "pillow>=8.3",
+          "pydicom>=3.0.1",
+          "pyjpegls>=1.0.0",
+          "typing-extensions>=4.0.0",
+          "packaging>=17.1",
+          "pylibjpeg-libjpeg>=2.1; extra == \"libjpeg\"",
+          "pylibjpeg-openjpeg>=2.0.0; extra == \"libjpeg\"",
+          "pylibjpeg>=2.0; extra == \"libjpeg\"",
+          "itk>=5.4.0; extra == \"itk\"",
+          "SimpleITK>=2.2.1; extra == \"simpleitk\"",
+          "nibabel>=4.0.0; extra == \"nibabel\"",
+          "monai>=1.3.0; extra == \"monai\""
+        ],
+        "requires_python": ">=3.10",
+        "project_url": [
+          "homepage, https://github.com/imagingdatacommons/highdicom",
+          "documentation, https://highdicom.readthedocs.io/",
+          "repository, https://github.com/ImagingDataCommons/highdicom.git"
+        ],
+        "provides_extra": [
+          "libjpeg",
+          "itk",
+          "simpleitk",
+          "nibabel",
+          "monai"
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.3",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "6.18.58.1-microsoft-standard-WSL2",
+    "platform_system": "Linux",
+    "platform_version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+    "python_full_version": "3.12.3",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "linux"
+  }
+}

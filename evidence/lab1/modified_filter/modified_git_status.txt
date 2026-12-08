@@ -1,0 +1,64 @@
++ date -Is
+2026-12-08T16:45:27+08:00
++ git --no-optional-locks -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk status --porcelain=v1 --untracked-files=all
+?? out_lab1/final_output.png
++ git -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk rev-parse HEAD 'refs/tags/3.5.0^{commit}'
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk diff --exit-code HEAD -- examples/apps/simple_imaging_app
++ git clone --no-hardlinks --single-branch --branch 3.5.0 /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter
+Cloning into '/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter'...
+Note: switching to 'b37d0946c9b2d2e8d52e7a85134599e07e2079cf'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter rev-parse HEAD
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter rev-parse HEAD
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git --no-optional-locks -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter status --porcelain=v1 --untracked-files=all
+++ git --no-optional-locks -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter status --porcelain=v1 --untracked-files=all
++ test -z ''
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter archive --format=tar HEAD examples/apps/simple_imaging_app
++ cmp /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/input/brain_mr_input.jpg
++ cmp /home/nicole819021/projects/monai-deploy-labs/experiments/lab1/modified-filter/examples/apps/simple_imaging_app/input/brain_mr_input.jpg /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/input/brain_mr_input.jpg
++ find evidence/lab1/baseline -type f -print0
++ sort -z
++ xargs -0 sha256sum
++ set +x
++ date -Is
+2026-12-08T16:46:11+08:00
++ git --no-optional-locks status --porcelain=v1 --untracked-files=all
+ M examples/apps/simple_imaging_app/median_operator.py
++ git diff --no-ext-diff --binary HEAD
++ cmp - /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/modified_git_diff.patch
++ upstream=/home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk
++ git --no-optional-locks -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk status --porcelain=v1 --untracked-files=all
+?? out_lab1/final_output.png
++ git -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk diff --exit-code HEAD
++ cd /home/nicole819021/projects/monai-deploy-labs
++ sha256sum -c /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/modified_filter/baseline_checksums_before.txt
+evidence/lab1/baseline/baseline_commands.txt: OK
+evidence/lab1/baseline/baseline_comparison.png: OK
+evidence/lab1/baseline/baseline_execution.log: OK
+evidence/lab1/baseline/baseline_git_status.txt: OK
+evidence/lab1/baseline/baseline_image_info.txt: OK
+evidence/lab1/baseline/baseline_stderr.log: OK
+evidence/lab1/baseline/baseline_stdout.log: OK
+evidence/lab1/baseline/baseline_timing.txt: OK
+evidence/lab1/baseline/input/brain_mr_input.jpg: OK
+evidence/lab1/baseline/output/final_output.png: OK
++ set +x

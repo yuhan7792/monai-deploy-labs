@@ -1,0 +1,12 @@
+
+$ .venv/bin/python -X faulthandler -c import\ monai.deploy\;\ from\ importlib.metadata\ import\ version\;\ print\(version\(\"monai-deploy-app-sdk\"\)\,\ monai.deploy.__file__\)
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+3.5.0 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/__init__.py
+Exit Code: 0
+
+$ .venv/bin/python -X faulthandler -c from\ monai.deploy.core\ import\ Application\;\ print\(Application\,\ Application.__module__\)
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+<class 'holoscan.core.Application'> holoscan.core
+Exit Code: 0

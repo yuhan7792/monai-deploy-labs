@@ -1,0 +1,22 @@
++ .venv/bin/python evidence/environment/final_repair_audit.py wheel highdicom
+Locked requirement: highdicom @ https://files.pythonhosted.org/packages/21/4c/9b9f09294af04c4528e5079f0681d490c8ac9bed3414b659e6e550ac9460/highdicom-0.29.1-py3-none-any.whl#sha256=ef1d4c4098363c5223a8ff0679f32bdc6e90bab2c21a82e6e0d532b5e5076477
+Cache candidate: .cache/pip/http-v2/e/c/7/5/1/ec751656a89742c7ecc49ce9b538b66d23bbd6c2debb0e43a73fd2ae.body
+Size: 1133626
+SHA-256: ef1d4c4098363c5223a8ff0679f32bdc6e90bab2c21a82e6e0d532b5e5076477
+ZIP CRC: PASS (66 entries)
+Verified local wheel: .cache/monai-wheels/highdicom-0.29.1-py3-none-any.whl
++ highdicom_status=0
++ echo 'highdicom wheel Exit Code: 0'
+highdicom wheel Exit Code: 0
++ .venv/bin/python evidence/environment/final_repair_audit.py wheel nvidia-cusolver-cu12
+Locked requirement: nvidia-cusolver-cu12 @ https://files.pythonhosted.org/packages/85/48/9a13d2975803e8cf2777d5ed57b87a0b6ca2cc795f9a4f59796a910bfb80/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl#sha256=4376c11ad263152bd50ea295c05370360776f8c3427b30991df774f9fb26c450
+Cache candidate: .cache/pip/http-v2/3/9/e/6/0/39e60e4073e50ad0c3cf8b708535caa4fa27c6822ffa7c03bac3964b.body
+Size: 267506905
+SHA-256: 4376c11ad263152bd50ea295c05370360776f8c3427b30991df774f9fb26c450
+ZIP CRC: PASS (17 entries)
+Verified local wheel: .cache/monai-wheels/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl
++ cusolver_status=0
++ echo 'cuSOLVER wheel Exit Code: 0'
+cuSOLVER wheel Exit Code: 0
++ test 0 -eq 0
++ test 0 -eq 0

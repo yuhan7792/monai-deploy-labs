@@ -1,0 +1,12 @@
++ .venv/bin/python evidence/environment/audit_installation.py wheel
+Locked URL: https://files.pythonhosted.org/packages/0a/3e/97a08e37c9efefefb1e7b48f8da707efc69d21ee94914fa249c422a1b383/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl
+Wheel source: /home/nicole819021/projects/monai-deploy-labs/.cache/pip/http-v2/3/8/9/2/f/3892fc19473ed7fb6b9abbfd3a4729064ebb703fea136da338365cca.body
+Size: 36017694 bytes
+SHA-256: d9734c1a7ea1ae745089b927f80585bd62d367aa56f1ab40c525780a92c95673
+Expected: sha256=d9734c1a7ea1ae745089b927f80585bd62d367aa56f1ab40c525780a92c95673
+ZIP CRC: PASS (168 entries)
+Verified local wheel: /home/nicole819021/projects/monai-deploy-labs/.cache/monai-wheels/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl
++ status=0
++ echo 'Wheel verification exit code: 0'
+Wheel verification exit code: 0
++ exit 0

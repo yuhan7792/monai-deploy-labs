@@ -1,0 +1,245 @@
++ date -Is
+2026-12-08T16:14:47+08:00
++ df -hP . /tmp /mnt/c /mnt/d
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   20G  937G   3% /home/nicole819021/projects/monai-deploy-labs
+/dev/sdf       1007G   20G  937G   3% /tmp
+C:\             450G  389G   61G  87% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
++ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       1.7Gi       383Mi        37Mi       5.5Gi       5.7Gi
+Swap:          2.0Gi       220Ki       2.0Gi
++ dmesg --ctime
++ tail -35
+[Tue Dec  8 15:59:27 2026] systemd-journald[54]: Collecting audit messages is disabled.
+[Tue Dec  8 15:59:27 2026] systemd-journald[54]: Received client request to flush runtime journal.
+[Tue Dec  8 15:59:27 2026] systemd-journald[54]: File /var/log/journal/f545c887d00245fa89a45940fe078a68/system.journal corrupted or uncleanly shut down, renaming and replacing.
+[Tue Dec  8 15:59:27 2026] ACPI: AC: AC Adapter [AC1] (on-line)
+[Tue Dec  8 15:59:27 2026] ACPI: battery: Slot [BAT1] (battery present)
+[Tue Dec  8 15:59:27 2026] kvm_amd: TSC scaling supported
+[Tue Dec  8 15:59:27 2026] kvm_amd: Nested Virtualization enabled
+[Tue Dec  8 15:59:27 2026] kvm_amd: Nested Paging enabled
+[Tue Dec  8 15:59:27 2026] kvm_amd: kvm_amd: Hyper-V enlightened NPT TLB flush enabled
+[Tue Dec  8 15:59:27 2026] kvm_amd: kvm_amd: Hyper-V Direct TLB Flush enabled
+[Tue Dec  8 15:59:27 2026] kvm_amd: Virtual VMLOAD VMSAVE supported
+[Tue Dec  8 15:59:29 2026] systemd-journald[54]: /var/log/journal/f545c887d00245fa89a45940fe078a68/user-1000.journal: Journal file uses a different sequence number ID, rotating.
+[Tue Dec  8 16:00:00 2026] hv_balloon: Max. dynamic memory size: 7804 MB
+[Tue Dec  8 16:15:06 2026] python3.12: python: potentially unexpected fatal signal 7.
+[Tue Dec  8 16:15:06 2026] CPU: 1 UID: 1000 PID: 4886 Comm: python Not tainted 6.18.58.1-microsoft-standard-WSL2 #1 PREEMPT(none) 
+[Tue Dec  8 16:15:06 2026] RIP: 0033:0x7479ae884b4a
+[Tue Dec  8 16:15:06 2026] Code: 0f 61 c0 66 0f 70 c0 00 48 83 fa 10 0f 82 7e 00 00 00 48 83 fa 20 77 12 0f 11 44 17 f0 0f 11 07 c3 0f 11 47 e0 0f 11 47 f0 c3 <0f> 11 07 0f 11 47 10 48 01 d7 48 83 fa 40 76 e7 0f 11 40 20 0f 11
+[Tue Dec  8 16:15:06 2026] RSP: 002b:00007ffcbf075f08 EFLAGS: 00010206
+[Tue Dec  8 16:15:06 2026] RAX: 00007479ad236f50 RBX: 0000000000000004 RCX: 00007479ad24b960
+[Tue Dec  8 16:15:06 2026] RDX: 00000000000000b0 RSI: 0000000000000000 RDI: 00007479ad236f50
+[Tue Dec  8 16:15:06 2026] RBP: 00007ffcbf076290 R08: 00007479ad236f50 R09: 0000000000000003
+[Tue Dec  8 16:15:06 2026] R10: 0000000000000812 R11: 0000000000000206 R12: 00007ffcbf075fb8
+[Tue Dec  8 16:15:06 2026] R13: 000000002e15e8c0 R14: 00007ffcbf076330 R15: 00007479ad237000
+[Tue Dec  8 16:15:06 2026] FS:  00007479ae71c080 GS:  0000000000000000
+[Tue Dec  8 16:15:06 2026] timeout: timeout: potentially unexpected fatal signal 7.
+[Tue Dec  8 16:15:06 2026] CPU: 4 UID: 1000 PID: 4882 Comm: timeout Not tainted 6.18.58.1-microsoft-standard-WSL2 #1 PREEMPT(none) 
+[Tue Dec  8 16:15:06 2026] RIP: 0033:0x783a33a9eb2c
+[Tue Dec  8 16:15:06 2026] Code: 00 f0 ff ff 76 8f 41 89 c6 41 f7 de eb 8a b8 ba 00 00 00 0f 05 89 c3 e8 72 6f 05 00 44 89 e2 89 de 89 c7 b8 ea 00 00 00 0f 05 <41> 89 c6 41 f7 de 3d 00 f0 ff ff b8 00 00 00 00 44 0f 46 f0 e9 7b
+[Tue Dec  8 16:15:06 2026] RSP: 002b:00007ffc11bb1350 EFLAGS: 00000246 ORIG_RAX: 00000000000000ea
+[Tue Dec  8 16:15:06 2026] RAX: 0000000000000000 RBX: 0000000000000006 RCX: 0000783a33a9eb2c
+[Tue Dec  8 16:15:06 2026] RDX: 0000000000000007 RSI: 0000000000000006 RDI: 0000000000000006
+[Tue Dec  8 16:15:06 2026] RBP: 00007ffc11bb1390 R08: 00007ffc11bb1310 R09: 0000000000000000
+[Tue Dec  8 16:15:06 2026] R10: 0000000000000008 R11: 0000000000000246 R12: 0000000000000007
+[Tue Dec  8 16:15:06 2026] R13: 00007ffc11bb1498 R14: 0000000000000016 R15: 000000000000000f
+[Tue Dec  8 16:15:06 2026] FS:  0000783a33c8f740 GS:  0000000000000000
++ rg -n 'Using cached|Downloading|SHA-256 verified|Successfully installed|I/O error|No space left|Bus error|unbound variable' evidence/environment/install_resume.log
+191:  Using cached monai-1.5.1-py3-none-any.whl (2.7 MB)
+195:SHA-256 verified: monai-1.5.1-py3-none-any.whl 3112e6ce63352f2ebb8a324a5c199b026aa8e61e914b4912cda3e890e6f7e7c5
+246:Successfully installed monai-1.5.1
+1331:  Using cached holoscan_cli-3.10.0-py3-none-any.whl (77 kB)
+1333:  Using cached python_on_whales-0.81.0-py3-none-any.whl (119 kB)
+1338:SHA-256 verified: holoscan_cli-3.10.0-py3-none-any.whl 1aef7f83d3c3ea7f8632c64e3fc5eb9a609b171405de6120baae43d4159f466f
+1339:SHA-256 verified: python_on_whales-0.81.0-py3-none-any.whl 6d5f81f56d0f95fd311a7cce29a01a1a60841074e4936000dc5f2dc9a7ffafac
+1383:Successfully installed holoscan-cli-3.10.0 python-on-whales-0.81.0
+2500:  Using cached monai_deploy_app_sdk-3.5.0-py3-none-any.whl (155 kB)
+2504:SHA-256 verified: monai_deploy_app_sdk-3.5.0-py3-none-any.whl 4f22ef027925129b433725f8dc4d4d772dc54bce7e0bab2660056cf4c5855603
+2581:Successfully installed monai-deploy-app-sdk-3.5.0
+3646:/bin/bash: line 22: simple: unbound variable
++ sed -n 1,170p .venv/lib/python3.12/site-packages/holoscan/core/__init__.py
+# SPDX-FileCopyrightText: Copyright (c) 2022-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""This module provides a Python API for the core C++ API classes.
+
+The `Application` class is the primary class that should be derived from to
+create a custom application.
+
+.. autosummary::
+
+    holoscan.core.Application
+    holoscan.core.Arg
+    holoscan.core.ArgContainerType
+    holoscan.core.ArgElementType
+    holoscan.core.ArgList
+    holoscan.core.ArgType
+    holoscan.core.AsyncDataLoggerResource
+    holoscan.core.AsyncQueuePolicy
+    holoscan.core.CLIOptions
+    holoscan.core.Clock
+    holoscan.core.ClockInterface
+    holoscan.core.Component
+    holoscan.core.ComponentSpec
+    holoscan.core.Condition
+    holoscan.core.ConditionBase
+    holoscan.core.ConditionType
+    holoscan.core.Config
+    holoscan.core.DataFlowMetric
+    holoscan.core.DataFlowTracker
+    holoscan.core.DataLogger
+    holoscan.core.DataLoggerResource
+    holoscan.core.DefaultFragmentService
+    holoscan.core.DLDevice
+    holoscan.core.DLDeviceType
+    holoscan.core.ExecutionContext
+    holoscan.core.Executor
+    holoscan.core.Fragment
+    holoscan.core.FlowInfo
+    holoscan.core.Fragment
+    holoscan.core.Graph
+    holoscan.core.FragmentService
+    holoscan.core.InputContext
+    holoscan.core.IOSpec
+    holoscan.core.Message
+    holoscan.core.MetadataDictionary
+    holoscan.core.MetadataPolicy
+    holoscan.core.MultiMessageConditionInfo
+    holoscan.core.NetworkContext
+    holoscan.core.Operator
+    holoscan.core.OperatorBase
+    holoscan.core.OperatorSpec
+    holoscan.core.OperatorStatus
+    holoscan.core.OutputContext
+    holoscan.core.ParameterFlag
+    holoscan.core.arg_to_py_object
+    holoscan.core.arglist_to_kwargs
+    holoscan.core.Resource
+    holoscan.core.ResourceBase
+    holoscan.core.SchedulingStatusType
+    holoscan.core.ServiceDriverEndpoint
+    holoscan.core.ServiceWorkerEndpoint
+    holoscan.core.Subgraph
+    holoscan.core.Tensor
+    holoscan.core.Tracker
+    holoscan.core.kwargs_to_arglist
+    holoscan.core.py_object_to_arg
+"""
+
+import logging
+import sys
+
+# Note: Python 3.7+ expects the threading module to be initialized (imported) before additional
+# threads are created (by C++ modules using pybind11).
+# Otherwise you will get an assert tlock.locked() error on exit.
+# (CLARAHOLOS-765)
+import threading as _threading  # noqa: F401, I001
+import warnings
+from collections.abc import Callable
+
+# Add ThreadPoolExecutor to imports if not already there
+from concurrent.futures import ThreadPoolExecutor
+
+# Check stack size and warn if insufficient
+try:
+    import resource
+
+    # Get current stack size limit
+    soft_limit, hard_limit = resource.getrlimit(resource.RLIMIT_STACK)
+
+    # Recommended minimum stack size (32 MB)
+    RECOMMENDED_STACK_SIZE = 32 * 1024 * 1024
+
+    # Check if soft limit is set and is below recommended size
+    if soft_limit != resource.RLIM_INFINITY and soft_limit < RECOMMENDED_STACK_SIZE:
+        warnings.warn(
+            f"Current stack size ({soft_limit / (1024 * 1024):.1f} MB) is below the "
+            f"recommended minimum ({RECOMMENDED_STACK_SIZE / (1024 * 1024):.1f} MB). "
+            f"This may cause segmentation faults or crashes. "
+            f"Consider increasing the stack size with 'ulimit -s {RECOMMENDED_STACK_SIZE // 1024}'"
+            f", or if using Docker, launch the container with "
+            f"'--ulimit stack={RECOMMENDED_STACK_SIZE}'.",
+            RuntimeWarning,
+            stacklevel=1,
+        )
+except (ImportError, OSError, ValueError):
+    # resource module not available (e.g., on Windows) or error getting limits
+    pass
+
+# Import statements for the C++ API classes
+from ..graphs._graphs import FragmentGraph, OperatorGraph
+from ._core import Application as _Application
+from ._core import (
+    Arg,
+    ArgContainerType,
+    ArgElementType,
+    ArgList,
+    ArgType,
+    AsyncDataLoggerResource,
+    AsyncQueuePolicy,
+    CLIOptions,
+    Clock,
+    ClockInterface,
+    Component,
+    ConditionBase,
+    ConditionType,
+    Config,
+    DataFlowMetric,
+    DataFlowTracker,
+    DataLogger,
+    DataLoggerResource,
+    DistributedAppService,
+    DLDevice,
+    DLDeviceType,
+    Executor,
+    FlowInfo,
+    FragmentService,
+    IOSpec,
+    Message,
+    MetadataDictionary,
+    MetadataPolicy,
+    MultiMessageConditionInfo,
+    NetworkContext,
+    OperatorBase,
+    OperatorStatus,
+    ParameterFlag,
+    ResourceBase,
+    Scheduler,
+    SchedulingStatusType,
+    ServiceDriverEndpoint,
+    ServiceWorkerEndpoint,
+    arg_to_py_object,
+    arglist_to_kwargs,
+    kwargs_to_arglist,
+    py_object_to_arg,
+)
+from ._core import DefaultFragmentService as _DefaultFragmentService
+from ._core import Fragment as _Fragment
+from ._core import PyComponentSpec as ComponentSpec
+from ._core import PyExecutionContext as ExecutionContext
++ command -v gdb strace
++ .venv/bin/python -
+SIZE MISMATCH holoscan/lib/libholoscan_core.so.3.10.0 actual 16777216 expected 26592448
+SIZE MISMATCH holoscan_cu12-3.10.0.dist-info/METADATA actual 6843 expected 6864
+SIZE MISMATCH holoscan_cu12-3.10.0.dist-info/symlinks.txt actual 9670 expected 11560
+Holoscan wheel RECORD verified files: 131 issues: 3
++ .venv/bin/python -
+Wheel URL: https://files.pythonhosted.org/packages/0a/3e/97a08e37c9efefefb1e7b48f8da707efc69d21ee94914fa249c422a1b383/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl
+Wheel cache candidate: .cache/pip/http-v2/3/8/9/2/f/3892fc19473ed7fb6b9abbfd3a4729064ebb703fea136da338365cca.body
+Wheel cache file size: 36017694
+SHA-256: d9734c1a7ea1ae745089b927f80585bd62d367aa56f1ab40c525780a92c95673
+Cached Holoscan wheel SHA-256: PASS

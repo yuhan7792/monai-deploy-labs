@@ -1,0 +1,42 @@
+17:import torch
+21:from monai.deploy.operators.dicom_text_sr_writer_operator import DICOMTextSRWriterOperator, EquipmentInfo, ModelInfo
+22:from monai.transforms import Compose, EnsureChannelFirst, EnsureType, ScaleIntensity
+98:    # For testing the app directly, the model should be at the following path.
+99:    MODEL_LOCAL_PATH = Path(os.environ.get("HOLOSCAN_MODEL_PATH", Path.cwd() / "model/model.ts"))
+106:        model_name: Optional[str] = "",
+107:        model_path: Path = MODEL_LOCAL_PATH,
+114:        model_name (str, optional): Name of the model. Default to "" for single model app.
+115:        model_path (Path): Path to the model file. Defaults to model/models.ts of current working dir.
+119:        # the names used for the model inference input and output
+133:        # Need the name when there are multiple models loaded
+134:        self._model_name = model_name.strip() if isinstance(model_name, str) else ""
+135:        # Need the path to load the models when they are not loaded in the execution context
+136:        self.model_path = model_path
+138:        self.model = self._get_model(self.app_context, self.model_path, self._model_name)
+143:    def _get_model(self, app_context: AppContext, model_path: Path, model_name: str):
+144:        """Load the model with the given name from context or model path
+147:            app_context (AppContext): The application context object holding the model(s)
+148:            model_path (Path): The path to the model file, as a backup to load model directly
+149:            model_name (str): The name of the model, when multiples are loaded in the context
+152:        if app_context.models:
+153:            # `app_context.models.get(model_name)` returns a model instance if exists.
+154:            # If model_name is not specified and only one model exists, it returns that model.
+155:            model = app_context.models.get(model_name)
+157:            model = torch.jit.load(
+158:                MedNISTClassifierOperator.MODEL_LOCAL_PATH,
+159:                map_location=torch.device("cuda" if torch.cuda.is_available() else "cpu"),
+162:        return model
+173:        return Compose([EnsureChannelFirst(channel_dim="no_channel"), ScaleIntensity(), EnsureType()])
+178:        import torch
+181:        image_tensor = self.transform(img)  # (1, 64, 64), torch.float64
+182:        image_tensor = image_tensor[None].float()  # (1, 1, 64, 64), torch.float32
+184:        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+187:        with torch.no_grad():
+188:            outputs = self.model(image_tensor)
+210:    def compose(self):
+215:        model_path = Path(app_context.model_path)
+218:            self, app_context=app_context, output_folder=app_output_path, model_path=model_path, name="classifier_op"
+221:        my_model_info = ModelInfo("MONAI WG Trainer", "MEDNIST Classifier", "0.1", "1234")
+222:        my_equipment = EquipmentInfo(manufacturer="MOANI Deploy App SDK", manufacturer_model="DICOM SR Writer")
+227:            model_info=my_model_info,
+237:if __name__ == "__main__":

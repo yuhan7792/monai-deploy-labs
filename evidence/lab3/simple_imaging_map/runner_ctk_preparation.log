@@ -1,0 +1,18 @@
++ curl --fail --silent --show-error --location --max-time 30 https://nvidia.github.io/libnvidia-container/gpgkey -o NVIDIA.gpg.asc
++ curl --fail --silent --show-error --location --max-time 30 https://nvidia.github.io/libnvidia-container/stable/deb/amd64/InRelease -o InRelease
++ mkdir -m 700 gnupg
++ gpg --batch --homedir /home/nicole819021/projects/monai-deploy-labs/.cache/lab3/nvidia-ctk/gnupg --show-keys --with-fingerprint NVIDIA.gpg.asc
+gpg: keybox '/home/nicole819021/projects/monai-deploy-labs/.cache/lab3/nvidia-ctk/gnupg/pubring.kbx' created
+pub   rsa4096 2017-09-28 [SCE]
+      C95B 321B 61E8 8C18 09C4  F759 DDCA E044 F796 ECB0
+uid                      NVIDIA CORPORATION (Open Source Projects) <cudatools@nvidia.com>
+sub   rsa2048 2019-09-18 [S] [expired: 2021-06-16]
+
++ gpg --batch --homedir /home/nicole819021/projects/monai-deploy-labs/.cache/lab3/nvidia-ctk/gnupg --dearmor --output NVIDIA.gpg NVIDIA.gpg.asc
++ gpgv --keyring /home/nicole819021/projects/monai-deploy-labs/.cache/lab3/nvidia-ctk/NVIDIA.gpg --output Release InRelease
+gpgv: Signature made Tue Nov 10 03:35:57 2026 CST
+gpgv:                using RSA key C95B321B61E88C1809C4F759DDCAE044F796ECB0
+gpgv: Good signature from "NVIDIA CORPORATION (Open Source Projects) <cudatools@nvidia.com>"
++ curl --fail --silent --show-error --location --max-time 30 https://nvidia.github.io/libnvidia-container/stable/deb/amd64/Packages.gz -o Packages.gz
+curl: (22) The requested URL returned error: 404
+Exit Code: 22

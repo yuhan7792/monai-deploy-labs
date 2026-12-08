@@ -1,0 +1,173 @@
++ set -e
++ expected=b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git -C upstream/monai-deploy-app-sdk remote get-url origin
++ origin=https://github.com/Project-MONAI/monai-deploy-app-sdk.git
+++ git -C upstream/monai-deploy-app-sdk rev-parse 'refs/tags/3.5.0^{commit}'
++ tag_commit=b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git -C upstream/monai-deploy-app-sdk rev-parse HEAD
++ head=b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ timeout 15 git ls-remote https://github.com/Project-MONAI/monai-deploy-app-sdk.git 'refs/tags/3.5.0^{}'
++ remote='b37d0946c9b2d2e8d52e7a85134599e07e2079cf	refs/tags/3.5.0^{}'
++ printf 'origin=%s\ntag_commit=%s\nHEAD=%s\nremote=%s\n' https://github.com/Project-MONAI/monai-deploy-app-sdk.git b37d0946c9b2d2e8d52e7a85134599e07e2079cf b37d0946c9b2d2e8d52e7a85134599e07e2079cf 'b37d0946c9b2d2e8d52e7a85134599e07e2079cf	refs/tags/3.5.0^{}'
+origin=https://github.com/Project-MONAI/monai-deploy-app-sdk.git
+tag_commit=b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+HEAD=b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+remote=b37d0946c9b2d2e8d52e7a85134599e07e2079cf	refs/tags/3.5.0^{}
++ test https://github.com/Project-MONAI/monai-deploy-app-sdk.git = https://github.com/Project-MONAI/monai-deploy-app-sdk.git
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git --no-optional-locks -C upstream/monai-deploy-app-sdk status --porcelain=v1
++ test -z ''
++ echo 'SDK Git verification Exit Code: 0'
+SDK Git verification Exit Code: 0
++ check_example simple_imaging_app app.py __main__.py app.yaml gaussian_operator.py median_operator.py sobel_operator.py input/brain_mr_input.jpg
++ local name=simple_imaging_app
++ shift
++ local app=upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app
++ local report=evidence/environment/post_repair_simple_imaging_app_plan.json
++ set -e
++ for f in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt
+bf8747be379f8a5e89a085f01bdd0cb29aa55aa385922f108e693feee56c646c  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt
++ for f in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py
+33d3a6e9ec4ae875c503f98a7283129772b7937809d3fb32143b70c32aab0ee1  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py
++ for f in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/__main__.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/__main__.py
+674bf2848f7a0d4c7b039ee5f429a17da5fda96edc2be6873ece41a12bf74d93  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/__main__.py
++ for f in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.yaml
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.yaml
+ab9380ef657efc8be4d292797e819c19f306dee073e73d01abdb346f4d54ef84  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.yaml
++ for f in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/gaussian_operator.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/gaussian_operator.py
+99f515e61caf5394dd76173d8811887293fd4b96400a1b736f10f3e512d8c82d  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/gaussian_operator.py
++ for f in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/median_operator.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/median_operator.py
+f964ba60a4e1063a099e1ca2d2f05c78fd15f4d21a6541de815f1ca17e4dd33b  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/median_operator.py
++ for f in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/sobel_operator.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/sobel_operator.py
+98eb46223660ff27412be5a1636fc73a25b2fe0b9db30dc329634118315ffe9c  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/sobel_operator.py
++ for f in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg
+be9c43c5c785e86c4bac33a742e7e08084764458c375edc2734a8b047ccef1a6  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg
++ echo 'simple_imaging_app files Exit Code: 0'
+simple_imaging_app files Exit Code: 0
++ set -e
++ .venv/bin/python -m pip install --dry-run --no-index --report evidence/environment/post_repair_simple_imaging_app_plan.json -c evidence/environment/install-constraints.txt -r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt
+Requirement already satisfied: scikit-image in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (0.26.0)
+Requirement already satisfied: setuptools>=59.5.0 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 2)) (81.0.0)
+Requirement already satisfied: numpy>=1.24 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (1.26.4)
+Requirement already satisfied: scipy>=1.11.4 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (1.17.1)
+Requirement already satisfied: networkx>=3.0 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (3.7)
+Requirement already satisfied: pillow>=10.1 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (13.0.0)
+Requirement already satisfied: imageio!=2.35.0,>=2.33 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (2.38.2)
+Requirement already satisfied: tifffile>=2022.8.12 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (2026.3.3)
+Requirement already satisfied: packaging>=21 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (25.0)
+Requirement already satisfied: lazy-loader>=0.4 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (0.6)
++ .venv/bin/python -c 'import json,sys; result=json.load(open(sys.argv[1])); assert not result["install"]; print("All declared requirements are installed; no wheel changes requested.")' evidence/environment/post_repair_simple_imaging_app_plan.json
+All declared requirements are installed; no wheel changes requested.
++ echo 'simple_imaging_app dependency metadata Exit Code: 0'
+simple_imaging_app dependency metadata Exit Code: 0
++ check_example mednist_classifier_monaideploy mednist_classifier_monaideploy.py app.yaml
++ local name=mednist_classifier_monaideploy
++ shift
++ local app=upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy
++ local report=evidence/environment/post_repair_mednist_classifier_monaideploy_plan.json
++ set -e
++ for f in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt
+f90392e41e72ab1a443af2fdb85b76636ca3c5a1fb58fc85dd600a9db1d43321  upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt
++ for f in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py
+fad57f35b1a77970bf1210a96c3eeaccaf4114c86b9d2fa5cd4010fe2cc18d7e  upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py
++ for f in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/app.yaml
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/app.yaml
+2de950fcf05dcc537e40a7ce634059f852d2d180ee6fde5753bb1015ec488f51  upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/app.yaml
++ echo 'mednist_classifier_monaideploy files Exit Code: 0'
+mednist_classifier_monaideploy files Exit Code: 0
++ set -e
++ .venv/bin/python -m pip install --dry-run --no-index --report evidence/environment/post_repair_mednist_classifier_monaideploy_plan.json -c evidence/environment/install-constraints.txt -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt
+Requirement already satisfied: monai>=1.2.0 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (1.5.1)
+Requirement already satisfied: Pillow>=8.4.0 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 2)) (13.0.0)
+Requirement already satisfied: pydicom>=2.3.0 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 3)) (3.0.2)
+Requirement already satisfied: highdicom>=0.18.2 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 4)) (0.29.1)
+Requirement already satisfied: SimpleITK>=2.0.0 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 5)) (2.5.8)
+Requirement already satisfied: setuptools>=59.5.0 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 6)) (81.0.0)
+Requirement already satisfied: numpy<3.0,>=1.24 in ./.venv/lib/python3.12/site-packages (from monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (1.26.4)
+Requirement already satisfied: torch>=2.4.1 in ./.venv/lib/python3.12/site-packages (from monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (2.8.0+cu128)
+Requirement already satisfied: pyjpegls>=1.0.0 in ./.venv/lib/python3.12/site-packages (from highdicom>=0.18.2->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 4)) (1.4.0)
+Requirement already satisfied: typing-extensions>=4.0.0 in ./.venv/lib/python3.12/site-packages (from highdicom>=0.18.2->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 4)) (4.16.0)
+Requirement already satisfied: packaging>=17.1 in ./.venv/lib/python3.12/site-packages (from highdicom>=0.18.2->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 4)) (25.0)
+Requirement already satisfied: filelock in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (4.3.3)
+Requirement already satisfied: sympy>=1.13.3 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (1.14.0)
+Requirement already satisfied: networkx in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (3.7)
+Requirement already satisfied: jinja2 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: fsspec in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (2026.9.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.3 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (2.27.3)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (1.13.1.3)
+Requirement already satisfied: triton==3.4.0 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (3.4.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./.venv/lib/python3.12/site-packages (from sympy>=1.13.3->torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in ./.venv/lib/python3.12/site-packages (from jinja2->torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (3.0.4)
++ .venv/bin/python -c 'import json,sys; result=json.load(open(sys.argv[1])); assert not result["install"]; print("All declared requirements are installed; no wheel changes requested.")' evidence/environment/post_repair_mednist_classifier_monaideploy_plan.json
+All declared requirements are installed; no wheel changes requested.
++ echo 'mednist_classifier_monaideploy dependency metadata Exit Code: 0'
+mednist_classifier_monaideploy dependency metadata Exit Code: 0
++ find upstream/monai-deploy-app-sdk .cache -iname classifier.zip -o -iname mednist_classifier_data.zip -o -iname AbdomenCT_007000.jpeg
++ echo 'MedNIST asset search Exit Code: 0'
+MedNIST asset search Exit Code: 0
++ .venv/bin/python -c 'import json; from importlib.metadata import distribution; p = distribution("highdicom").locate_file("highdicom/_standard/module_attribute_map.json"); print(p, flush=True); data=json.loads(p.read_bytes()); print("JSON entries:", len(data))'
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/highdicom/_standard/module_attribute_map.json
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 677074 column 2 (char 16777216)
++ echo 'MedNIST highdicom JSON integrity Exit Code: 1'
+MedNIST highdicom JSON integrity Exit Code: 1
++ date -Is
+2026-12-08T16:25:25+08:00
++ df -B1 --output=target,avail . /mnt/c /mnt/d
+Mounted on                                            Avail
+/home/nicole819021/projects/monai-deploy-labs 1005195206656
+/mnt/c                                          64359362560
+/mnt/d                                         460304093184
++ df -hP . /mnt/c /mnt/d
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   20G  937G   3% /home/nicole819021/projects/monai-deploy-labs
+C:\             450G  390G   60G  87% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
++ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       1.8Gi       490Mi        37Mi       5.3Gi       5.6Gi
+Swap:          2.0Gi       888Ki       2.0Gi

@@ -1,0 +1,208 @@
+2026-12-08T15:17:23+08:00
+
++ timeout 8 getent ahosts github.com
+20.27.163.208   STREAM github.com
+20.27.163.208   DGRAM  
+20.27.163.208   RAW    
+DNS exit=0
++ curl -sSL --connect-timeout 5 --max-time 10 -o /dev/null -w HTTP https://github.com/Project-MONAI/monai-deploy-app-sdk
+HTTP 200
+HTTPS exit=0
+
++ timeout 8 getent ahosts pypi.org
+151.101.128.223 STREAM pypi.org
+151.101.128.223 DGRAM  
+151.101.128.223 RAW    
+151.101.64.223  STREAM 
+151.101.64.223  DGRAM  
+151.101.64.223  RAW    
+151.101.0.223   STREAM 
+151.101.0.223   DGRAM  
+151.101.0.223   RAW    
+151.101.192.223 STREAM 
+151.101.192.223 DGRAM  
+151.101.192.223 RAW    
+2a04:4e42:400::223 STREAM 
+2a04:4e42:400::223 DGRAM  
+2a04:4e42:400::223 RAW    
+2a04:4e42::223  STREAM 
+2a04:4e42::223  DGRAM  
+2a04:4e42::223  RAW    
+2a04:4e42:200::223 STREAM 
+2a04:4e42:200::223 DGRAM  
+2a04:4e42:200::223 RAW    
+2a04:4e42:600::223 STREAM 
+2a04:4e42:600::223 DGRAM  
+2a04:4e42:600::223 RAW    
+DNS exit=0
++ curl -sSL --connect-timeout 5 --max-time 10 -o /dev/null -w HTTP https://pypi.org/simple/monai-deploy-app-sdk/
+HTTP 200
+HTTPS exit=0
+
++ timeout 8 getent ahosts files.pythonhosted.org
+151.101.64.223  STREAM dualstack.python.map.fastly.net
+151.101.64.223  DGRAM  
+151.101.64.223  RAW    
+151.101.128.223 STREAM 
+151.101.128.223 DGRAM  
+151.101.128.223 RAW    
+151.101.192.223 STREAM 
+151.101.192.223 DGRAM  
+151.101.192.223 RAW    
+151.101.0.223   STREAM 
+151.101.0.223   DGRAM  
+151.101.0.223   RAW    
+2a04:4e42:600::223 STREAM 
+2a04:4e42:600::223 DGRAM  
+2a04:4e42:600::223 RAW    
+2a04:4e42:400::223 STREAM 
+2a04:4e42:400::223 DGRAM  
+2a04:4e42:400::223 RAW    
+2a04:4e42::223  STREAM 
+2a04:4e42::223  DGRAM  
+2a04:4e42::223  RAW    
+2a04:4e42:200::223 STREAM 
+2a04:4e42:200::223 DGRAM  
+2a04:4e42:200::223 RAW    
+DNS exit=0
++ curl -sSL --connect-timeout 5 --max-time 10 -o /dev/null -w HTTP https://files.pythonhosted.org/
+HTTP 404
+HTTPS exit=0
+
++ timeout 8 getent ahosts download.pytorch.org
+3.169.137.102   STREAM d21usjoq99fcb9.cloudfront.net
+3.169.137.102   DGRAM  
+3.169.137.102   RAW    
+3.169.137.100   STREAM 
+3.169.137.100   DGRAM  
+3.169.137.100   RAW    
+3.169.137.77    STREAM 
+3.169.137.77    DGRAM  
+3.169.137.77    RAW    
+3.169.137.13    STREAM 
+3.169.137.13    DGRAM  
+3.169.137.13    RAW    
+2600:9000:284f:e600:d:607e:4540:93a1 STREAM 
+2600:9000:284f:e600:d:607e:4540:93a1 DGRAM  
+2600:9000:284f:e600:d:607e:4540:93a1 RAW    
+2600:9000:284f:400:d:607e:4540:93a1 STREAM 
+2600:9000:284f:400:d:607e:4540:93a1 DGRAM  
+2600:9000:284f:400:d:607e:4540:93a1 RAW    
+2600:9000:284f:8600:d:607e:4540:93a1 STREAM 
+2600:9000:284f:8600:d:607e:4540:93a1 DGRAM  
+2600:9000:284f:8600:d:607e:4540:93a1 RAW    
+2600:9000:284f:c600:d:607e:4540:93a1 STREAM 
+2600:9000:284f:c600:d:607e:4540:93a1 DGRAM  
+2600:9000:284f:c600:d:607e:4540:93a1 RAW    
+2600:9000:284f:1a00:d:607e:4540:93a1 STREAM 
+2600:9000:284f:1a00:d:607e:4540:93a1 DGRAM  
+2600:9000:284f:1a00:d:607e:4540:93a1 RAW    
+2600:9000:284f:5000:d:607e:4540:93a1 STREAM 
+2600:9000:284f:5000:d:607e:4540:93a1 DGRAM  
+2600:9000:284f:5000:d:607e:4540:93a1 RAW    
+2600:9000:284f:1800:d:607e:4540:93a1 STREAM 
+2600:9000:284f:1800:d:607e:4540:93a1 DGRAM  
+2600:9000:284f:1800:d:607e:4540:93a1 RAW    
+2600:9000:284f:8800:d:607e:4540:93a1 STREAM 
+2600:9000:284f:8800:d:607e:4540:93a1 DGRAM  
+2600:9000:284f:8800:d:607e:4540:93a1 RAW    
+DNS exit=0
++ curl -sSL --connect-timeout 5 --max-time 10 -o /dev/null -w HTTP https://download.pytorch.org/whl/cu128/torch/
+HTTP 200
+HTTPS exit=0
+
++ timeout 8 getent ahosts download-r2.pytorch.org
+104.18.8.52     STREAM download-r2.pytorch.org.cdn.cloudflare.net
+104.18.8.52     DGRAM  
+104.18.8.52     RAW    
+104.18.9.52     STREAM 
+104.18.9.52     DGRAM  
+104.18.9.52     RAW    
+2606:4700::6812:834 STREAM 
+2606:4700::6812:834 DGRAM  
+2606:4700::6812:834 RAW    
+2606:4700::6812:934 STREAM 
+2606:4700::6812:934 DGRAM  
+2606:4700::6812:934 RAW    
+DNS exit=0
++ curl -sSL --connect-timeout 5 --max-time 10 -o /dev/null -w HTTP https://download-r2.pytorch.org/whl/
+HTTP 200
+HTTPS exit=0
+
++ timeout 8 getent ahosts pypi.nvidia.com
+203.66.199.17   STREAM e33907.d.akamaiedge.net
+203.66.199.17   DGRAM  
+203.66.199.17   RAW    
+203.66.199.32   STREAM 
+203.66.199.32   DGRAM  
+203.66.199.32   RAW    
+DNS exit=0
++ curl -sSL --connect-timeout 5 --max-time 10 -o /dev/null -w HTTP https://pypi.nvidia.com/
+HTTP 200
+HTTPS exit=0
+
++ timeout 8 getent ahosts nvcr.io
+44.253.134.134  STREAM nvcr.io
+44.253.134.134  DGRAM  
+44.253.134.134  RAW    
+32.188.30.241   STREAM 
+32.188.30.241   DGRAM  
+32.188.30.241   RAW    
+DNS exit=0
++ curl -sSL --connect-timeout 5 --max-time 10 -o /dev/null -w HTTP https://nvcr.io/v2/
+HTTP 401
+HTTPS exit=0
+
++ timeout 8 getent ahosts registry-1.docker.io
+184.194.21.123  STREAM registry-1.docker.io
+184.194.21.123  DGRAM  
+184.194.21.123  RAW    
+35.174.58.52    STREAM 
+35.174.58.52    DGRAM  
+35.174.58.52    RAW    
+52.200.229.84   STREAM 
+52.200.229.84   DGRAM  
+52.200.229.84   RAW    
+98.86.33.17     STREAM 
+98.86.33.17     DGRAM  
+98.86.33.17     RAW    
+3.229.54.15     STREAM 
+3.229.54.15     DGRAM  
+3.229.54.15     RAW    
+100.30.6.23     STREAM 
+100.30.6.23     DGRAM  
+100.30.6.23     RAW    
+54.210.248.85   STREAM 
+54.210.248.85   DGRAM  
+54.210.248.85   RAW    
+32.199.21.222   STREAM 
+32.199.21.222   DGRAM  
+32.199.21.222   RAW    
+2600:1f18:2148:bc02:8ed8:3b8d:deda:4eda STREAM 
+2600:1f18:2148:bc02:8ed8:3b8d:deda:4eda DGRAM  
+2600:1f18:2148:bc02:8ed8:3b8d:deda:4eda RAW    
+2600:1f18:2148:bc02:d95c:2dbd:9b99:8992 STREAM 
+2600:1f18:2148:bc02:d95c:2dbd:9b99:8992 DGRAM  
+2600:1f18:2148:bc02:d95c:2dbd:9b99:8992 RAW    
+2600:1f18:2148:bc02:15f0:8067:8529:6122 STREAM 
+2600:1f18:2148:bc02:15f0:8067:8529:6122 DGRAM  
+2600:1f18:2148:bc02:15f0:8067:8529:6122 RAW    
+2600:1f18:2148:bc01:6d6d:2e11:d104:44d9 STREAM 
+2600:1f18:2148:bc01:6d6d:2e11:d104:44d9 DGRAM  
+2600:1f18:2148:bc01:6d6d:2e11:d104:44d9 RAW    
+2600:1f18:2148:bc00:7395:f85f:8f61:53c4 STREAM 
+2600:1f18:2148:bc00:7395:f85f:8f61:53c4 DGRAM  
+2600:1f18:2148:bc00:7395:f85f:8f61:53c4 RAW    
+2600:1f18:2148:bc01:316:78d2:dbff:fcfc STREAM 
+2600:1f18:2148:bc01:316:78d2:dbff:fcfc DGRAM  
+2600:1f18:2148:bc01:316:78d2:dbff:fcfc RAW    
+2600:1f18:2148:bc01:521e:6b8:7708:a8db STREAM 
+2600:1f18:2148:bc01:521e:6b8:7708:a8db DGRAM  
+2600:1f18:2148:bc01:521e:6b8:7708:a8db RAW    
+2600:1f18:2148:bc02:79f5:e0ce:54ab:4f3d STREAM 
+2600:1f18:2148:bc02:79f5:e0ce:54ab:4f3d DGRAM  
+2600:1f18:2148:bc02:79f5:e0ce:54ab:4f3d RAW    
+DNS exit=0
++ curl -sSL --connect-timeout 5 --max-time 10 -o /dev/null -w HTTP https://registry-1.docker.io/v2/
+HTTP 401
+HTTPS exit=0

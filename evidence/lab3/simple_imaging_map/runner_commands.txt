@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Slide 30 from the official repository root:
+# APP=examples/apps/simple_imaging_app
+# monai-deploy run "$TAG" -i "$APP/input" -o ./out_map
+# ls -lh out_map
+# Here -o points to a new, dedicated evidence directory.
+
+ev=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+project=$(cd -- "$ev/../../.." && pwd -P)
+tag=$1
+suffix=${2-}
+source "$project/.venv/bin/activate"
+ulimit -c 0
+ulimit -S -s 32768
+export PYTHONDONTWRITEBYTECODE=1
+repo="$project/upstream/monai-deploy-app-sdk"
+cd "$repo"
+APP=examples/apps/simple_imaging_app
+output="$ev/output${suffix}"
+log="$ev/runner_execution${suffix}.log"
+stdout="$ev/runner_stdout${suffix}.log"
+stderr="$ev/runner_stderr${suffix}.log"
+timing="$ev/runner_timing${suffix}.txt"
+test ! -e "$output" && test ! -L "$output" || exit 1
+test ! -e "$stdout" && test ! -e "$stderr" || exit 1
+cmp "$APP/input/brain_mr_input.jpg" "$project/evidence/lab1/baseline/input/brain_mr_input.jpg"
+docker images --format '{{.Repository}}:{{.Tag}}' | grep -Fx "$tag"
+cmd=(monai-deploy run "$tag" -i "$APP/input" -o "$output")
+{
+    date -Is
+    sha256sum "$APP/input/brain_mr_input.jpg"
+    printf '$ '; printf '%q ' "${cmd[@]}"; printf '\n'
+    printf 'Started: %s\n' "$(date -Is)"
+} | tee -a "$log"
+
+TIMEFORMAT='Wall clock: %3R seconds'
+if { time timeout --kill-after=10s 180s "${cmd[@]}" >"$stdout" 2>"$stderr"; } 2>"$timing"; then
+    status=0
+else
+    status=$?
+fi
+{
+    printf 'Finished: %s\nExit Code: %s\n' "$(date -Is)" "$status"
+    cat "$timing"
+    printf '\n--- stdout ---\n'
+    cat "$stdout"
+    printf '\n--- stderr ---\n'
+    cat "$stderr"
+} | tee -a "$log"
+if [ "$status" -eq 135 ] || rg -qi 'Bus error|Input/output error|No space left on device|Errno 5\]|Errno 28\]' "$log"; then
+    echo 'STOP: Bus error or storage failure' | tee -a "$log"
+    exit 135
+fi
+
+container=$(sed -n 's/.*Launching container (\([a-f0-9]*\)) using image.*/\1/p' "$stderr" | tail -n 1)
+if [ -n "$container" ]; then
+    docker container inspect "$container" > "$ev/runner_container_inspect${suffix}.json"
+fi
+if [ "$status" -ne 0 ]; then exit "$status"; fi
+test -n "$container"
+test "$(docker container inspect --format '{{.State.Status}}:{{.State.ExitCode}}' "$container")" = exited:0
+{
+    docker container inspect --format 'State={{.State.Status}} Exit={{.State.ExitCode}} Runtime={{.HostConfig.Runtime}} IPC={{.HostConfig.IpcMode}} ShmBytes={{.HostConfig.ShmSize}} NanoCPUs={{.HostConfig.NanoCpus}} Memory={{.HostConfig.Memory}} Mounts={{json .Mounts}}' "$container"
+    ls -lh "$output"
+    find "$output" -type f -printf '%P (%s bytes)\n' | sort
+    test -s "$output/final_output.png"
+    sha256sum "$output/final_output.png"
+    git diff --exit-code HEAD
+} 2>&1 | tee -a "$log"

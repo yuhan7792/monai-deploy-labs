@@ -1,0 +1,74 @@
+{
+  "version": "1",
+  "pip_version": "26.3",
+  "install": [
+    {
+      "download_info": {
+        "url": "file:///home/nicole819021/projects/monai-deploy-labs/.cache/monai-wheels/monai_deploy_app_sdk-3.5.0-py3-none-any.whl",
+        "archive_info": {
+          "hashes": {
+            "sha256": "4f22ef027925129b433725f8dc4d4d772dc54bce7e0bab2660056cf4c5855603"
+          },
+          "hash": "sha256=4f22ef027925129b433725f8dc4d4d772dc54bce7e0bab2660056cf4c5855603"
+        }
+      },
+      "is_direct": false,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.4",
+        "name": "monai-deploy-app-sdk",
+        "version": "3.5.0",
+        "dynamic": [
+          "license-file"
+        ],
+        "platform": [
+          "OS Independent"
+        ],
+        "summary": "A framework and associated tools to design, verify and analyze performance of MONAI apps",
+        "description": "<p align=\"center\">\n<img src=\"https://raw.githubusercontent.com/Project-MONAI/MONAI/dev/docs/images/MONAI-logo-color.png\" width=\"50%\" alt='project-monai'>\n</p>\n\n💡 If you want to know more about MONAI Deploy WG vision, overall structure, and guidelines, please read [MONAI Deploy](https://github.com/Project-MONAI/monai-deploy) main repo first.\n\n# MONAI Deploy App SDK\n[![License](https://img.shields.io/badge/license-Apache%202.0-green.svg)](LICENSE)\n\n\nMONAI Deploy App SDK offers a framework and associated tools to design, develop and verify AI-driven applications in the healthcare imaging domain.\n\n## Features\n\n- Build medical imaging inference applications using a flexible, extensible & usable Pythonic API\n- Easy management of inference applications via programmable Directed Acyclic Graphs (DAGs)\n- Built-in operators to load DICOM data to be ingested in an inference app\n- Out-of-the-box support for in-proc PyTorch based inference, as well as remote inference via Triton Inference Server\n- Easy incorporation of MONAI based pre and post transformations in the inference application\n- Package inference application with a single command into a portable MONAI Application Package\n- Locally run and debug your inference application using App Runner\n\n## User Guide\n\nUser guide is available at [project-monai.github.io](https://project-monai.github.io/deploy.html).\n\n## Citation\n\nIf you have used MONAI in your research, please cite us! The citation can be exported from: [https://arxiv.org/abs/2212.14177](https://arxiv.org/abs/2212.14177).\n\n## Installation\n\nTo install [the current release](https://pypi.org/project/monai-deploy-app-sdk/), you can simply run:\n\n```bash\npip install monai-deploy-app-sdk\n```\n\n### Prerequisites\n\n- This SDK depends on [NVIDIA Holoscan SDK](https://pypi.org/project/holoscan/) for its core implementation as well as its CLI, hence inherits its prerequisites, e.g. Ubuntu 22.04 with glibc 2.35 on X86-64 and NVIDIA dGPU drivers version 535 or above.\n- [CUDA 12.2](https://developer.nvidia.com/cuda-12-2-0-download-archive) or above is required along with a supported NVIDIA GPU with at least 8GB of video RAM.\n- If inference is not used in an example application and a GPU is not installed, at least [CUDA 12 runtime](https://pypi.org/project/nvidia-cuda-runtime-cu12/) is required, as this is one of the requirements of Holoscan SDK. In addition, the `LIB_LIBRARY_PATH` must be set to include the installed shared library, e.g. in a Python 3.10 env, ```export LD_LIBRARY_PATH=`pwd`/.venv/lib/python3.10/site-packages/nvidia/cuda_runtime/lib:$LD_LIBRARY_PATH```\n- Python: 3.10 to 3.13\n\n## Getting Started\n\nGetting started guide is available at [here](https://project-monai.github.io/deploy.html#getting-started).\n\n```bash\npip install monai-deploy-app-sdk\n\n# Clone monai-deploy-app-sdk repository for accessing examples.\ngit clone https://github.com/Project-MONAI/monai-deploy-app-sdk.git\ncd monai-deploy-app-sdk\n\n# Install necessary dependencies for simple_imaging_app\npip install matplotlib Pillow scikit-image\n\n# Execute the app locally\npython examples/apps/simple_imaging_app/app.py -i examples/apps/simple_imaging_app/input/brain_mr_input.jpg -o output\n\n# Package app (creating MAP Docker image), using `-l DEBUG` option to see progress.\n# Also please note that postfix will be added to user supplied tag for identifying CPU architecture and GPU type etc.\nmonai-deploy package examples/apps/simple_imaging_app -c examples/apps/simple_imaging_app/app.yaml -t simple_app:latest --platform x86_64 -l DEBUG\n\n# Run the app with docker image and an input file locally\n## Copy a test input file to 'input' folder\nmkdir -p input && rm -rf input/*\ncp examples/apps/simple_imaging_app/input/brain_mr_input.jpg input/\n## Launch the app\nmonai-deploy run simple_app-x64-workstation-dgpu-linux-amd64:latest -i input -o output\n```\n\n### [Tutorials](https://monai.readthedocs.io/projects/monai-deploy-app-sdk/en/stable/getting_started/tutorials/index.html)\n\nTutorials are provided to help getting started with the App SDK, to name but a few below.\n\n#### [1) Creating a simple image processing app](https://monai.readthedocs.io/projects/monai-deploy-app-sdk/en/stable/getting_started/tutorials/simple_app.html)\n\n#### [2) Creating MedNIST Classifier app](https://monai.readthedocs.io/projects/monai-deploy-app-sdk/en/stable/getting_started/tutorials/mednist_app.html)\n\nYouTube Video (to be updated with the new version):\n\n- [MedNIST Classification Example](https://www.youtube.com/watch?v=WwjilJFHuU4)\n\n### [3) Creating a Segmentation app](https://monai.readthedocs.io/projects/monai-deploy-app-sdk/en/stable/getting_started/tutorials/segmentation_app.html)\n\nYouTube Video (demonstrating the previous version of the App SDK):\n\n- [Spleen Organ Segmentation - Jupyter Notebook Tutorial](https://www.youtube.com/watch?v=cqDVxzYt9lY)\n- [Spleen Organ Segmentation - Deep Dive](https://www.youtube.com/watch?v=nivgfD4pwWE)\n\n### [4) Creating a Segmentation app including visualization with Clara Viz](https://monai.readthedocs.io/projects/monai-deploy-app-sdk/en/stable/getting_started/tutorials/segmentation_clara-viz_app.html)\n\n### [5) Creating a Segmentation app consuming a MONAI Bundle](https://monai.readthedocs.io/projects/monai-deploy-app-sdk/en/stable/getting_started/tutorials/monai_bundle_app.html)\n\n### [Examples](https://monai.readthedocs.io/projects/monai-deploy-app-sdk/en/stable/getting_started/examples.html)\n\n<https://github.com/Project-MONAI/monai-deploy-app-sdk/tree/main/examples/apps> has example apps that you can see, to name but a few\n\n- simple_imaging_app\n- ai_livertumor_seg_app\n- ai_spleen_seg_app\n- ai_unetr_seg_app\n- dicom_series_to_image_app\n- mednist_classifier_monaideploy\n- ai_remote_infer_app\n\n\n## Contributing\n\nFor guidance on making a contribution to MONAI Deploy App SDK, see the [contributing guidelines](https://github.com/Project-MONAI/monai-deploy/blob/main/CONTRIBUTING.md).\n\n## Community\n\nTo participate, please join the MONAI Deploy App SDK weekly meetings on the [calendar](https://calendar.google.com/calendar/u/0/embed?src=c_954820qfk2pdbge9ofnj5pnt0g@group.calendar.google.com&ctz=America/New_York) and review the [meeting notes](https://docs.google.com/document/d/1viIh3vyP6_gZBKcnu7gb8fU0tm9aWBOcKCMGezIWNQw/edit#).\n\nJoin the conversation on Twitter [@ProjectMONAI](https://twitter.com/ProjectMONAI) or join our [Slack channel](https://forms.gle/QTxJq3hFictp31UM9).\n\nAsk and answer questions over on [MONAI Deploy App SDK's GitHub Discussions tab](https://github.com/Project-MONAI/monai-deploy-app-sdk/discussions).\n\n## Links\n\n- Website: <https://project-monai.github.io/>\n- API documentation: <https://monai.readthedocs.io/projects/monai-deploy-app-sdk/en/stable/modules/index.html>\n- Code: <https://github.com/Project-MONAI/monai-deploy-app-sdk>\n- Project tracker: <https://github.com/Project-MONAI/monai-deploy-app-sdk/projects>\n- Issue tracker: <https://github.com/Project-MONAI/monai-deploy-app-sdk/issues>\n- Wiki: <https://github.com/Project-MONAI/monai-deploy-app-sdk/wiki>\n- Test status: <https://github.com/Project-MONAI/monai-deploy-app-sdk/actions>\n- PyPI package: <https://pypi.org/project/monai-deploy-app-sdk>\n",
+        "description_content_type": "text/markdown; charset=UTF-8",
+        "home_page": "https://github.com/Project-MONAI/",
+        "author": "MONAI Consortium",
+        "author_email": "monai.contact@gmail.com",
+        "license": "Apache License 2.0",
+        "license_file": [
+          "LICENSE"
+        ],
+        "requires_dist": [
+          "numpy>=1.21.6",
+          "holoscan-cu12",
+          "holoscan-cli",
+          "colorama>=0.4.1",
+          "tritonclient[all]>=2.53.0",
+          "typeguard>=3.0.0",
+          "cucim~=21.06; extra == \"all\"",
+          "cucim~=21.06; extra == \"cucim\""
+        ],
+        "requires_python": "<3.14,>=3.10",
+        "project_url": [
+          "Documentation, https://project-monai.github.io/deploy.html",
+          "Bug Tracker, https://github.com/Project-MONAI/monai-deploy-app-sdk/issues",
+          "Source Code, https://github.com/Project-MONAI/monai-deploy-app-sdk"
+        ],
+        "provides_extra": [
+          "all",
+          "cucim"
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.3",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "6.18.58.1-microsoft-standard-WSL2",
+    "platform_system": "Linux",
+    "platform_version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+    "python_full_version": "3.12.3",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "linux"
+  }
+}

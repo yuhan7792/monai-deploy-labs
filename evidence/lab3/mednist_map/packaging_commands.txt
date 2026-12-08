@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT="$HOME/projects/monai-deploy-labs"
+PACKAGING="$PROJECT/experiments/lab3/mednist-packaging"
+MODEL="$PROJECT/assets/mednist/model/classifier.zip"
+
+source "$PROJECT/.venv/bin/activate"
+
+cd "$PACKAGING"
+
+APP=examples/apps/mednist_classifier_monaideploy
+
+monai-deploy package \
+    "$APP/mednist_classifier_monaideploy.py" \
+    -c "$APP/app.yaml" \
+    --models "$MODEL" \
+    -t mednist_app:1.0-holoscan310 \
+    --platform x86_64 \
+    --cuda 12 \
+    -l DEBUG

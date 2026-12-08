@@ -1,0 +1,61 @@
+========== DATE ==========
+Tue Dec  8 16:00:04 CST 2026
+========== MEMORY ==========
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       1.5Gi       2.6Gi        37Mi       3.5Gi       5.9Gi
+Swap:          2.0Gi          0B       2.0Gi
+========== SWAP ==========
+NAME     TYPE      SIZE USED PRIO
+/dev/sdc partition   2G   0B   -2
+========== DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   18G  938G   2% /
+/dev/sdf       1007G   18G  938G   2% /
+C:\             450G  389G   61G  87% /mnt/c
+========== VENV SIZE ==========
+5.7G	.venv
+========== PIP CACHE ==========
+14M	/home/nicole819021/.cache/pip
+========== RUNNING PROCESSES ==========
+      8       2 Sl         01:04 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+========== INSTALL LOG ==========
+Collecting typeguard @ https://files.pythonhosted.org/packages/d3/1e/c766744774d5cdf7733f183b52941ca80e201e9f523900aceb00d832bdb1/typeguard-4.7.0-py3-none-any.whl#sha256=18464521f97ed12123218be0feaa0ede5ec4e55c09ee30ebe3ada7b2266d5674 (from -r .cache/monai-wheels/resolved-requirements.txt (line 79))
+  Downloading typeguard-4.7.0-py3-none-any.whl (38 kB)
+Collecting typing-inspection @ https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl#sha256=bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39 (from -r .cache/monai-wheels/resolved-requirements.txt (line 80))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Collecting brotli @ https://files.pythonhosted.org/packages/b6/cc/b0b5b6b1ff4544bec3a702d5ad2e0badf22db296d16277a6ee59dabaffdc/brotli-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=4b9dd0173ca5e01d1eb307d3c184fe8c09bdc168ede560889b1018d216d38c61 (from -r .cache/monai-wheels/resolved-requirements.txt (line 81))
+  Downloading brotli-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 3.1 MB/s  0:00:00
+Collecting cuda-python @ https://files.pythonhosted.org/packages/6d/95/ccafaacb611941b32e0d8fbf28fae2ad3802b19f947c9548a13cc313b5a0/cuda_python-13.5.1-py3-none-any.whl#sha256=daa778797f40ecaf4a311dabbf989bceb3e11a2da656ef99f4e857c4d636d9fa (from -r .cache/monai-wheels/resolved-requirements.txt (line 82))
+  Downloading cuda_python-13.5.1-py3-none-any.whl (7.6 kB)
+Collecting cuda-bindings @ https://files.pythonhosted.org/packages/84/66/e9c8ab43f7ebeeb0dadf575f76d3a277b7b52157c88c0e1e74a0d9a61611/cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl#sha256=fb2dc7ec757658eaa49cabb6cc940fef6c52e896dfd1c26e13f34f389240e31b (from -r .cache/monai-wheels/resolved-requirements.txt (line 83))
+  Downloading cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (8.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 5.0 MB/s  0:00:01
+Collecting cuda-core @ https://files.pythonhosted.org/packages/85/b3/e6fd847fd26ca09e8c655a2328bca6ae70c3e2c28a6e43a42872ecf1bfa2/cuda_core-1.3.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl#sha256=20860d7953dcdf8c01c649f0b3f89d06b0d8ecd20937075f35df61e75af597f5 (from -r .cache/monai-wheels/resolved-requirements.txt (line 84))
+  Downloading cuda_core-1.3.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (7.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 5.4 MB/s  0:00:01
+Collecting cuda-pathfinder @ https://files.pythonhosted.org/packages/62/8e/e6101ff068e7e78b362879ffc0c7cbfe68c9742943c9b034f009fe19f88f/cuda_pathfinder-1.9.1-py3-none-any.whl#sha256=b743c132f90ad2d1e71d43fd28f31ebcde518f943e50fd44aca62b2a80d5230d (from -r .cache/monai-wheels/resolved-requirements.txt (line 85))
+  Downloading cuda_pathfinder-1.9.1-py3-none-any.whl (63 kB)
+Collecting filelock @ https://files.pythonhosted.org/packages/89/27/26e0ff3ad56081f0b33527ca308ff7ca75bbb6783013f63ba4f1f6cfa894/filelock-4.3.3-py3-none-any.whl#sha256=a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3 (from -r .cache/monai-wheels/resolved-requirements.txt (line 86))
+  Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+Collecting fsspec @ https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl#sha256=8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f (from -r .cache/monai-wheels/resolved-requirements.txt (line 87))
+  Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Collecting perf-analyzer @ https://files.pythonhosted.org/packages/7f/17/a4c74942d3b23aa396076682cd62cfb42b32a37977f3c3dd7ab89ae933fa/perf_analyzer-2.61.0-py3-none-manylinux_2_39_x86_64.whl#sha256=d6c299e139ed81f074a47fbd5aa890cd0139c4b19d58f66fd745704e71c04734 (from -r .cache/monai-wheels/resolved-requirements.txt (line 88))
+  Downloading perf_analyzer-2.61.0-py3-none-manylinux_2_39_x86_64.whl (9.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 1.7 MB/s  0:00:05
+Collecting tzdata @ https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl#sha256=0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec (from -r .cache/monai-wheels/resolved-requirements.txt (line 89))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Collecting zope.event @ https://files.pythonhosted.org/packages/9e/33/848922889e946d4befc415c219fe516af75c49555d8e736e183bfd30db42/zope_event-6.2-py3-none-any.whl#sha256=5e755153ac4faf64c10a4b6dd3307680166a3edf65b38df22df592610f8fa874 (from -r .cache/monai-wheels/resolved-requirements.txt (line 90))
+  Downloading zope_event-6.2-py3-none-any.whl (6.5 kB)
+Collecting zope.interface @ https://files.pythonhosted.org/packages/54/af/0eddc2dd0fcfa3da3a6256c4f58278729076c77296b6f00567b03718026d/zope_interface-8.7-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl#sha256=90aef6e0a9924af18f60528895f2fc50cb634191939d65b10a96d9ced05030b5 (from -r .cache/monai-wheels/resolved-requirements.txt (line 91))
+  Downloading zope_interface-8.7-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl (284 kB)
+Requirement already satisfied: pip>22.0.2 in ./.venv/lib/python3.12/site-packages (from holoscan-cu12 @ https://files.pythonhosted.org/packages/0a/3e/97a08e37c9efefefb1e7b48f8da707efc69d21ee94914fa249c422a1b383/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl#sha256=d9734c1a7ea1ae745089b927f80585bd62d367aa56f1ab40c525780a92c95673->-r .cache/monai-wheels/resolved-requirements.txt (line 18)) (26.3)
+Installing collected packages: simpleitk, nvidia-cusparselt-cu12, mpmath, fastrlock, brotli, zope.interface, zope.event, urllib3, tzdata, typing_extensions, sympy, setuptools, PyYAML, python-rapidjson, pyparsing, pydicom, psutil, protobuf, propcache, pillow, perf-analyzer, packaging, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, multidict, MarkupSafe, kiwisolver, idna, greenlet, fsspec, frozenlist, fonttools, filelock, cycler, cuda-pathfinder, colorama, cloudpickle, charset-normalizer, certifi, attrs, annotated-types, aiohappyeyeballs, yarl, wheel-axle-runtime, typing-inspection, typeguard, triton, tifffile, scipy, requests, python-dateutil, pyjpegls, pydantic_core, nvidia-cusparse-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, ml_dtypes, lazy-loader, Jinja2, ImageIO, grpcio, gevent, cupy-cuda12x, cuda-core, cuda-bindings, contourpy, aiosignal, tritonclient, scikit-image, pydantic, nvidia-cusolver-cu12, matplotlib, holoscan-cu12, highdicom, geventhttpclient, cuda-python, aiohttp, torch, python-on-whales, monai, holoscan-cli, monai-deploy-app-sdk
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 84.2.1
+    Uninstalling setuptools-84.2.1:
+      Successfully uninstalled setuptools-84.2.1
+  Attempting uninstall: packaging
+    Found existing installation: packaging 26.4
+    Uninstalling packaging-26.4:
+      Successfully uninstalled packaging-26.4

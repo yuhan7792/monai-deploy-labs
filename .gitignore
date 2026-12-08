@@ -1,0 +1,58 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Package and build cache
+.cache/
+build/
+dist/
+*.egg-info/
+
+# Local tools and credentials
+.aws/
+.codex/
+.agents/
+.ssh/
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+
+# Nested upstream repositories
+upstream/
+experiments/
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+classifier.zip
+
+# Large archives and container images
+*.tar
+*.tar.gz
+*.whl
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary Word files
+~$*.docx
+
+# Medical data files
+*.dcm
+*.nii
+*.nii.gz

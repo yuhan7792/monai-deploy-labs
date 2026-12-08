@@ -1,0 +1,15 @@
+Stack KiB: 32768
+MPLCONFIGDIR=/home/nicole819021/projects/monai-deploy-labs/.cache/matplotlib
+LD_LIBRARY_PATH=/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
+
+$ .venv/bin/python -X faulthandler -c import\ torch\;\ print\(torch.__version__\,\ torch.__file__\)
+2.8.0+cu128 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/torch/__init__.py
+Exit Code: 0
+
+$ .venv/bin/python -X faulthandler -c import\ holoscan\;\ from\ importlib.metadata\ import\ version\;\ print\(version\(\"holoscan-cu12\"\)\,\ holoscan.__file__\)
+3.10.0 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/__init__.py
+Exit Code: 0
+
+$ .venv/bin/python -X faulthandler -c import\ holoscan.core._core\ as\ core\;\ print\(core.__file__\)
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/core/_core.cpython-312-x86_64-linux-gnu.so
+Exit Code: 0

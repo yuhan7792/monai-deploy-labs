@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Slide 29 original (official repository root):
+# APP=examples/apps/simple_imaging_app
+# monai-deploy package "$APP" -c "$APP/app.yaml" -t simple_app:1.0 --platform x86_64 -l DEBUG
+# docker images | grep simple_app
+#
+# The installed CLI defaults to CUDA 13. Explicit --cuda 12 selects an image
+# family consistent with the installed SDK 3.5.0 holoscan-cu12 dependency.
+
+ev=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+project=$(cd -- "$ev/../../.." && pwd -P)
+source "$project/.venv/bin/activate"
+ulimit -c 0
+ulimit -S -s 32768
+export PYTHONDONTWRITEBYTECODE=1 BUILDKIT_PROGRESS=plain
+if [ "$#" -gt 0 ]; then
+    repo=$(cd -- "$1" && pwd -P)
+    tag=$2
+    suffix=$3
+else
+    repo="$project/upstream/monai-deploy-app-sdk"
+    tag=simple_app:1.0
+    suffix=
+fi
+cd "$repo"
+APP=examples/apps/simple_imaging_app
+log="$ev/packaging_execution${suffix}.log"
+{
+    set -x
+    date -Is
+    pwd -P
+    git rev-parse HEAD
+    git --no-optional-locks status --short
+    df -hP . /mnt/c /mnt/d
+    available=$(df -B1 --output=avail /mnt/c | tail -n 1)
+    test "$available" -ge 32212254720 || { echo 'STOP: C drive below 30 GiB'; exit 1; }
+    set +x
+    echo '$ docker buildx ls'
+    if docker buildx ls; then echo 'Exit Code: 0'; else status=$?; echo "Exit Code: $status"; exit "$status"; fi
+    docker images --format '{{.Repository}}:{{.Tag}}' > "$ev/image_tags_before${suffix}.txt"
+    if awk -F: -v tag="$tag" 'BEGIN { split(tag, a, ":") } $2 == a[2] && ($1 == a[1] || index($1, a[1] "-") == 1) { print; found=1 } END { exit !found }' "$ev/image_tags_before${suffix}.txt"; then
+        echo 'STOP: choose a fresh tag before building'
+        exit 1
+    fi
+} 2>&1 | tee -a "$ev/precheck.txt"
+
+cmd=(monai-deploy package "$APP" -c "$APP/app.yaml" -t "$tag" --platform x86_64 --cuda 12 -l DEBUG)
+{
+    date -Is
+    printf '$ '; printf '%q ' "${cmd[@]}"; printf '\n'
+} | tee -a "$log"
+TIMEFORMAT='Wall clock: %3R seconds'
+set +e
+{ time timeout --kill-after=20s 1500s "${cmd[@]}"; } 2>&1 | tee -a "$log"
+pipeline=("${PIPESTATUS[@]}")
+set -e
+status=${pipeline[0]}
+printf 'Exit Code: %s\n' "$status" | tee -a "$log"
+if [ "${pipeline[1]}" -ne 0 ]; then exit "${pipeline[1]}"; fi
+if [ "$status" -eq 135 ] || rg -qi 'Bus error|Input/output error|No space left on device|Errno 5\]|Errno 28\]' "$log"; then
+    echo 'STOP: Bus error or storage failure' | tee -a "$log"
+    exit 135
+fi
+{
+    date -Is
+    echo '$ docker images --digests'
+    docker images --digests
+    df -hP . /mnt/c /mnt/d
+} 2>&1 | tee "$ev/docker_images_after${suffix}.txt" >> "$log"
+exit "$status"

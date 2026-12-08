@@ -1,0 +1,56 @@
+2026-12-08T15:11:04+08:00
++ curl -sSIL --connect-timeout 3 --max-time 6 -o /dev/null -w 'HTTP %{http_code}\n' https://github.com/Project-MONAI/monai-deploy-app-sdk
+curl: (6) Could not resolve host: github.com
+HTTP 000
++ code=6
++ set +x
+退出碼 6
++ curl -sSIL --connect-timeout 3 --max-time 6 -o /dev/null -w 'HTTP %{http_code}\n' https://pypi.org/simple/monai-deploy-app-sdk/
+curl: (6) Could not resolve host: pypi.org
+HTTP 000
++ code=6
++ set +x
+退出碼 6
++ curl -sSIL --connect-timeout 3 --max-time 6 -o /dev/null -w 'HTTP %{http_code}\n' https://files.pythonhosted.org/packages/b6/ba/47a89837e5b1894003aa5308e5e9a53b590396bf6d2c4a64b51898122d0b/monai_deploy_app_sdk-3.5.0-py3-none-any.whl
+curl: (6) Could not resolve host: files.pythonhosted.org
+HTTP 000
++ code=6
++ set +x
+退出碼 6
++ curl -sSIL --connect-timeout 3 --max-time 6 -o /dev/null -w 'HTTP %{http_code}\n' https://download.pytorch.org/whl/cu128/torch/
+curl: (6) Could not resolve host: download.pytorch.org
+HTTP 000
++ code=6
++ set +x
+退出碼 6
++ curl -sSIL --connect-timeout 3 --max-time 6 -o /dev/null -w 'HTTP %{http_code}\n' https://download-r2.pytorch.org/
+curl: (6) Could not resolve host: download-r2.pytorch.org
+HTTP 000
++ code=6
++ set +x
+退出碼 6
++ curl -sSIL --connect-timeout 3 --max-time 6 -o /dev/null -w 'HTTP %{http_code}\n' https://nvcr.io/v2/
+curl: (6) Could not resolve host: nvcr.io
+HTTP 000
++ code=6
++ set +x
+退出碼 6
++ curl -sSIL --connect-timeout 3 --max-time 6 -o /dev/null -w 'HTTP %{http_code}\n' https://registry-1.docker.io/v2/
+curl: (6) Could not resolve host: registry-1.docker.io
+HTTP 000
++ code=6
++ set +x
+退出碼 6
++ getent ahosts github.com
++ printf 'github.com getent 退出碼 %s\n' 2
+github.com getent 退出碼 2
++ getent ahosts pypi.org
++ printf 'pypi.org getent 退出碼 %s\n' 2
+pypi.org getent 退出碼 2
++ python3 -c 'import os; print("已設定的代理變數名稱：", ", ".join(k for k in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy") if os.environ.get(k)) or "無")'
+已設定的代理變數名稱： 無
++ test -r /etc/codex/network-policy.json
++ printf '受管網路政策快照可讀檢查退出碼 %s\n' 1
+受管網路政策快照可讀檢查退出碼 1
++ set +x
+唯讀 HTTPS 沙箱外檢查申請遭工具拒絕。Granular 政策設定 sandbox_approval: false，命令沒有執行。

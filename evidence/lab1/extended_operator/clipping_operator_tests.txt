@@ -1,0 +1,41 @@
++ ulimit -c 0
++ ulimit -S -s 32768
++ export PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/home/nicole819021/projects/monai-deploy-labs/.cache/matplotlib
++ PYTHONDONTWRITEBYTECODE=1
++ MPLCONFIGDIR=/home/nicole819021/projects/monai-deploy-labs/.cache/matplotlib
++ export LD_LIBRARY_PATH=/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
++ LD_LIBRARY_PATH=/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
++ PYTHONPATH=/home/nicole819021/projects/monai-deploy-labs/experiments/lab1/extended-operator/examples/apps/simple_imaging_app
++ .venv/bin/python -u -X faulthandler evidence/lab1/extended_operator/test_clipping_operator.py
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_clips_and_preserves_array (__main__.ClippingOperatorTests.test_clips_and_preserves_array) ... Number of times operator test_clipping whose class is defined in intensity_clipping_operator called: 1
+Clipping statistics: {"lower": 0.0, "upper": 0.11370576795407478, "shape": [1, 2, 3], "dtype": "float64", "before": {"min": -0.2, "max": 0.21370576795407478, "mean": 0.037377403314197824, "std_population": 0.1258630112915758}, "after": {"min": 0.0, "max": 0.11370576795407478, "mean": 0.05404406998086448, "std_population": 0.0468431509543263}, "total_channel_elements": 6, "below_lower": 1, "above_upper": 1, "clipped_channel_elements": 2, "clipped_ratio": 0.3333333333333333}
+Input=[[[-0.2, 0.0, 0.05685288397703739], [0.11370576795407478, 0.21370576795407478, 0.04]]] expected=[[[0.0, 0.0, 0.05685288397703739], [0.11370576795407478, 0.11370576795407478, 0.04]]] actual=[[[0.0, 0.0, 0.05685288397703739], [0.11370576795407478, 0.11370576795407478, 0.04]]]
+Expected shape=(1, 2, 3) dtype=float64; actual shape=(1, 2, 3) dtype=float64
+Upstream input is unchanged and output storage is independent.
+ok
+test_empty_and_incompatible_dtype_rejected (__main__.ClippingOperatorTests.test_empty_and_incompatible_dtype_rejected) ... Input shape=(0,), dtype=float64 expected ValueError; actual Input must be non-empty and contain no NaN or Inf.
+Input shape=(1,), dtype=float32 expected TypeError; actual IntensityClippingOperator expects a float64 ndarray.
+ok
+test_invalid_limits_rejected (__main__.ClippingOperatorTests.test_invalid_limits_rejected) ... Limits (0.5, 0.2) expected ValueError; actual Clipping limits must be finite and lower must be less than upper.
+Limits (0.2, 0.2) expected ValueError; actual Clipping limits must be finite and lower must be less than upper.
+Limits (nan, 1) expected ValueError; actual Clipping limits must be finite and lower must be less than upper.
+Limits (0, inf) expected ValueError; actual Clipping limits must be finite and lower must be less than upper.
+Limits (-inf, 1) expected ValueError; actual Clipping limits must be finite and lower must be less than upper.
+ok
+test_nan_and_infinities_rejected_without_emitting (__main__.ClippingOperatorTests.test_nan_and_infinities_rejected_without_emitting) ... Input=[[[0.04, nan, 0.01]]] expected ValueError and no emission; actual Input must be non-empty and contain no NaN or Inf.
+Input=[[[0.04, inf, 0.01]]] expected ValueError and no emission; actual Input must be non-empty and contain no NaN or Inf.
+Input=[[[0.04, -inf, 0.01]]] expected ValueError and no emission; actual Input must be non-empty and contain no NaN or Inf.
+ok
+test_setup_ports (__main__.ClippingOperatorTests.test_setup_ports) ... Ports expected and observed: input in1, output out1
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+OK
++ status=0
++ set +x
+Exit Code: 0
+Operator functional tests: PASS

@@ -1,0 +1,3 @@
+Local SHA-256 for reproducibility; no published digest in the official download instructions.
+29f42f088e9c1a6b8154c3c95f9e1a08c75de35a9a5745275bc57f955c56a730  assets/mednist/mednist_classifier_data.zip
+cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319  assets/mednist/model/classifier.zip

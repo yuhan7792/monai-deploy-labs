@@ -1,0 +1,14 @@
+Id sha256:8db18e3adbfc3fca9b31cff7d15c0ce226e463c83d1c442aeab8b2467ad11835
+RepoTags ['simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310']
+RepoDigests ['simple_app-x64-workstation-dgpu-linux-amd64@sha256:8db18e3adbfc3fca9b31cff7d15c0ce226e463c83d1c442aeab8b2467ad11835']
+Size 7062447105
+Os linux
+Architecture amd64
+Created 2026-12-08T09:38:10.506733968Z
+Entrypoint ['/var/holoscan/tools']
+Cmd None
+User holoscan
+WorkingDir /var/holoscan
+Labels {'base': 'nvcr.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04', 'maintainer': 'NVIDIA CORPORATION <cudatools@nvidia.com>', 'org.monai.deploy.app-sdk': '3.5.0', 'org.nvidia.holoscan': '3.10.0', 'org.opencontainers.image.ref.name': 'ubuntu', 'org.opencontainers.image.title': 'MONAI Deploy App Package - Simple Imaging App', 'org.opencontainers.image.version': '1.0', 'tag': 'simple_app:1.0-holoscan310'}
+app.json valid JSON, keys: ['apiVersion', 'command', 'environment', 'input', 'liveness', 'output', 'readiness', 'sdk', 'sdkVersion', 'timeout', 'version', 'workingDirectory']
+pkg.json valid JSON, keys: ['apiVersion', 'applicationRoot', 'modelRoot', 'models', 'platformConfig', 'resources', 'version']

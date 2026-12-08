@@ -1,0 +1,12 @@
+2026-12-08T17:36:33+08:00
+$ docker images --digests
+REPOSITORY                                    TAG                       DIGEST                                                                    IMAGE ID       CREATED         SIZE
+simple_app-x64-workstation-dgpu-linux-amd64   1.0                       sha256:69a71eb9d8a67f59f32182f14ad5cff0c3702d55ff86af1591ea3c287e9e4a38   69a71eb9d8a6   2 minutes ago   7.36GB
+moby/buildkit                                 buildx-stable-1           sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c   baf6138eb8c3   2 weeks ago     366MB
+iris-api                                      v1                        sha256:f804906e4e7b4403dc62574fc6ce6a525c3694586f2237c38605e1b12bcb80ad   f804906e4e7b   2 weeks ago     570MB
+kindest/node                                  <none>                    sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5   a1ed56cfb0e7   3 months ago    1.34GB
+nvidia/cuda                                   12.4.1-base-ubuntu22.04   sha256:0f6bfcbf267e65123bcc2287e2153dedfc0f24772fb5ce84afe16ac4b2fada95   0f6bfcbf267e   2 years ago     348MB
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   23G  933G   3% /
+C:\             450G  405G   45G  90% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d

@@ -1,0 +1,41 @@
+
+$ .venv/bin/monai-deploy version
+You are executing Holoscan CLI from: /home/nicole819021/projects/monai-deploy-labs/.venv/bin
+
+Holoscan SDK:           3.10.0
+Holoscan CLI:           3.10.0
+MONAI Deploy App SDK:   3.5.0
+Exit Code: 0
+
+$ .venv/bin/monai-deploy --help
+usage: monai-deploy [-h] [-l {DEBUG,INFO,WARN,ERROR,CRITICAL}]
+                    {package,run,version,nics} ...
+
+positional arguments:
+  {package,run,version,nics}
+
+options:
+  -h, --help            show this help message and exit
+  -l {DEBUG,INFO,WARN,ERROR,CRITICAL}, --log-level {DEBUG,INFO,WARN,ERROR,CRITICAL}
+                        set the logging level (default: INFO) (default: None)
+Exit Code: 0
+
+$ .venv/bin/holoscan version
+You are executing Holoscan CLI from: /home/nicole819021/projects/monai-deploy-labs/.venv/bin
+
+Holoscan SDK:           3.10.0
+Holoscan CLI:           3.10.0
+Exit Code: 0
+
+$ .venv/bin/holoscan --help
+usage: holoscan [-h] [-l {DEBUG,INFO,WARN,ERROR,CRITICAL}]
+                {package,run,version,nics} ...
+
+positional arguments:
+  {package,run,version,nics}
+
+options:
+  -h, --help            show this help message and exit
+  -l {DEBUG,INFO,WARN,ERROR,CRITICAL}, --log-level {DEBUG,INFO,WARN,ERROR,CRITICAL}
+                        set the logging level (default: INFO) (default: None)
+Exit Code: 0

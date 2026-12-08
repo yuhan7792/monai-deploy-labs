@@ -1,0 +1,24 @@
+========== DISK SPACE ==========
+Tue Dec  8 18:38:52 CST 2026
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             450G  440G   11G  98% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
+/dev/sdf       1007G   28G  929G   3% /
+========== DOCKER IMAGES ==========
+IMAGE                                                                                  ID             DISK USAGE   CONTENT SIZE   EXTRA
+iris-api:v1                                                                            f804906e4e7b        570MB          133MB        
+kindest/node@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5   a1ed56cfb0e7       1.34GB          388MB   U    
+mednist_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310                           e03aa394f6b7       18.2GB         6.58GB        
+moby/buildkit:buildx-stable-1                                                          baf6138eb8c3        366MB          115MB   U    
+nvidia/cuda:12.4.1-base-ubuntu22.04                                                    0f6bfcbf267e        348MB         91.8MB        
+simple_app-x64-workstation-dgpu-linux-amd64:1.0                                        69a71eb9d8a6       7.36GB         2.74GB        
+simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310                            8db18e3adbfc       7.06GB         2.59GB   U    
+========== DOCKER STORAGE ==========
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          7         3         23.65GB   14.88GB (62%)
+Containers      3         2         4.112MB   127kB (3%)
+Local Volumes   2         2         22.72GB   0B (0%)
+Build Cache     11        0         570.1MB   192.5kB
+========== TEMPLATE RESTORE ==========
+b2ba5a6e4b1dac5b042df7762adf17e1190576c6362f972ade45a8adc3645270  /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan_cli/packager/templates/Dockerfile-cu12.jinja2
+b2ba5a6e4b1dac5b042df7762adf17e1190576c6362f972ade45a8adc3645270  /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/mednist_map/template_repair/Dockerfile-cu12.original.jinja2

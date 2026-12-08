@@ -1,0 +1,35 @@
++ date -Is
+2026-12-08T16:22:39+08:00
++ ulimit -c 0
++ df -hP . /mnt/c /mnt/d
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   20G  937G   3% /home/nicole819021/projects/monai-deploy-labs
+C:\             450G  390G   61G  87% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
+++ df -B1 --output=avail /mnt/c
+++ tail -1
++ cbytes=64648044544
++ test 64648044544 -ge 32212254720
++ test -f .cache/monai-wheels/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl
++ export PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_CACHE_DIR=/home/nicole819021/projects/monai-deploy-labs/.cache/pip
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ PIP_CACHE_DIR=/home/nicole819021/projects/monai-deploy-labs/.cache/pip
++ .venv/bin/python -m pip list --format=freeze
++ .venv/bin/python -m pip install --force-reinstall --no-deps --no-index --report evidence/environment/holoscan_reinstall_report.json .cache/monai-wheels/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl
+Processing ./.cache/monai-wheels/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl
+Installing collected packages: holoscan-cu12
+  Attempting uninstall: holoscan-cu12
+    Found existing installation: holoscan-cu12 3.10.0
+    Uninstalling holoscan-cu12-3.10.0:
+      Successfully uninstalled holoscan-cu12-3.10.0
+Successfully installed holoscan-cu12-3.10.0
++ status=0
++ echo 'Holoscan reinstall exit code: 0'
+Holoscan reinstall exit code: 0
++ '[' 0 -ne 0 ']'
++ .venv/bin/python -m pip list --format=freeze
++ diff -u evidence/environment/holoscan_repair_packages_before.txt evidence/environment/holoscan_repair_packages_after.txt
++ status=0
++ echo 'Package versions diff exit code: 0'
+Package versions diff exit code: 0
++ exit 0

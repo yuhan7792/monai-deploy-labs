@@ -1,0 +1,104 @@
+$ .venv/bin/python evidence/lab3/simple_imaging_map/compare_local_map.py --runner-suffix _with_ctk
+{
+  "input": {
+    "local": {
+      "path": "evidence/lab1/baseline/input/brain_mr_input.jpg",
+      "bytes": 33244,
+      "sha256": "be9c43c5c785e86c4bac33a742e7e08084764458c375edc2734a8b047ccef1a6"
+    },
+    "runner": {
+      "path": "upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg",
+      "bytes": 33244,
+      "sha256": "be9c43c5c785e86c4bac33a742e7e08084764458c375edc2734a8b047ccef1a6"
+    }
+  },
+  "output": {
+    "local": {
+      "path": "evidence/lab1/baseline/output/final_output.png",
+      "bytes": 119137,
+      "sha256": "c9b45327d6bd9c59a84fed33e6b1af648f6f93d6efeb23a66e222ada318046e7"
+    },
+    "map": {
+      "path": "evidence/lab3/simple_imaging_map/output_with_ctk/final_output.png",
+      "bytes": 119137,
+      "sha256": "c9b45327d6bd9c59a84fed33e6b1af648f6f93d6efeb23a66e222ada318046e7"
+    },
+    "resolution": [
+      416,
+      512
+    ],
+    "color_mode": "RGB",
+    "dtype": "uint8",
+    "matching_sha256": true,
+    "pixel_arrays_identical": true
+  },
+  "metrics": {
+    "data_range": 255,
+    "mae": 0.0,
+    "mse": 0.0,
+    "psnr_db": "+inf",
+    "psnr_infinity_encoding": "\"+inf\" denotes positive infinity when MSE is zero",
+    "ssim": 1.0,
+    "ssim_options": {
+      "data_range": 255,
+      "channel_axis": 2,
+      "win_size": 7,
+      "gaussian_weights": false,
+      "use_sample_covariance": true,
+      "K1": 0.01,
+      "K2": 0.03
+    },
+    "max_absolute_channel_difference": 0,
+    "different_pixels": 0,
+    "total_pixels": 212992,
+    "different_pixel_percent": 0.0,
+    "pixel_difference_rule": "At least one RGB channel at a spatial pixel differs."
+  },
+  "package_versions": {
+    "monai-deploy-app-sdk": {
+      "local": "3.5.0",
+      "map": "3.5.0"
+    },
+    "holoscan-cu12": {
+      "local": "3.10.0",
+      "map": "3.10.0"
+    },
+    "holoscan-cli": {
+      "local": "3.10.0",
+      "map": "3.10.0"
+    },
+    "scikit-image": {
+      "local": "0.26.0",
+      "map": "0.26.0"
+    },
+    "numpy": {
+      "local": "1.26.4",
+      "map": "1.26.4"
+    },
+    "scipy": {
+      "local": "1.17.1",
+      "map": "1.17.1"
+    },
+    "pillow": {
+      "local": "13.0.0",
+      "map": "13.0.0"
+    },
+    "imageio": {
+      "local": "2.38.2",
+      "map": "2.38.2"
+    },
+    "setuptools": {
+      "local": "81.0.0",
+      "map": "68.1.2"
+    },
+    "monai": {
+      "local": "1.5.1",
+      "map": null
+    },
+    "torch": {
+      "local": "2.8.0+cu128",
+      "map": null
+    }
+  }
+}
+Exit Code: 0

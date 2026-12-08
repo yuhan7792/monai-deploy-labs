@@ -1,0 +1,50 @@
++ git -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk diff --exit-code HEAD
++ git --no-optional-locks -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk status --porcelain=v1 --untracked-files=all
+?? out_lab1/final_output.png
++ git -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk rev-parse HEAD 'refs/tags/3.5.0^{commit}'
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git clone --no-hardlinks --single-branch --branch 3.5.0 /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk experiments/lab2/refactored-mednist
+Cloning into 'experiments/lab2/refactored-mednist'...
+Note: switching to 'b37d0946c9b2d2e8d52e7a85134599e07e2079cf'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
++ git -C experiments/lab2/refactored-mednist switch -c lab2-four-operators
+Switched to a new branch 'lab2-four-operators'
+++ git -C experiments/lab2/refactored-mednist rev-parse HEAD
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git --no-optional-locks -C experiments/lab2/refactored-mednist status --porcelain=v1
++ find evidence/lab2/baseline -type f -print0
++ sort -z
++ xargs -0 sha256sum
++ sha256sum assets/mednist/model/classifier.zip assets/mednist/input/AbdomenCT_007000.jpeg
+cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319  assets/mednist/model/classifier.zip
+6d51b4c697cd3d44e2fbfb0cc8122c47541cad1eb9bf4d96115c33671857eae3  assets/mednist/input/AbdomenCT_007000.jpeg
++ git -C experiments/lab2/refactored-mednist add examples/apps/mednist_classifier_monaideploy/refactored_mednist.py examples/apps/mednist_classifier_monaideploy/result_contract.py
++ git -C experiments/lab2/refactored-mednist diff --cached --check
++ git -c 'user.name=MONAI Deploy Labs' -c user.email=monai-deploy-labs@localhost -C experiments/lab2/refactored-mednist commit -m 'Implement Lab 2 four-operator MedNIST workflow'
+[lab2-four-operators e9e2e1b] Implement Lab 2 four-operator MedNIST workflow
+ 2 files changed, 267 insertions(+)
+ create mode 100644 examples/apps/mednist_classifier_monaideploy/refactored_mednist.py
+ create mode 100644 examples/apps/mednist_classifier_monaideploy/result_contract.py
++ git -C experiments/lab2/refactored-mednist diff --binary --no-ext-diff 3.5.0 HEAD
++ git -C experiments/lab2/refactored-mednist apply --reverse --check /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/refactored/refactored_git_diff.patch
++ git -C experiments/lab2/refactored-mednist log -2 '--format=%H %s'
+e9e2e1b6d9bfe24ae65feaa2bbb0a723dcd31d8a Implement Lab 2 four-operator MedNIST workflow
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf Bump version: 3.4.0 → 3.5.0
++ git --no-optional-locks -C experiments/lab2/refactored-mednist status --porcelain=v1 --untracked-files=all
++ git -C experiments/lab2/refactored-mednist archive --format=tar --output=/home/nicole819021/projects/monai-deploy-labs/evidence/lab2/refactored/refactored_source.tar HEAD examples/apps/mednist_classifier_monaideploy

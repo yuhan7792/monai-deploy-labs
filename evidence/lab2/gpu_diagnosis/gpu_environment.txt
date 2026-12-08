@@ -1,0 +1,74 @@
+Mode: sandbox
+2026-12-08T17:03:34+08:00
+Inherited LD_LIBRARY_PATH=<unset> CUDA_VISIBLE_DEVICES=<unset> NVIDIA_VISIBLE_DEVICES=<unset>
+Probe LD_LIBRARY_PATH=/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
+
+$ uname -a
+Linux Nicole 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Exit Code: 0
+
+$ ls -l /dev/dxg /usr/lib/wsl/lib/libcuda.so.1 /usr/lib/wsl/lib/libdxcore.so
+ls: cannot access '/dev/dxg': No such file or directory
+-r-xr-xr-x 4 nobody nogroup 175360 May 28  2026 /usr/lib/wsl/lib/libcuda.so.1
+-r-xr-xr-x 1 nobody nogroup 942048 Mar 31  2024 /usr/lib/wsl/lib/libdxcore.so
+Exit Code: 2
+
+$ nvidia-smi
+Failed to initialize NVML: GPU access blocked by the operating system
+Failed to properly shut down NVML: GPU access blocked by the operating system
+
+Exit Code: 255
+
+$ .venv/bin/python -u -X faulthandler /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/gpu_diagnosis/probe_gpu.py torch
+PyTorch: 2.8.0+cu128 build CUDA: 12.8
+torch.cuda.is_available(): False
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:829: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+torch.cuda.device_count(): 0
+Traceback (most recent call last):
+  File "/home/nicole819021/projects/monai-deploy-labs/evidence/lab2/gpu_diagnosis/probe_gpu.py", line 80, in <module>
+    probe_torch()
+  File "/home/nicole819021/projects/monai-deploy-labs/evidence/lab2/gpu_diagnosis/probe_gpu.py", line 23, in probe_torch
+    raise RuntimeError("CUDA tensor probe unavailable in this process")
+RuntimeError: CUDA tensor probe unavailable in this process
+Exit Code: 1
+
+$ .venv/bin/python -u -X faulthandler /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/gpu_diagnosis/probe_gpu.py holoscan
+Holoscan: 3.10.0 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/__init__.py
+Holoscan native core: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/core/_core.cpython-312-x86_64-linux-gnu.so
+[info] [fragment.cpp:1186] Loading extensions from configs...
+[info] [gxf_executor.cpp:400] Creating context
+[warning] [gxf_cuda.cpp:45] CUDA Runtime call cudaGetDeviceCount(&gpu_count) in line 45 of file /workspace/holoscan-sdk/src/core/gxf/gxf_cuda.cpp failed with 'CUDA driver version is insufficient for CUDA runtime version' (35).
+[warning] [gxf_cuda.cpp:45] Initializing CudaObjectHandler with support for CPU data only
+[info] [gxf_executor.cpp:2427] Activating Graph...
+[info] [gxf_executor.cpp:2607] Running Graph...
+[info] [gxf_executor.cpp:2609] Waiting for completion...
+[info] [greedy_scheduler.cpp:191] Scheduling 1 entities
+Holoscan graph probe executed once.
+mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/lib/libgxf_cuda.so
+mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+mapped: /usr/lib/wsl/lib/libcuda.so.1
+[info] [greedy_scheduler.cpp:347] Scheduler stopped: no more entities to schedule
+[info] [greedy_scheduler.cpp:435] Scheduler finished.
+[info] [gxf_executor.cpp:2616] Deactivating Graph...
+[info] [gxf_executor.cpp:2625] Graph execution finished.
+[info] [gxf_executor.cpp:435] Destroying context
+mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/lib/libgxf_cuda.so
+mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+mapped: /usr/lib/wsl/lib/libcuda.so.1
+Exit Code: 0
+
+$ .venv/bin/python -u -X faulthandler /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/gpu_diagnosis/probe_gpu.py driver
+cuInit(0): 100
+cuDriverGetVersion status=100 version=-1
+cuDeviceGetCount status=100 count=-1
+mapped: /usr/lib/wsl/lib/libcuda.so.1
+Exit Code: 0
+
+$ .venv/bin/python -u -X faulthandler /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/gpu_diagnosis/probe_gpu.py runtime
+cudaRuntimeGetVersion status=0 version=12080
+cudaGetDeviceCount status=35 count=-1
+CUDA runtime status description: b'CUDA driver version is insufficient for CUDA runtime version'
+mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+mapped: /usr/lib/wsl/lib/libcuda.so.1
+Exit Code: 0

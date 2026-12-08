@@ -1,0 +1,120 @@
+{
+  "width": 416,
+  "height": 512,
+  "color_mode": "RGB",
+  "dtype": "uint8",
+  "value_scale": [
+    0,
+    255
+  ],
+  "difference_direction": "Version B minus Version A",
+  "mae": 1.66229248046875,
+  "mse": 16.78125469501202,
+  "psnr_db": 35.8825593198256,
+  "psnr_data_range": 255,
+  "ssim": 0.9335979002939124,
+  "ssim_parameters": {
+    "data_range": 255,
+    "channel_axis": 2,
+    "win_size": 7,
+    "gaussian_weights": false,
+    "use_sample_covariance": true,
+    "K1": 0.01,
+    "K2": 0.03
+  },
+  "different_pixels_rule": "A spatial pixel differs if at least one of its RGB components differs.",
+  "different_pixels": 105183,
+  "total_pixels": 212992,
+  "different_pixel_ratio": 0.49383544921875,
+  "different_pixel_percent": 49.383544921875,
+  "version_a_mean_component_value": 7.917903019831731,
+  "version_b_mean_component_value": 7.327247032752404,
+  "version_b_lower_component_percent": 27.274263822115387,
+  "max_absolute_component_difference": 62.0,
+  "verified_pipeline_ranges": {
+    "decoded_input": {
+      "shape": [
+        512,
+        416,
+        3
+      ],
+      "dtype": "uint8",
+      "min": 0.0,
+      "max": 255.0
+    },
+    "sobel_out1": {
+      "shape": [
+        512,
+        416,
+        3
+      ],
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 0.44098688737053926
+    },
+    "version_a": {
+      "median_out1": {
+        "shape": [
+          512,
+          416,
+          3
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 0.3480138994750945
+      },
+      "gaussian_before_conversion": {
+        "shape": [
+          512,
+          416,
+          3
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 0.3480125635568479
+      },
+      "gaussian_out1": {
+        "shape": [
+          512,
+          416,
+          3
+        ],
+        "dtype": "uint8",
+        "min": 0.0,
+        "max": 88.0
+      }
+    },
+    "version_b": {
+      "median_out1": {
+        "shape": [
+          512,
+          416,
+          3
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 0.27578717739905306
+      },
+      "gaussian_before_conversion": {
+        "shape": [
+          512,
+          416,
+          3
+        ],
+        "dtype": "float64",
+        "min": 0.0,
+        "max": 0.2757870517127889
+      },
+      "gaussian_out1": {
+        "shape": [
+          512,
+          416,
+          3
+        ],
+        "dtype": "uint8",
+        "min": 0.0,
+        "max": 70.0
+      }
+    }
+  }
+}

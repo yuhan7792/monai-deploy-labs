@@ -1,0 +1,1 @@
+monai-deploy-app-sdk @ https://files.pythonhosted.org/packages/b6/ba/47a89837e5b1894003aa5308e5e9a53b590396bf6d2c4a64b51898122d0b/monai_deploy_app_sdk-3.5.0-py3-none-any.whl#sha256=4f22ef027925129b433725f8dc4d4d772dc54bce7e0bab2660056cf4c5855603

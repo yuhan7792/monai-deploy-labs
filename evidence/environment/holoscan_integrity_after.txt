@@ -1,0 +1,477 @@
++ .venv/bin/python evidence/environment/audit_installation.py holoscan --wheel .cache/monai-wheels/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl
+FAIL holoscan_cu12-3.10.0.pth missing
+PASS holoscan/__init__.py size=6036 sha256=snOcdNf6BGdPH2SdEOQnH-c8PwuOrKrWOtEbqfW0PgQ
+PASS holoscan/decorator.py size=31861 sha256=4tLzrpnHwjaoahqE9DzYXUca07YPOk777tAdHVmmMFw
+PASS holoscan/cli/__main__.py size=1115 sha256=fWmEIRqlNhj1lkF5z21BvH4ouwHAuAfOwtIbW7s3UyE
+PASS holoscan/conditions/__init__.py size=2767 sha256=lXoRNbcrZ2PykHHYonf_bzw2Yf7mAFMeIxQs3_JBUvE
+PASS holoscan/conditions/_conditions.cpython-312-x86_64-linux-gnu.so size=1021520 sha256=1iyMQbrmAaIqfBiIuNMEuLa5M7AzGWhfjJxvZwPhaiM
+PASS holoscan/core/__init__.py size=38211 sha256=xeNrEaVTMYAKkQHZEA2vFPyKEZjQasCwPQW94mYQK5E
+PASS holoscan/core/_core.cpython-312-x86_64-linux-gnu.so size=3530616 sha256=p3IoMer4DCuspbtnHZxEt1GZXz0edOg_BQS_mN0xa5w
+PASS holoscan/data_loggers/__init__.py size=2777 sha256=WuSgdM2nCvC-XTvdEWzeyi726AWg98MPAO-mM6b8g-8
+PASS holoscan/data_loggers/async_console_logger/__init__.py size=801 sha256=nyYiSjq41BPGfCYzYEu6txJ8GFr6VPdaIRS48HmuCfI
+PASS holoscan/data_loggers/async_console_logger/_async_console_logger.cpython-312-x86_64-linux-gnu.so size=636368 sha256=sZmT6kl7XjMS_PrdWZ6pehKhk46BrLfcrIi5X7PRYOM
+PASS holoscan/data_loggers/basic_console_logger/__init__.py size=885 sha256=8L4J0KItUt3kQLxZpkk6UL-JnVZHqjR6NNxh1c2haSw
+PASS holoscan/data_loggers/basic_console_logger/_basic_console_logger.cpython-312-x86_64-linux-gnu.so size=710160 sha256=4Xqqd9kqqEJlFd72HfpFKdGz6aZ4L-S4JmuDriJtsHQ
+PASS holoscan/executors/__init__.py size=884 sha256=bEsOzfru3Yxhqa5EHwYCpmRQfbG0Yx_GmDuAPT8Elow
+PASS holoscan/executors/_executors.cpython-312-x86_64-linux-gnu.so size=513456 sha256=4ZEnVhhCuIHBRtljfRgpdOVjQ_OL0DCmBhUZZRSruFU
+PASS holoscan/graphs/__init__.py size=1098 sha256=A5rkOZaMWK6m6dHeTyXcyiU32-m7TauUVk04P25gpoA
+PASS holoscan/graphs/_graphs.cpython-312-x86_64-linux-gnu.so size=599408 sha256=pmskZ4VJsCBUNyfEitQCl9XVeMHrskKwUxknU_DTivM
+PASS holoscan/gxf/__init__.py size=1710 sha256=R-aStMGmQU9Jh5sc8Bk2OeZ3iVMxatE7C4yMhqYKnUI
+PASS holoscan/gxf/_gxf.cpython-312-x86_64-linux-gnu.so size=1078584 sha256=WL6t4lxQ1WL-f_5tmel7oiGnX-mtOGXJ0TZ7MVggxWE
+PASS holoscan/lib/libgdrapi.so.2.5 size=34224 sha256=vraccfVu-DAaSEhUtaudPNJNDLXppPsxMRaGnPRLsxs
+PASS holoscan/lib/libgxf_app.so size=994208 sha256=ohGdXpbGYpfXNSxh6YU9Sk1qeEqQ5-BoITUbX7Qvask
+PASS holoscan/lib/libgxf_core.so size=3963824 sha256=S-5habbbe45dBp5LAR0k7NftUqjbN1DFoqhZ8IivMro
+PASS holoscan/lib/libgxf_cuda.so size=513696 sha256=WczgIP4GY5WhXcrXacMFnP1DZAesVgJsfjyhMiBW59U
+PASS holoscan/lib/libgxf_logger.so size=22456 sha256=gOC8Bo627dsvU1YweY6J53Q902QHlvs3AYZb1vTvzIo
+PASS holoscan/lib/libgxf_multimedia.so size=73368 sha256=jG9Mws1CyU-6vnkNZZJbde05rG_x4VIJCSbW0RTm8j4
+PASS holoscan/lib/libgxf_rmm.so size=258816 sha256=2ymwIxhTLEL6uz9cwJSv4sFgjTfqDlJczoPbEsfcGNE
+PASS holoscan/lib/libgxf_sample.so size=395072 sha256=cJlsJpON0cdxnNYjCpGH9PaqEZCjG2_aKJ6MWdE_jeI
+PASS holoscan/lib/libgxf_serialization.so size=629416 sha256=lbNL2kNrvctCFYfwUG-dgaaexn7n_XItmTAM1uJd7CM
+PASS holoscan/lib/libgxf_std.so size=3511056 sha256=7SyfZa4vE7MRlT5uB5UTpaLjSr2RM9dxFhSKDhkhcZw
+PASS holoscan/lib/libgxf_ucx.so size=655632 sha256=ZOpprSWfWsaiH9obh4XopIPP2JJrmbCKLiD04EM9R9w
+PASS holoscan/lib/libholoinfer_utils.so.3.10.0 size=386960 sha256=6LTYkrJ5E0YSyBTH_aplK2sRKsm2ga4GlqkDqSV2IqA
+PASS holoscan/lib/libholoscan_core.so.3.10.0 size=26592448 sha256=9vXZ7iTpWRTYloriuhb2g7_mx0KANFH0c5pB5fkC8c8
+PASS holoscan/lib/libholoscan_data_loggers_async_console_logger.so.3.10.0 size=376320 sha256=zeXGVmzCoL7zCDTPl0A1rBLQ4YWD-nOMOmF_9cwHy-I
+PASS holoscan/lib/libholoscan_data_loggers_basic_console_logger.so.3.10.0 size=563728 sha256=uyBkPAu-YUdjf01h-SS-fT9OZGQcJuXAknwEihyNMiY
+PASS holoscan/lib/libholoscan_infer.so.3.10.0 size=1946288 sha256=L2_VI1E8IXx2V7kKwq2SIUgQpGqgQMop96ODalkf4M4
+PASS holoscan/lib/libholoscan_infer_onnx_runtime.so.3.10.0 size=141944 sha256=_ibH2MG42jGdn4V_TJnR-j1-qlpZ_un2NCmVK_QuOQw
+PASS holoscan/lib/libholoscan_infer_torch.so.3.10.0 size=1007248 sha256=YSOQ0zMbXxckCCQI_UOjfN2NpJc3ybxtqIaOYcvPQuE
+PASS holoscan/lib/libholoscan_infer_utils.so.3.10.0 size=395016 sha256=ACUtLnP8wtXHNoWwPY-aSDl8E0AI1HxhVb5Riphel3Q
+PASS holoscan/lib/libholoscan_logger.so.3.10.0 size=177280 sha256=yztA9FLVDkqQwbZyXCo44GOUfFoQT8hs7DDm1EFe8-Y
+PASS holoscan/lib/libholoscan_op_async_ping_rx.so.3.10.0 size=719312 sha256=OWVbxUvd9fsDGkk2Df5rADP8abYACQT4604RqPQEAGE
+PASS holoscan/lib/libholoscan_op_async_ping_tx.so.3.10.0 size=707344 sha256=qcsRjIROfphkiPYk5ADFqqeyb46kq2uSxnqhGyyOClo
+PASS holoscan/lib/libholoscan_op_bayer_demosaic.so.3.10.0 size=420720 sha256=vy82--n1yt7CoRWKIpfkvVBdFtV0HTmjv-YOmJvBuGU
+PASS holoscan/lib/libholoscan_op_format_converter.so.3.10.0 size=460848 sha256=D-dysMUJSqpNf3O9Oil5Lq17JncOHragKT4w-WHTr6o
+PASS holoscan/lib/libholoscan_op_gxf_codelet.so.3.10.0 size=283416 sha256=szHHg0NRSG7Qghr_GZl2WgSB3oqWct-wL19xsc0zNPk
+PASS holoscan/lib/libholoscan_op_holoviz.so.3.10.0 size=1145336 sha256=KuX3iHmzrqA4YN8UEX9h0U2IbRJP9O9J9-LVomvP2hM
+PASS holoscan/lib/libholoscan_op_inference.so.3.10.0 size=565872 sha256=AjGRZ5Qb_awufoEHWftXQi7yaFyh9awtOZmVP0jUaAY
+PASS holoscan/lib/libholoscan_op_inference_processor.so.3.10.0 size=454480 sha256=2RS4wtJTTEMVcapFCmSVIGbdeMf8-nT18qZRZ3sqz9Y
+PASS holoscan/lib/libholoscan_op_ping_rx.so.3.10.0 size=707544 sha256=hUhY6FuvwlBtNVRlsqVctA_AN6-m37iQ0Xj6Nq-4WIg
+PASS holoscan/lib/libholoscan_op_ping_tensor_rx.so.3.10.0 size=400168 sha256=7USisAIjoE-XSFVPjFs7OTgtKexN4yE_yR1TJbcjSV8
+PASS holoscan/lib/libholoscan_op_ping_tensor_tx.so.3.10.0 size=459352 sha256=DiK0z3KhXCrAzM2cPQ2J0wRz4AuxMMvCLIQ9rwT_96k
+PASS holoscan/lib/libholoscan_op_ping_tx.so.3.10.0 size=686520 sha256=SVLS_nHvznclesCs6_4ttEFmu9jhiS6v3OTZoEdjslk
+PASS holoscan/lib/libholoscan_op_segmentation_postprocessor.so.3.10.0 size=553976 sha256=ICBzc4gBkD3q9g6vLyY84ZHQ8NyJQ7b_bJKVfBARhio
+PASS holoscan/lib/libholoscan_op_test_ops.so.3.10.0 size=1259784 sha256=Z61VbWwNFAI1IBZUb6N4gAGBqzocV8XfcbcESECRa2E
+PASS holoscan/lib/libholoscan_op_v4l2.so.3.10.0 size=519560 sha256=ZH0tpalEi_EJ8pZBdHu5GatXT_KewY9ROHDNFljC1rE
+PASS holoscan/lib/libholoscan_op_video_stream_recorder.so.3.10.0 size=377320 sha256=LU2LMSs8K4ho9G1zb1Mk1UA7ZZT-GnxVMJt5YvNYkx4
+PASS holoscan/lib/libholoscan_op_video_stream_replayer.so.3.10.0 size=450128 sha256=kMjy_H6kVqZrcx4hTVTcUgRrTBMe3cK5KUiJ7muSPsA
+PASS holoscan/lib/libholoscan_pose_tree.so.3.10.0 size=459224 sha256=n_G3hUms64dRUe_5mEe2MZPufmEOe7hBsKsOxAykfxY
+PASS holoscan/lib/libholoscan_profiler.so.3.10.0 size=53992 sha256=wumI0sW_eiAonutpeWo1V7ye2rAj69_0my2tQZTAYtI
+PASS holoscan/lib/libholoscan_spdlog_logger.so.3.10.0 size=490848 sha256=VFOr6zSRe4gad6ctI4O9Ml77fy4YtyVQBxm5i9gRFRM
+PASS holoscan/lib/libholoscan_viz.so.3.10.0 size=3613192 sha256=66Vc4mHuROCQg_FWiGi_aEzgNjJfnb2XNlMorrQjmbU
+PASS holoscan/lib/librapids_logger.so size=648160 sha256=v3ZCcC752A31IeSN5RBF0-7qBT_dyxFJDijQ-JHVwCc
+PASS holoscan/lib/librmm.so size=100448 sha256=MW41Cj0F4pRWKCtab9HYDvjVippLV3BuyTywEeZfTd0
+PASS holoscan/lib/libucm.so.0.0.0 size=447160 sha256=_t42Zzm8zrzlyUF7CNzIYR9Edcee2vwgF-KBVkhp-6M
+PASS holoscan/lib/libucp.so.0.0.0 size=7363928 sha256=k_0G6B59lrRn5_432f1w74SJvljlmoSm4iZat3juDdg
+PASS holoscan/lib/libucs.so.0.0.0 size=1787160 sha256=2blo4PtssUvDNZX6K488j3d6AmqwCQo5Ijp4r82U4TI
+PASS holoscan/lib/libucs_signal.so.0.0.0 size=22224 sha256=sYYsfxjcecw6rgbvRvDjXugLel-EZBFxloR8h7a4jSM
+PASS holoscan/lib/libuct.so.0.0.0 size=1260592 sha256=Kh9S-j4cQAlKT8Op1oFuNk4XmJSEAB6P0gHCqEgMm-0
+PASS holoscan/lib/libucxx.so size=996896 sha256=6X0LRnUUGVQC-tzLzVXWb-gITyxZ8UI3q0npTNccQbI
+PASS holoscan/lib/gxf_extensions/libgxf_ucx_holoscan.so size=60752 sha256=W5quve9o7QHUFs9YWQV72gKAYo732zSwIHRFtY5S5Kc
+PASS holoscan/lib/gxf_extensions/libgxf_ucx_holoscan_lib.so size=339912 sha256=aw72u5TNBHaOTDiqsgWGCNmXPVVuu8dVBPglQaHZDS4
+PASS holoscan/lib/ucx/libucm_cuda.so.0.0.0 size=126816 sha256=97HH8i3QrPfSWXeqc3JfB8jomt34Du0ctbvtTKAkkKM
+PASS holoscan/lib/ucx/libuct_cma.so.0.0.0 size=118944 sha256=T5YX7HLpTa5gNSvVnuFbvWnT7MA5zNsPww9Z2-n56GY
+PASS holoscan/lib/ucx/libuct_cuda.so.0.0.0 size=575720 sha256=IHnvDq6MYfeeN6P6xldaO4Gg4ySgholhBcDH9gcCJcI
+PASS holoscan/lib/ucx/libuct_cuda_gdrcopy.so.0.0.0 size=133856 sha256=gg2yr8UfgLvqg_90N1unegnfbzhXfpPnwitACBk6ZCc
+PASS holoscan/lib/ucx/libuct_ib.so.0.0.0 size=1391760 sha256=v1x1qJccI3kiBH4JMsJZUHcKSBmC9tP6sVG0wKybjug
+PASS holoscan/lib/ucx/libuct_ib_efa.so.0.0.0 size=280176 sha256=pGKeWcTKH1eiavQq0sd4xWHZjhawK94It1J7m_ONvl4
+PASS holoscan/lib/ucx/libuct_ib_mlx5.so.0.0.0 size=3051336 sha256=UyrR1uk2HrhuZng1ruUB0-ny4J0f1jz8-_xp3tyFuyk
+PASS holoscan/lib/ucx/libuct_rdmacm.so.0.0.0 size=292416 sha256=Za13k2FBGkGfiTdkn4fEux5oDH0zBV426_gh8i59_A8
+PASS holoscan/lib/ucx/libucx_perftest_cuda.so.0.0.0 size=62984 sha256=5T62iFLd6D2QkxsdDgfxmkolbD8vkHCv5fZOu09BUmc
+PASS holoscan/logger/__init__.py size=1094 sha256=wtA2qAMW93TgofpfyNdH-nhbIvTDV5mWXzzZoHc7q3U
+PASS holoscan/logger/_logger.cpython-312-x86_64-linux-gnu.so size=204536 sha256=amIcYcnfkbhP25YN0PuNjKqs0NkEyZ6bJrBjuWMBBo0
+PASS holoscan/network_contexts/__init__.py size=1041 sha256=GJ4YUSVASf7YgPSYcrhy5i4FgyBvRq5xUBjr3B1epFU
+PASS holoscan/network_contexts/_network_contexts.cpython-312-x86_64-linux-gnu.so size=517488 sha256=crc_RwKWjqJAXYjvBcIeXRtz3lN6obJilpNAsZi5DoA
+PASS holoscan/operators/__init__.py size=3677 sha256=8vsybddBkRhwt36Hgn11_wHgIeP7c2-qPohgOVD7WIg
+PASS holoscan/operators/bayer_demosaic/__init__.py size=899 sha256=bcwzelVuq1W8IQXwlj0Cn5DuXeaSRtnyxfsBGm8AtCg
+PASS holoscan/operators/bayer_demosaic/_bayer_demosaic.cpython-312-x86_64-linux-gnu.so size=677264 sha256=X6A3-e0zj5YQ4epjx_rpn7whmeluPGB4JDLdKa9T58Q
+PASS holoscan/operators/format_converter/__init__.py size=871 sha256=jNSkFEqjweIQL5NExrRf9XGuR8OiorYf8g2zZ2TyWhE
+PASS holoscan/operators/format_converter/_format_converter.cpython-312-x86_64-linux-gnu.so size=685520 sha256=3Jt0R14M1hApcg4hhOMtlOgUJRvf_1J9hs501eXed5E
+PASS holoscan/operators/gxf_codelet/__init__.py size=2448 sha256=MyAdzgKk0fCsE_t2oV-LZjF294y0X053v7ECpvqbRGQ
+PASS holoscan/operators/gxf_codelet/_gxf_codelet.cpython-312-x86_64-linux-gnu.so size=759344 sha256=JP9hKBOZyQR5Gf9GMfs_rE6egQvluaXaEkIuFfx_jrM
+PASS holoscan/operators/holoviz/__init__.py size=19594 sha256=gvGqajnaAUqWXGBz18OH0nRMe9DzoCa6s6Wv5f4WdmE
+PASS holoscan/operators/holoviz/_holoviz.cpython-312-x86_64-linux-gnu.so size=1121072 sha256=Qht-15Fk6Ypt5zyK1w4JEhuyxjJOIQa0eO4BU24E9zw
+PASS holoscan/operators/inference/__init__.py size=1088 sha256=S7DkO6W5i3nroxkEnmSFksqNutjsintMYm2ozOJ2H9Q
+PASS holoscan/operators/inference/_inference.cpython-312-x86_64-linux-gnu.so size=509232 sha256=nJEp34VY5HD2mkoTmD79RyXT9FrhXcVbPK22FfAKnfA
+PASS holoscan/operators/inference_processor/__init__.py size=880 sha256=tkbYRMD5BDh90ipvd49wSNzXuRELczkch6ezLwGdTZ4
+PASS holoscan/operators/inference_processor/_inference_processor.cpython-312-x86_64-linux-gnu.so size=401368 sha256=mQka5T56hsLFeypyixH-cj503uwKr1PqjVWji4Nj8jk
+PASS holoscan/operators/ping_rx/__init__.py size=1389 sha256=tmyTqKM6n_93aYVyCEzTiA--8K8dTfkXdw-gEpAbi-M
+PASS holoscan/operators/ping_tensor_rx/__init__.py size=787 sha256=ye4Idc9fRslSSD3GDTWIvM_VUeMEkjDipvV_0mkciqw
+PASS holoscan/operators/ping_tensor_rx/_ping_tensor_rx.cpython-312-x86_64-linux-gnu.so size=660944 sha256=X0cB_uG3urtNM8kdOzwzcqWqYSAmJGWDFKTlwAXMsRw
+PASS holoscan/operators/ping_tensor_tx/__init__.py size=787 sha256=qd2bABU6egffvu8x0S86xpS2m4DzX0zq_HXtIR9JoDw
+PASS holoscan/operators/ping_tensor_tx/_ping_tensor_tx.cpython-312-x86_64-linux-gnu.so size=697872 sha256=BTAvL0HDNBuMzUlV5Gjarf9153A-jVXZVQ4MQBCbsxo
+PASS holoscan/operators/ping_tx/__init__.py size=1421 sha256=2Apd5hC5nXHhEVtpGxVwWVqQyL_-LGP4k1qa-5AXtGU
+PASS holoscan/operators/segmentation_postprocessor/__init__.py size=901 sha256=cg4CgjN48MBHYm0ezf3ys8XJpk8wl6WkfaPgIqEgzQs
+PASS holoscan/operators/segmentation_postprocessor/_segmentation_postprocessor.cpython-312-x86_64-linux-gnu.so size=660848 sha256=PdTTPefjLMKzbSKc8h5VLnXQxwyukH_i847KIOV6HA0
+PASS holoscan/operators/test_ops/__init__.py size=823 sha256=lU5McbFDnd3_r3Nd08O9dzbDx5q6jXewg9l9pTLSSYg
+PASS holoscan/operators/test_ops/_test_ops.cpython-312-x86_64-linux-gnu.so size=356280 sha256=VwD6LHDOr5KGzVG0IhmuA9gCH7GOB_wVxgjgTWffRHs
+PASS holoscan/operators/v4l2_camera_passthrough/__init__.py size=778 sha256=n3LALh4DmnL7DXNIS8UANoRFdimeN0cv8JZ4R1bQ6f4
+PASS holoscan/operators/v4l2_camera_passthrough/_v4l2_camera_passthrough.cpython-312-x86_64-linux-gnu.so size=703216 sha256=nUMBxHeK2B3eKpCBfpVmFmLRDbCxyZTXZLN54vqZYm8
+PASS holoscan/operators/v4l2_video_capture/__init__.py size=859 sha256=V4J9b4IE4Qnw4YoiQ7yHahUnIKZVjSsHAr3mJaWqqdM
+PASS holoscan/operators/v4l2_video_capture/_v4l2_video_capture.cpython-312-x86_64-linux-gnu.so size=665008 sha256=VgmvlFbgSU2OVMwha--vIZ9J_piepz6fGqf0iKZjYjc
+PASS holoscan/operators/video_stream_recorder/__init__.py size=813 sha256=nRtlLzuU_wYJ8wnTbjdPtnQGOe1kHQdiR3P_Lp22Gq8
+PASS holoscan/operators/video_stream_recorder/_video_stream_recorder.cpython-312-x86_64-linux-gnu.so size=652656 sha256=1ai0vHSXZxdV6gWOZqJjtB6QUqhVbjfxC1Pw0sl2iac
+PASS holoscan/operators/video_stream_replayer/__init__.py size=813 sha256=NTeVMySyAwoF-OqVESGOb4t0XjwoXJMlSDAQFT87GgA
+PASS holoscan/operators/video_stream_replayer/_video_stream_replayer.cpython-312-x86_64-linux-gnu.so size=673200 sha256=IrzF5beq4ACBhrbkPVcw_av2VDs2CjTpDen9aT9Ovn4
+PASS holoscan/pose_tree/__init__.py size=9690 sha256=X3zMU6TEopZZLGYr4ITZixGE8AeNJOA79GsXHhiCCCw
+PASS holoscan/pose_tree/_pose_tree.cpython-312-x86_64-linux-gnu.so size=499992 sha256=cW66RbzwosuXxY0aM-ag1PVYXoh7ztYSxpN2scJtlQw
+PASS holoscan/resources/__init__.py size=5495 sha256=P-sPylMTWKdEF9eq6mHClzDUdVQv1Sk77ve8ADnIKFg
+PASS holoscan/resources/_resources.cpython-312-x86_64-linux-gnu.so size=1234736 sha256=14cqnYAc8qfku-H08Txpv8EvssGSm_Rt18c2eOq3oB0
+PASS holoscan/schedulers/__init__.py size=1225 sha256=dd7K5p2861_9OijN0Lxm8ffr5qjyq0et3vaNBAKx_B0
+PASS holoscan/schedulers/_schedulers.cpython-312-x86_64-linux-gnu.so size=689712 sha256=1qyikj-AITXqk9Et9ygWh0qKwoWGipLe_nxom-213qU
+PASS holoscan_cu12-3.10.0.dist-info/LICENSE.txt size=11358 sha256=z8d0m5b2O9McPEK1xHG_dWgUBT6EfBDz6wA0F7xSPTA
+FAIL holoscan_cu12-3.10.0.dist-info/METADATA size=6843, expected_size=6864; sha256=JhOiVKsIgJumDh_bXiO4l7GabHWC1XbUM8xrkoJqnOo, expected_sha256=mndeH3uDlA2hn6rLi1w-UCga2lisJANHLguuzqBUBgU
+PASS holoscan_cu12-3.10.0.dist-info/NOTICE.txt size=9794 sha256=ri1KTYvWCGKgNeQvchF5R1gY_zGIW55Y3i2yJgTY10I
+PASS holoscan_cu12-3.10.0.dist-info/NVIDIA-AI-PRODUCT-EULA.txt size=45182 sha256=pjny6z_1CYvPHuWXq6XxCcwgLmJtd3-HAR5EGnfoBHc
+PASS holoscan_cu12-3.10.0.dist-info/README.md size=2160 sha256=vPEDZYfgKVz5xKOBtIpBb22-xNT7mOcVYNVoNMRAsxU
+PASS holoscan_cu12-3.10.0.dist-info/WHEEL size=112 sha256=sKnnV-lscFKJrHFbtSypLh0uWkbRdQb1sUfo6ZHM9cs
+PASS holoscan_cu12-3.10.0.dist-info/axle.lck size=0 sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU
+FAIL holoscan_cu12-3.10.0.dist-info/symlinks.txt size=9670, expected_size=11560; sha256=OXEs-JLq578qK466m8sgG6lJ1NSUfrDR_9WwX5QMtns, expected_sha256=uvrfJ6B0FqJPdzcnX9D9q5l7HedOC3aF-RsRkpfxcfM
+PASS holoscan_cu12-3.10.0.dist-info/top_level.txt size=9 sha256=wDsfPlaBf3MKZnQIkhKbsFAe2nDgXsB0HCmxZOUDqSs
+SKIP holoscan_cu12-3.10.0.dist-info/RECORD (no wheel hash)
+Holoscan wheel RECORD: checked=129 damaged=3
++ status=1
++ echo 'After audit exit code: 1'
+After audit exit code: 1
++ exit 1
++ .venv/bin/python -
+holoscan_cu12-3.10.0.data/purelib/holoscan_cu12-3.10.0.pth import wheel_axle.runtime; wheel_axle.runtime.finalize(fullname);
+
+holoscan_cu12-3.10.0.dist-info/symlinks.txt
+--- wheel
++++ installed
+@@ -1,90 +1,90 @@
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgdrapi.so.2,libgdrapi.so.2.5,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_pose_tree.so.3,libholoscan_pose_tree.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_viz.so.3,libholoscan_viz.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_video_stream_replayer.so,libholoscan_op_video_stream_replayer.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgdrapi.so,libgdrapi.so.2,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tensor_tx.so,libholoscan_op_ping_tensor_tx.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_bayer_demosaic.so,libholoscan_op_bayer_demosaic.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_rx.so.3,libholoscan_op_ping_rx.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_test_ops.so,libholoscan_op_test_ops.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_viz.so,libholoscan_viz.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucs_signal.so,libucs_signal.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoinfer_utils.so.3,libholoinfer_utils.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_format_converter.so.3,libholoscan_op_format_converter.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucs_signal.so.0,libucs_signal.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucm.so.0,libucm.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_holoviz.so.3,libholoscan_op_holoviz.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_data_loggers_async_console_logger.so,libholoscan_data_loggers_async_console_logger.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_torch.so,libholoscan_infer_torch.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_inference.so,libholoscan_op_inference.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_async_ping_rx.so,libholoscan_op_async_ping_rx.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tensor_tx.so.3,libholoscan_op_ping_tensor_tx.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tx.so,libholoscan_op_ping_tx.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_rx.so,libholoscan_op_ping_rx.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_pose_tree.so,libholoscan_pose_tree.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libuct.so,libuct.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoinfer_utils.so,libholoinfer_utils.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_utils.so,libholoscan_infer_utils.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_inference.so.3,libholoscan_op_inference.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucp.so.0,libucp.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_gxf_codelet.so.3,libholoscan_op_gxf_codelet.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_test_ops.so.3,libholoscan_op_test_ops.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_video_stream_replayer.so.3,libholoscan_op_video_stream_replayer.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tensor_rx.so.3,libholoscan_op_ping_tensor_rx.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucp.so,libucp.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_core.so.3,libholoscan_core.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libuct.so.0,libuct.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer.so.3,libholoscan_infer.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tx.so.3,libholoscan_op_ping_tx.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_core.so,libholoscan_core.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_format_converter.so,libholoscan_op_format_converter.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib_efa.so,libuct_ib_efa.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libucx_perftest_cuda.so.0,libucx_perftest_cuda.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib.so,libuct_ib.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libucx_perftest_cuda.so,libucx_perftest_cuda.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib_mlx5.so,libuct_ib_mlx5.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib.so.0,libuct_ib.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cuda.so.0,libuct_cuda.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cma.so,libuct_cma.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_rdmacm.so,libuct_rdmacm.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cuda_gdrcopy.so,libuct_cuda_gdrcopy.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cma.so.0,libuct_cma.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib_efa.so.0,libuct_ib_efa.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cuda.so,libuct_cuda.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_rdmacm.so.0,libuct_rdmacm.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cuda_gdrcopy.so.0,libuct_cuda_gdrcopy.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libucm_cuda.so.0,libucm_cuda.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libucm_cuda.so,libucm_cuda.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib_mlx5.so.0,libuct_ib_mlx5.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_v4l2.so.3,libholoscan_op_v4l2.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucm.so,libucm.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_data_loggers_async_console_logger.so.3,libholoscan_data_loggers_async_console_logger.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_profiler.so,libholoscan_profiler.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_logger.so.3,libholoscan_logger.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_holoviz.so,libholoscan_op_holoviz.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_video_stream_recorder.so,libholoscan_op_video_stream_recorder.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_segmentation_postprocessor.so.3,libholoscan_op_segmentation_postprocessor.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_async_ping_tx.so,libholoscan_op_async_ping_tx.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_onnx_runtime.so.3,libholoscan_infer_onnx_runtime.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_segmentation_postprocessor.so,libholoscan_op_segmentation_postprocessor.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_spdlog_logger.so,libholoscan_spdlog_logger.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucs.so.0,libucs.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_data_loggers_basic_console_logger.so,libholoscan_data_loggers_basic_console_logger.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_data_loggers_basic_console_logger.so.3,libholoscan_data_loggers_basic_console_logger.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tensor_rx.so,libholoscan_op_ping_tensor_rx.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucs.so,libucs.so.0.0.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_inference_processor.so.3,libholoscan_op_inference_processor.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_inference_processor.so,libholoscan_op_inference_processor.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_profiler.so.3,libholoscan_profiler.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_v4l2.so,libholoscan_op_v4l2.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_onnx_runtime.so,libholoscan_infer_onnx_runtime.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_async_ping_rx.so.3,libholoscan_op_async_ping_rx.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_gxf_codelet.so,libholoscan_op_gxf_codelet.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_bayer_demosaic.so.3,libholoscan_op_bayer_demosaic.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_async_ping_tx.so.3,libholoscan_op_async_ping_tx.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer.so,libholoscan_infer.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_spdlog_logger.so.3,libholoscan_spdlog_logger.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_logger.so,libholoscan_logger.so.3,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_video_stream_recorder.so.3,libholoscan_op_video_stream_recorder.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_torch.so.3,libholoscan_infer_torch.so.3.10.0,0
+-holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_utils.so.3,libholoscan_infer_utils.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgdrapi.so.2,libgdrapi.so.2.5,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_pose_tree.so.3,libholoscan_pose_tree.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_viz.so.3,libholoscan_viz.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_video_stream_replayer.so,libholoscan_op_video_stream_replayer.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgdrapi.so,libgdrapi.so.2,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tensor_tx.so,libholoscan_op_ping_tensor_tx.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_bayer_demosaic.so,libholoscan_op_bayer_demosaic.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_rx.so.3,libholoscan_op_ping_rx.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_test_ops.so,libholoscan_op_test_ops.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_viz.so,libholoscan_viz.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucs_signal.so,libucs_signal.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoinfer_utils.so.3,libholoinfer_utils.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_format_converter.so.3,libholoscan_op_format_converter.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucs_signal.so.0,libucs_signal.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucm.so.0,libucm.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_holoviz.so.3,libholoscan_op_holoviz.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_data_loggers_async_console_logger.so,libholoscan_data_loggers_async_console_logger.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_torch.so,libholoscan_infer_torch.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_inference.so,libholoscan_op_inference.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_async_ping_rx.so,libholoscan_op_async_ping_rx.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tensor_tx.so.3,libholoscan_op_ping_tensor_tx.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tx.so,libholoscan_op_ping_tx.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_rx.so,libholoscan_op_ping_rx.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_pose_tree.so,libholoscan_pose_tree.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libuct.so,libuct.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoinfer_utils.so,libholoinfer_utils.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_utils.so,libholoscan_infer_utils.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_inference.so.3,libholoscan_op_inference.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucp.so.0,libucp.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_gxf_codelet.so.3,libholoscan_op_gxf_codelet.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_test_ops.so.3,libholoscan_op_test_ops.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_video_stream_replayer.so.3,libholoscan_op_video_stream_replayer.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tensor_rx.so.3,libholoscan_op_ping_tensor_rx.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucp.so,libucp.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_core.so.3,libholoscan_core.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libuct.so.0,libuct.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer.so.3,libholoscan_infer.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tx.so.3,libholoscan_op_ping_tx.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_core.so,libholoscan_core.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_format_converter.so,libholoscan_op_format_converter.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib_efa.so,libuct_ib_efa.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libucx_perftest_cuda.so.0,libucx_perftest_cuda.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib.so,libuct_ib.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libucx_perftest_cuda.so,libucx_perftest_cuda.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib_mlx5.so,libuct_ib_mlx5.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib.so.0,libuct_ib.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cuda.so.0,libuct_cuda.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cma.so,libuct_cma.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_rdmacm.so,libuct_rdmacm.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cuda_gdrcopy.so,libuct_cuda_gdrcopy.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cma.so.0,libuct_cma.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib_efa.so.0,libuct_ib_efa.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cuda.so,libuct_cuda.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_rdmacm.so.0,libuct_rdmacm.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cuda_gdrcopy.so.0,libuct_cuda_gdrcopy.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libucm_cuda.so.0,libucm_cuda.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libucm_cuda.so,libucm_cuda.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib_mlx5.so.0,libuct_ib_mlx5.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_v4l2.so.3,libholoscan_op_v4l2.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucm.so,libucm.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_data_loggers_async_console_logger.so.3,libholoscan_data_loggers_async_console_logger.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_profiler.so,libholoscan_profiler.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_logger.so.3,libholoscan_logger.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_holoviz.so,libholoscan_op_holoviz.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_video_stream_recorder.so,libholoscan_op_video_stream_recorder.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_segmentation_postprocessor.so.3,libholoscan_op_segmentation_postprocessor.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_async_ping_tx.so,libholoscan_op_async_ping_tx.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_onnx_runtime.so.3,libholoscan_infer_onnx_runtime.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_segmentation_postprocessor.so,libholoscan_op_segmentation_postprocessor.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_spdlog_logger.so,libholoscan_spdlog_logger.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucs.so.0,libucs.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_data_loggers_basic_console_logger.so,libholoscan_data_loggers_basic_console_logger.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_data_loggers_basic_console_logger.so.3,libholoscan_data_loggers_basic_console_logger.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tensor_rx.so,libholoscan_op_ping_tensor_rx.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucs.so,libucs.so.0.0.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_inference_processor.so.3,libholoscan_op_inference_processor.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_inference_processor.so,libholoscan_op_inference_processor.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_profiler.so.3,libholoscan_profiler.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_v4l2.so,libholoscan_op_v4l2.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_onnx_runtime.so,libholoscan_infer_onnx_runtime.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_async_ping_rx.so.3,libholoscan_op_async_ping_rx.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_gxf_codelet.so,libholoscan_op_gxf_codelet.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_bayer_demosaic.so.3,libholoscan_op_bayer_demosaic.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_async_ping_tx.so.3,libholoscan_op_async_ping_tx.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer.so,libholoscan_infer.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_spdlog_logger.so.3,libholoscan_spdlog_logger.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_logger.so,libholoscan_logger.so.3,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_video_stream_recorder.so.3,libholoscan_op_video_stream_recorder.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_torch.so.3,libholoscan_infer_torch.so.3.10.0,0
++holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_utils.so.3,libholoscan_infer_utils.so.3.10.0,0
+
+holoscan_cu12-3.10.0.dist-info/METADATA
+
++ rg -n 'symlinks.txt|\.pth|METADATA' .venv/lib/python3.12/site-packages/wheel_axle_runtime
+rg: .venv/lib/python3.12/site-packages/wheel_axle_runtime: IO error for operation on .venv/lib/python3.12/site-packages/wheel_axle_runtime: No such file or directory (os error 2)
++ ls -l .venv/lib/python3.12/site-packages/holoscan/lib/libholoscan_core.so .venv/lib/python3.12/site-packages/holoscan/lib/libholoscan_core.so.3 .venv/lib/python3.12/site-packages/holoscan/lib/libholoscan_core.so.3.10.0
+lrwxrwxrwx 1 nicole819021 nicole819021       21 Dec  8 16:22 .venv/lib/python3.12/site-packages/holoscan/lib/libholoscan_core.so -> libholoscan_core.so.3
+lrwxrwxrwx 1 nicole819021 nicole819021       26 Dec  8 16:22 .venv/lib/python3.12/site-packages/holoscan/lib/libholoscan_core.so.3 -> libholoscan_core.so.3.10.0
+-rw-r--r-- 1 nicole819021 nicole819021 26592448 Dec  8 16:22 .venv/lib/python3.12/site-packages/holoscan/lib/libholoscan_core.so.3.10.0
++ .venv/bin/python -
+METADATA raw/installed sizes 6843 6843 CRLF 0 0 CR 0 0
+Universal-newline content equality: True
+symlinks.txt raw/installed sizes 9670 9670 CRLF 90 90 CR 90 90
+Universal-newline content equality: True
+Wheel first row ['holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgdrapi.so.2', 'libgdrapi.so.2.5', '0'] installed first row ['holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgdrapi.so.2', 'libgdrapi.so.2.5', '0']
+CSV row identity after removing wheel prefixes: True
+Actual symlinks: 90 / 90
+Axle marker exists True
++ .venv/bin/python evidence/environment/audit_installation.py holoscan --wheel .cache/monai-wheels/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl
+FINALIZED holoscan_cu12-3.10.0.pth consumed by wheel-axle; links checked below
+PASS holoscan/__init__.py size=6036 sha256=snOcdNf6BGdPH2SdEOQnH-c8PwuOrKrWOtEbqfW0PgQ
+PASS holoscan/decorator.py size=31861 sha256=4tLzrpnHwjaoahqE9DzYXUca07YPOk777tAdHVmmMFw
+PASS holoscan/cli/__main__.py size=1115 sha256=fWmEIRqlNhj1lkF5z21BvH4ouwHAuAfOwtIbW7s3UyE
+PASS holoscan/conditions/__init__.py size=2767 sha256=lXoRNbcrZ2PykHHYonf_bzw2Yf7mAFMeIxQs3_JBUvE
+PASS holoscan/conditions/_conditions.cpython-312-x86_64-linux-gnu.so size=1021520 sha256=1iyMQbrmAaIqfBiIuNMEuLa5M7AzGWhfjJxvZwPhaiM
+PASS holoscan/core/__init__.py size=38211 sha256=xeNrEaVTMYAKkQHZEA2vFPyKEZjQasCwPQW94mYQK5E
+PASS holoscan/core/_core.cpython-312-x86_64-linux-gnu.so size=3530616 sha256=p3IoMer4DCuspbtnHZxEt1GZXz0edOg_BQS_mN0xa5w
+PASS holoscan/data_loggers/__init__.py size=2777 sha256=WuSgdM2nCvC-XTvdEWzeyi726AWg98MPAO-mM6b8g-8
+PASS holoscan/data_loggers/async_console_logger/__init__.py size=801 sha256=nyYiSjq41BPGfCYzYEu6txJ8GFr6VPdaIRS48HmuCfI
+PASS holoscan/data_loggers/async_console_logger/_async_console_logger.cpython-312-x86_64-linux-gnu.so size=636368 sha256=sZmT6kl7XjMS_PrdWZ6pehKhk46BrLfcrIi5X7PRYOM
+PASS holoscan/data_loggers/basic_console_logger/__init__.py size=885 sha256=8L4J0KItUt3kQLxZpkk6UL-JnVZHqjR6NNxh1c2haSw
+PASS holoscan/data_loggers/basic_console_logger/_basic_console_logger.cpython-312-x86_64-linux-gnu.so size=710160 sha256=4Xqqd9kqqEJlFd72HfpFKdGz6aZ4L-S4JmuDriJtsHQ
+PASS holoscan/executors/__init__.py size=884 sha256=bEsOzfru3Yxhqa5EHwYCpmRQfbG0Yx_GmDuAPT8Elow
+PASS holoscan/executors/_executors.cpython-312-x86_64-linux-gnu.so size=513456 sha256=4ZEnVhhCuIHBRtljfRgpdOVjQ_OL0DCmBhUZZRSruFU
+PASS holoscan/graphs/__init__.py size=1098 sha256=A5rkOZaMWK6m6dHeTyXcyiU32-m7TauUVk04P25gpoA
+PASS holoscan/graphs/_graphs.cpython-312-x86_64-linux-gnu.so size=599408 sha256=pmskZ4VJsCBUNyfEitQCl9XVeMHrskKwUxknU_DTivM
+PASS holoscan/gxf/__init__.py size=1710 sha256=R-aStMGmQU9Jh5sc8Bk2OeZ3iVMxatE7C4yMhqYKnUI
+PASS holoscan/gxf/_gxf.cpython-312-x86_64-linux-gnu.so size=1078584 sha256=WL6t4lxQ1WL-f_5tmel7oiGnX-mtOGXJ0TZ7MVggxWE
+PASS holoscan/lib/libgdrapi.so.2.5 size=34224 sha256=vraccfVu-DAaSEhUtaudPNJNDLXppPsxMRaGnPRLsxs
+PASS holoscan/lib/libgxf_app.so size=994208 sha256=ohGdXpbGYpfXNSxh6YU9Sk1qeEqQ5-BoITUbX7Qvask
+PASS holoscan/lib/libgxf_core.so size=3963824 sha256=S-5habbbe45dBp5LAR0k7NftUqjbN1DFoqhZ8IivMro
+PASS holoscan/lib/libgxf_cuda.so size=513696 sha256=WczgIP4GY5WhXcrXacMFnP1DZAesVgJsfjyhMiBW59U
+PASS holoscan/lib/libgxf_logger.so size=22456 sha256=gOC8Bo627dsvU1YweY6J53Q902QHlvs3AYZb1vTvzIo
+PASS holoscan/lib/libgxf_multimedia.so size=73368 sha256=jG9Mws1CyU-6vnkNZZJbde05rG_x4VIJCSbW0RTm8j4
+PASS holoscan/lib/libgxf_rmm.so size=258816 sha256=2ymwIxhTLEL6uz9cwJSv4sFgjTfqDlJczoPbEsfcGNE
+PASS holoscan/lib/libgxf_sample.so size=395072 sha256=cJlsJpON0cdxnNYjCpGH9PaqEZCjG2_aKJ6MWdE_jeI
+PASS holoscan/lib/libgxf_serialization.so size=629416 sha256=lbNL2kNrvctCFYfwUG-dgaaexn7n_XItmTAM1uJd7CM
+PASS holoscan/lib/libgxf_std.so size=3511056 sha256=7SyfZa4vE7MRlT5uB5UTpaLjSr2RM9dxFhSKDhkhcZw
+PASS holoscan/lib/libgxf_ucx.so size=655632 sha256=ZOpprSWfWsaiH9obh4XopIPP2JJrmbCKLiD04EM9R9w
+PASS holoscan/lib/libholoinfer_utils.so.3.10.0 size=386960 sha256=6LTYkrJ5E0YSyBTH_aplK2sRKsm2ga4GlqkDqSV2IqA
+PASS holoscan/lib/libholoscan_core.so.3.10.0 size=26592448 sha256=9vXZ7iTpWRTYloriuhb2g7_mx0KANFH0c5pB5fkC8c8
+PASS holoscan/lib/libholoscan_data_loggers_async_console_logger.so.3.10.0 size=376320 sha256=zeXGVmzCoL7zCDTPl0A1rBLQ4YWD-nOMOmF_9cwHy-I
+PASS holoscan/lib/libholoscan_data_loggers_basic_console_logger.so.3.10.0 size=563728 sha256=uyBkPAu-YUdjf01h-SS-fT9OZGQcJuXAknwEihyNMiY
+PASS holoscan/lib/libholoscan_infer.so.3.10.0 size=1946288 sha256=L2_VI1E8IXx2V7kKwq2SIUgQpGqgQMop96ODalkf4M4
+PASS holoscan/lib/libholoscan_infer_onnx_runtime.so.3.10.0 size=141944 sha256=_ibH2MG42jGdn4V_TJnR-j1-qlpZ_un2NCmVK_QuOQw
+PASS holoscan/lib/libholoscan_infer_torch.so.3.10.0 size=1007248 sha256=YSOQ0zMbXxckCCQI_UOjfN2NpJc3ybxtqIaOYcvPQuE
+PASS holoscan/lib/libholoscan_infer_utils.so.3.10.0 size=395016 sha256=ACUtLnP8wtXHNoWwPY-aSDl8E0AI1HxhVb5Riphel3Q
+PASS holoscan/lib/libholoscan_logger.so.3.10.0 size=177280 sha256=yztA9FLVDkqQwbZyXCo44GOUfFoQT8hs7DDm1EFe8-Y
+PASS holoscan/lib/libholoscan_op_async_ping_rx.so.3.10.0 size=719312 sha256=OWVbxUvd9fsDGkk2Df5rADP8abYACQT4604RqPQEAGE
+PASS holoscan/lib/libholoscan_op_async_ping_tx.so.3.10.0 size=707344 sha256=qcsRjIROfphkiPYk5ADFqqeyb46kq2uSxnqhGyyOClo
+PASS holoscan/lib/libholoscan_op_bayer_demosaic.so.3.10.0 size=420720 sha256=vy82--n1yt7CoRWKIpfkvVBdFtV0HTmjv-YOmJvBuGU
+PASS holoscan/lib/libholoscan_op_format_converter.so.3.10.0 size=460848 sha256=D-dysMUJSqpNf3O9Oil5Lq17JncOHragKT4w-WHTr6o
+PASS holoscan/lib/libholoscan_op_gxf_codelet.so.3.10.0 size=283416 sha256=szHHg0NRSG7Qghr_GZl2WgSB3oqWct-wL19xsc0zNPk
+PASS holoscan/lib/libholoscan_op_holoviz.so.3.10.0 size=1145336 sha256=KuX3iHmzrqA4YN8UEX9h0U2IbRJP9O9J9-LVomvP2hM
+PASS holoscan/lib/libholoscan_op_inference.so.3.10.0 size=565872 sha256=AjGRZ5Qb_awufoEHWftXQi7yaFyh9awtOZmVP0jUaAY
+PASS holoscan/lib/libholoscan_op_inference_processor.so.3.10.0 size=454480 sha256=2RS4wtJTTEMVcapFCmSVIGbdeMf8-nT18qZRZ3sqz9Y
+PASS holoscan/lib/libholoscan_op_ping_rx.so.3.10.0 size=707544 sha256=hUhY6FuvwlBtNVRlsqVctA_AN6-m37iQ0Xj6Nq-4WIg
+PASS holoscan/lib/libholoscan_op_ping_tensor_rx.so.3.10.0 size=400168 sha256=7USisAIjoE-XSFVPjFs7OTgtKexN4yE_yR1TJbcjSV8
+PASS holoscan/lib/libholoscan_op_ping_tensor_tx.so.3.10.0 size=459352 sha256=DiK0z3KhXCrAzM2cPQ2J0wRz4AuxMMvCLIQ9rwT_96k
+PASS holoscan/lib/libholoscan_op_ping_tx.so.3.10.0 size=686520 sha256=SVLS_nHvznclesCs6_4ttEFmu9jhiS6v3OTZoEdjslk
+PASS holoscan/lib/libholoscan_op_segmentation_postprocessor.so.3.10.0 size=553976 sha256=ICBzc4gBkD3q9g6vLyY84ZHQ8NyJQ7b_bJKVfBARhio
+PASS holoscan/lib/libholoscan_op_test_ops.so.3.10.0 size=1259784 sha256=Z61VbWwNFAI1IBZUb6N4gAGBqzocV8XfcbcESECRa2E
+PASS holoscan/lib/libholoscan_op_v4l2.so.3.10.0 size=519560 sha256=ZH0tpalEi_EJ8pZBdHu5GatXT_KewY9ROHDNFljC1rE
+PASS holoscan/lib/libholoscan_op_video_stream_recorder.so.3.10.0 size=377320 sha256=LU2LMSs8K4ho9G1zb1Mk1UA7ZZT-GnxVMJt5YvNYkx4
+PASS holoscan/lib/libholoscan_op_video_stream_replayer.so.3.10.0 size=450128 sha256=kMjy_H6kVqZrcx4hTVTcUgRrTBMe3cK5KUiJ7muSPsA
+PASS holoscan/lib/libholoscan_pose_tree.so.3.10.0 size=459224 sha256=n_G3hUms64dRUe_5mEe2MZPufmEOe7hBsKsOxAykfxY
+PASS holoscan/lib/libholoscan_profiler.so.3.10.0 size=53992 sha256=wumI0sW_eiAonutpeWo1V7ye2rAj69_0my2tQZTAYtI
+PASS holoscan/lib/libholoscan_spdlog_logger.so.3.10.0 size=490848 sha256=VFOr6zSRe4gad6ctI4O9Ml77fy4YtyVQBxm5i9gRFRM
+PASS holoscan/lib/libholoscan_viz.so.3.10.0 size=3613192 sha256=66Vc4mHuROCQg_FWiGi_aEzgNjJfnb2XNlMorrQjmbU
+PASS holoscan/lib/librapids_logger.so size=648160 sha256=v3ZCcC752A31IeSN5RBF0-7qBT_dyxFJDijQ-JHVwCc
+PASS holoscan/lib/librmm.so size=100448 sha256=MW41Cj0F4pRWKCtab9HYDvjVippLV3BuyTywEeZfTd0
+PASS holoscan/lib/libucm.so.0.0.0 size=447160 sha256=_t42Zzm8zrzlyUF7CNzIYR9Edcee2vwgF-KBVkhp-6M
+PASS holoscan/lib/libucp.so.0.0.0 size=7363928 sha256=k_0G6B59lrRn5_432f1w74SJvljlmoSm4iZat3juDdg
+PASS holoscan/lib/libucs.so.0.0.0 size=1787160 sha256=2blo4PtssUvDNZX6K488j3d6AmqwCQo5Ijp4r82U4TI
+PASS holoscan/lib/libucs_signal.so.0.0.0 size=22224 sha256=sYYsfxjcecw6rgbvRvDjXugLel-EZBFxloR8h7a4jSM
+PASS holoscan/lib/libuct.so.0.0.0 size=1260592 sha256=Kh9S-j4cQAlKT8Op1oFuNk4XmJSEAB6P0gHCqEgMm-0
+PASS holoscan/lib/libucxx.so size=996896 sha256=6X0LRnUUGVQC-tzLzVXWb-gITyxZ8UI3q0npTNccQbI
+PASS holoscan/lib/gxf_extensions/libgxf_ucx_holoscan.so size=60752 sha256=W5quve9o7QHUFs9YWQV72gKAYo732zSwIHRFtY5S5Kc
+PASS holoscan/lib/gxf_extensions/libgxf_ucx_holoscan_lib.so size=339912 sha256=aw72u5TNBHaOTDiqsgWGCNmXPVVuu8dVBPglQaHZDS4
+PASS holoscan/lib/ucx/libucm_cuda.so.0.0.0 size=126816 sha256=97HH8i3QrPfSWXeqc3JfB8jomt34Du0ctbvtTKAkkKM
+PASS holoscan/lib/ucx/libuct_cma.so.0.0.0 size=118944 sha256=T5YX7HLpTa5gNSvVnuFbvWnT7MA5zNsPww9Z2-n56GY
+PASS holoscan/lib/ucx/libuct_cuda.so.0.0.0 size=575720 sha256=IHnvDq6MYfeeN6P6xldaO4Gg4ySgholhBcDH9gcCJcI
+PASS holoscan/lib/ucx/libuct_cuda_gdrcopy.so.0.0.0 size=133856 sha256=gg2yr8UfgLvqg_90N1unegnfbzhXfpPnwitACBk6ZCc
+PASS holoscan/lib/ucx/libuct_ib.so.0.0.0 size=1391760 sha256=v1x1qJccI3kiBH4JMsJZUHcKSBmC9tP6sVG0wKybjug
+PASS holoscan/lib/ucx/libuct_ib_efa.so.0.0.0 size=280176 sha256=pGKeWcTKH1eiavQq0sd4xWHZjhawK94It1J7m_ONvl4
+PASS holoscan/lib/ucx/libuct_ib_mlx5.so.0.0.0 size=3051336 sha256=UyrR1uk2HrhuZng1ruUB0-ny4J0f1jz8-_xp3tyFuyk
+PASS holoscan/lib/ucx/libuct_rdmacm.so.0.0.0 size=292416 sha256=Za13k2FBGkGfiTdkn4fEux5oDH0zBV426_gh8i59_A8
+PASS holoscan/lib/ucx/libucx_perftest_cuda.so.0.0.0 size=62984 sha256=5T62iFLd6D2QkxsdDgfxmkolbD8vkHCv5fZOu09BUmc
+PASS holoscan/logger/__init__.py size=1094 sha256=wtA2qAMW93TgofpfyNdH-nhbIvTDV5mWXzzZoHc7q3U
+PASS holoscan/logger/_logger.cpython-312-x86_64-linux-gnu.so size=204536 sha256=amIcYcnfkbhP25YN0PuNjKqs0NkEyZ6bJrBjuWMBBo0
+PASS holoscan/network_contexts/__init__.py size=1041 sha256=GJ4YUSVASf7YgPSYcrhy5i4FgyBvRq5xUBjr3B1epFU
+PASS holoscan/network_contexts/_network_contexts.cpython-312-x86_64-linux-gnu.so size=517488 sha256=crc_RwKWjqJAXYjvBcIeXRtz3lN6obJilpNAsZi5DoA
+PASS holoscan/operators/__init__.py size=3677 sha256=8vsybddBkRhwt36Hgn11_wHgIeP7c2-qPohgOVD7WIg
+PASS holoscan/operators/bayer_demosaic/__init__.py size=899 sha256=bcwzelVuq1W8IQXwlj0Cn5DuXeaSRtnyxfsBGm8AtCg
+PASS holoscan/operators/bayer_demosaic/_bayer_demosaic.cpython-312-x86_64-linux-gnu.so size=677264 sha256=X6A3-e0zj5YQ4epjx_rpn7whmeluPGB4JDLdKa9T58Q
+PASS holoscan/operators/format_converter/__init__.py size=871 sha256=jNSkFEqjweIQL5NExrRf9XGuR8OiorYf8g2zZ2TyWhE
+PASS holoscan/operators/format_converter/_format_converter.cpython-312-x86_64-linux-gnu.so size=685520 sha256=3Jt0R14M1hApcg4hhOMtlOgUJRvf_1J9hs501eXed5E
+PASS holoscan/operators/gxf_codelet/__init__.py size=2448 sha256=MyAdzgKk0fCsE_t2oV-LZjF294y0X053v7ECpvqbRGQ
+PASS holoscan/operators/gxf_codelet/_gxf_codelet.cpython-312-x86_64-linux-gnu.so size=759344 sha256=JP9hKBOZyQR5Gf9GMfs_rE6egQvluaXaEkIuFfx_jrM
+PASS holoscan/operators/holoviz/__init__.py size=19594 sha256=gvGqajnaAUqWXGBz18OH0nRMe9DzoCa6s6Wv5f4WdmE
+PASS holoscan/operators/holoviz/_holoviz.cpython-312-x86_64-linux-gnu.so size=1121072 sha256=Qht-15Fk6Ypt5zyK1w4JEhuyxjJOIQa0eO4BU24E9zw
+PASS holoscan/operators/inference/__init__.py size=1088 sha256=S7DkO6W5i3nroxkEnmSFksqNutjsintMYm2ozOJ2H9Q
+PASS holoscan/operators/inference/_inference.cpython-312-x86_64-linux-gnu.so size=509232 sha256=nJEp34VY5HD2mkoTmD79RyXT9FrhXcVbPK22FfAKnfA
+PASS holoscan/operators/inference_processor/__init__.py size=880 sha256=tkbYRMD5BDh90ipvd49wSNzXuRELczkch6ezLwGdTZ4
+PASS holoscan/operators/inference_processor/_inference_processor.cpython-312-x86_64-linux-gnu.so size=401368 sha256=mQka5T56hsLFeypyixH-cj503uwKr1PqjVWji4Nj8jk
+PASS holoscan/operators/ping_rx/__init__.py size=1389 sha256=tmyTqKM6n_93aYVyCEzTiA--8K8dTfkXdw-gEpAbi-M
+PASS holoscan/operators/ping_tensor_rx/__init__.py size=787 sha256=ye4Idc9fRslSSD3GDTWIvM_VUeMEkjDipvV_0mkciqw
+PASS holoscan/operators/ping_tensor_rx/_ping_tensor_rx.cpython-312-x86_64-linux-gnu.so size=660944 sha256=X0cB_uG3urtNM8kdOzwzcqWqYSAmJGWDFKTlwAXMsRw
+PASS holoscan/operators/ping_tensor_tx/__init__.py size=787 sha256=qd2bABU6egffvu8x0S86xpS2m4DzX0zq_HXtIR9JoDw
+PASS holoscan/operators/ping_tensor_tx/_ping_tensor_tx.cpython-312-x86_64-linux-gnu.so size=697872 sha256=BTAvL0HDNBuMzUlV5Gjarf9153A-jVXZVQ4MQBCbsxo
+PASS holoscan/operators/ping_tx/__init__.py size=1421 sha256=2Apd5hC5nXHhEVtpGxVwWVqQyL_-LGP4k1qa-5AXtGU
+PASS holoscan/operators/segmentation_postprocessor/__init__.py size=901 sha256=cg4CgjN48MBHYm0ezf3ys8XJpk8wl6WkfaPgIqEgzQs
+PASS holoscan/operators/segmentation_postprocessor/_segmentation_postprocessor.cpython-312-x86_64-linux-gnu.so size=660848 sha256=PdTTPefjLMKzbSKc8h5VLnXQxwyukH_i847KIOV6HA0
+PASS holoscan/operators/test_ops/__init__.py size=823 sha256=lU5McbFDnd3_r3Nd08O9dzbDx5q6jXewg9l9pTLSSYg
+PASS holoscan/operators/test_ops/_test_ops.cpython-312-x86_64-linux-gnu.so size=356280 sha256=VwD6LHDOr5KGzVG0IhmuA9gCH7GOB_wVxgjgTWffRHs
+PASS holoscan/operators/v4l2_camera_passthrough/__init__.py size=778 sha256=n3LALh4DmnL7DXNIS8UANoRFdimeN0cv8JZ4R1bQ6f4
+PASS holoscan/operators/v4l2_camera_passthrough/_v4l2_camera_passthrough.cpython-312-x86_64-linux-gnu.so size=703216 sha256=nUMBxHeK2B3eKpCBfpVmFmLRDbCxyZTXZLN54vqZYm8
+PASS holoscan/operators/v4l2_video_capture/__init__.py size=859 sha256=V4J9b4IE4Qnw4YoiQ7yHahUnIKZVjSsHAr3mJaWqqdM
+PASS holoscan/operators/v4l2_video_capture/_v4l2_video_capture.cpython-312-x86_64-linux-gnu.so size=665008 sha256=VgmvlFbgSU2OVMwha--vIZ9J_piepz6fGqf0iKZjYjc
+PASS holoscan/operators/video_stream_recorder/__init__.py size=813 sha256=nRtlLzuU_wYJ8wnTbjdPtnQGOe1kHQdiR3P_Lp22Gq8
+PASS holoscan/operators/video_stream_recorder/_video_stream_recorder.cpython-312-x86_64-linux-gnu.so size=652656 sha256=1ai0vHSXZxdV6gWOZqJjtB6QUqhVbjfxC1Pw0sl2iac
+PASS holoscan/operators/video_stream_replayer/__init__.py size=813 sha256=NTeVMySyAwoF-OqVESGOb4t0XjwoXJMlSDAQFT87GgA
+PASS holoscan/operators/video_stream_replayer/_video_stream_replayer.cpython-312-x86_64-linux-gnu.so size=673200 sha256=IrzF5beq4ACBhrbkPVcw_av2VDs2CjTpDen9aT9Ovn4
+PASS holoscan/pose_tree/__init__.py size=9690 sha256=X3zMU6TEopZZLGYr4ITZixGE8AeNJOA79GsXHhiCCCw
+PASS holoscan/pose_tree/_pose_tree.cpython-312-x86_64-linux-gnu.so size=499992 sha256=cW66RbzwosuXxY0aM-ag1PVYXoh7ztYSxpN2scJtlQw
+PASS holoscan/resources/__init__.py size=5495 sha256=P-sPylMTWKdEF9eq6mHClzDUdVQv1Sk77ve8ADnIKFg
+PASS holoscan/resources/_resources.cpython-312-x86_64-linux-gnu.so size=1234736 sha256=14cqnYAc8qfku-H08Txpv8EvssGSm_Rt18c2eOq3oB0
+PASS holoscan/schedulers/__init__.py size=1225 sha256=dd7K5p2861_9OijN0Lxm8ffr5qjyq0et3vaNBAKx_B0
+PASS holoscan/schedulers/_schedulers.cpython-312-x86_64-linux-gnu.so size=689712 sha256=1qyikj-AITXqk9Et9ygWh0qKwoWGipLe_nxom-213qU
+PASS holoscan_cu12-3.10.0.dist-info/LICENSE.txt size=11358 sha256=z8d0m5b2O9McPEK1xHG_dWgUBT6EfBDz6wA0F7xSPTA
+PASS holoscan_cu12-3.10.0.dist-info/METADATA exact archive bytes size=6843 sha256=JhOiVKsIgJumDh_bXiO4l7GabHWC1XbUM8xrkoJqnOo; wheel RECORD lists 6864 sha256=mndeH3uDlA2hn6rLi1w-UCga2lisJANHLguuzqBUBgU
+PASS holoscan_cu12-3.10.0.dist-info/NOTICE.txt size=9794 sha256=ri1KTYvWCGKgNeQvchF5R1gY_zGIW55Y3i2yJgTY10I
+PASS holoscan_cu12-3.10.0.dist-info/NVIDIA-AI-PRODUCT-EULA.txt size=45182 sha256=pjny6z_1CYvPHuWXq6XxCcwgLmJtd3-HAR5EGnfoBHc
+PASS holoscan_cu12-3.10.0.dist-info/README.md size=2160 sha256=vPEDZYfgKVz5xKOBtIpBb22-xNT7mOcVYNVoNMRAsxU
+PASS holoscan_cu12-3.10.0.dist-info/WHEEL size=112 sha256=sKnnV-lscFKJrHFbtSypLh0uWkbRdQb1sUfo6ZHM9cs
+PASS holoscan_cu12-3.10.0.dist-info/axle.lck size=0 sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU
+PASS holoscan_cu12-3.10.0.dist-info/symlinks.txt exact archive bytes size=9670 sha256=OXEs-JLq578qK466m8sgG6lJ1NSUfrDR_9WwX5QMtns; wheel RECORD lists 11560 sha256=uvrfJ6B0FqJPdzcnX9D9q5l7HedOC3aF-RsRkpfxcfM
+PASS holoscan_cu12-3.10.0.dist-info/top_level.txt size=9 sha256=wDsfPlaBf3MKZnQIkhKbsFAe2nDgXsB0HCmxZOUDqSs
+SKIP holoscan_cu12-3.10.0.dist-info/RECORD (no wheel hash)
+Holoscan integrity: checked=128 symlinks=90 damaged=0
++ status=0
++ echo 'Validated audit exit code: 0'
+Validated audit exit code: 0
++ exit 0

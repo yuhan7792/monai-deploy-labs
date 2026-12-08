@@ -1,0 +1,51 @@
++ date -Is
+2026-12-08T17:07:20+08:00
++ pwd -P
+/home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk
++ git remote get-url origin
+https://github.com/Project-MONAI/monai-deploy-app-sdk.git
++ git rev-parse HEAD 'refs/tags/3.5.0^{commit}'
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git rev-parse HEAD
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git rev-parse 'refs/tags/3.5.0^{commit}'
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git --no-optional-locks status --porcelain=v1 --untracked-files=all
++ tee /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/upstream_status_before.txt
+?? out_lab1/final_output.png
++ git diff --exit-code HEAD
++ hash_log=/home/nicole819021/projects/monai-deploy-labs/evidence/lab2/assets/asset_provenance.json
++ /home/nicole819021/projects/monai-deploy-labs/.venv/bin/python -c 'import hashlib,json,sys; from pathlib import Path; p=Path(sys.argv[1]); d=json.loads(p.read_text()); [print(k, d[k]["path"], str(d[k]["sha256"])) for k in ("model","image")]; assert all(hashlib.sha256((p.parents[3]/d[k]["path"]).read_bytes()).hexdigest()==d[k]["sha256"] for k in ("model","image"))' /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/assets/asset_provenance.json
+model assets/mednist/model/classifier.zip cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319
+image assets/mednist/input/AbdomenCT_007000.jpeg 6d51b4c697cd3d44e2fbfb0cc8122c47541cad1eb9bf4d96115c33671857eae3
++ for file in output baseline_stdout.log baseline_stderr.log baseline_timing.txt operator_events.jsonl baseline_output.json input
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output
++ test '!' -L /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output
++ for file in output baseline_stdout.log baseline_stderr.log baseline_timing.txt operator_events.jsonl baseline_output.json input
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/baseline_stdout.log
++ test '!' -L /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/baseline_stdout.log
++ for file in output baseline_stdout.log baseline_stderr.log baseline_timing.txt operator_events.jsonl baseline_output.json input
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/baseline_stderr.log
++ test '!' -L /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/baseline_stderr.log
++ for file in output baseline_stdout.log baseline_stderr.log baseline_timing.txt operator_events.jsonl baseline_output.json input
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/baseline_timing.txt
++ test '!' -L /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/baseline_timing.txt
++ for file in output baseline_stdout.log baseline_stderr.log baseline_timing.txt operator_events.jsonl baseline_output.json input
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/operator_events.jsonl
++ test '!' -L /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/operator_events.jsonl
++ for file in output baseline_stdout.log baseline_stderr.log baseline_timing.txt operator_events.jsonl baseline_output.json input
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/baseline_output.json
++ test '!' -L /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/baseline_output.json
++ for file in output baseline_stdout.log baseline_stderr.log baseline_timing.txt operator_events.jsonl baseline_output.json input
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/input
++ test '!' -L /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/input
++ set +x
++ git rev-parse HEAD
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git --no-optional-locks status --porcelain=v1 --untracked-files=all
++ tee /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/upstream_status_after.txt
+?? out_lab1/final_output.png
++ cmp /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/upstream_status_before.txt /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/upstream_status_after.txt
++ git diff --exit-code HEAD
++ set +x

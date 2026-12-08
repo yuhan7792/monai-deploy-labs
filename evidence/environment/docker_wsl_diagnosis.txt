@@ -1,0 +1,137 @@
++ date -Is
+2026-12-08T16:22:26+08:00
++ printf 'WSL_DISTRO_NAME=%s\nDOCKER_HOST=%s\nDOCKER_CONTEXT=%s\n' Ubuntu '<unset>' '<unset>'
+WSL_DISTRO_NAME=Ubuntu
+DOCKER_HOST=<unset>
+DOCKER_CONTEXT=<unset>
++ id
+uid=1000(nicole819021) gid=1000(nicole819021) groups=1000(nicole819021),65534(nogroup)
++ type -a docker docker.exe
+docker is /usr/bin/docker
+docker is /bin/docker
+docker is /mnt/c/Users/nicol/AppData/Local/Programs/DockerDesktop/resources/bin/docker
+docker.exe is /mnt/c/Users/nicol/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe
+++ command -v docker
++ readlink -f /usr/bin/docker
+/mnt/wsl/docker-desktop/cli-tools/usr/bin/docker
++ timeout 12 docker context ls
+NAME            DESCRIPTION                               DOCKER ENDPOINT                             ERROR
+default *       Current DOCKER_HOST based configuration   unix:///var/run/docker.sock                 
+desktop-linux   Docker Desktop                            npipe:////./pipe/dockerDesktopLinuxEngine   
++ echo 'WSL context ls exit code: 0'
+WSL context ls exit code: 0
++ timeout 12 docker context inspect default --format '{{.Endpoints.docker.Host}}'
+unix:///var/run/docker.sock
++ echo 'WSL endpoint inspect exit code: 0'
+WSL endpoint inspect exit code: 0
++ for socket in /var/run/docker.sock /run/docker.sock /mnt/wsl/shared-docker/docker.sock /mnt/wsl/docker-desktop/shared-sockets/{host-services,guest-services}/docker.proxy.sock
++ stat -c '%F %a %U:%G %n' /var/run/docker.sock
+stat: cannot statx '/var/run/docker.sock': No such file or directory
++ echo 'socket stat exit code: 1'
+socket stat exit code: 1
++ for socket in /var/run/docker.sock /run/docker.sock /mnt/wsl/shared-docker/docker.sock /mnt/wsl/docker-desktop/shared-sockets/{host-services,guest-services}/docker.proxy.sock
++ stat -c '%F %a %U:%G %n' /run/docker.sock
+stat: cannot statx '/run/docker.sock': No such file or directory
++ echo 'socket stat exit code: 1'
+socket stat exit code: 1
++ for socket in /var/run/docker.sock /run/docker.sock /mnt/wsl/shared-docker/docker.sock /mnt/wsl/docker-desktop/shared-sockets/{host-services,guest-services}/docker.proxy.sock
++ stat -c '%F %a %U:%G %n' /mnt/wsl/shared-docker/docker.sock
+stat: cannot statx '/mnt/wsl/shared-docker/docker.sock': No such file or directory
++ echo 'socket stat exit code: 1'
+socket stat exit code: 1
++ for socket in /var/run/docker.sock /run/docker.sock /mnt/wsl/shared-docker/docker.sock /mnt/wsl/docker-desktop/shared-sockets/{host-services,guest-services}/docker.proxy.sock
++ stat -c '%F %a %U:%G %n' /mnt/wsl/docker-desktop/shared-sockets/host-services/docker.proxy.sock
+socket 660 nobody:nogroup /mnt/wsl/docker-desktop/shared-sockets/host-services/docker.proxy.sock
++ echo 'socket stat exit code: 0'
+socket stat exit code: 0
++ for socket in /var/run/docker.sock /run/docker.sock /mnt/wsl/shared-docker/docker.sock /mnt/wsl/docker-desktop/shared-sockets/{host-services,guest-services}/docker.proxy.sock
++ stat -c '%F %a %U:%G %n' /mnt/wsl/docker-desktop/shared-sockets/guest-services/docker.proxy.sock
+socket 755 nobody:nogroup /mnt/wsl/docker-desktop/shared-sockets/guest-services/docker.proxy.sock
++ echo 'socket stat exit code: 0'
+socket stat exit code: 0
++ timeout 12 docker version
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:42:08 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+failed to connect to the docker API at unix:///var/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /var/run/docker.sock: connect: no such file or directory
++ echo 'WSL docker version exit code: 1'
+WSL docker version exit code: 1
++ .venv/bin/python -
+settings-store.json
+wslEngineEnabled <unset>
+enableIntegrationWithDefaultWslDistro <unset>
+integratedWslDistros <unset>
+useWindowsContainers <unset>
+vmType <unset>
+settings.json absent
++ echo 'Read-only integration settings inspection exit code: 0'
+Read-only integration settings inspection exit code: 0
++ date -Is
+2026-12-08T16:24:56+08:00
++ id
+uid=1000(nicole819021) gid=1000(nicole819021) groups=1000(nicole819021),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),100(users),107(netdev),1001(docker)
++ timeout 12 docker version
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:42:08 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+failed to connect to the docker API at unix:///var/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /var/run/docker.sock: connect: no such file or directory
++ echo 'WSL Docker version Exit Code: 1'
+WSL Docker version Exit Code: 1
++ timeout 12 docker.exe context ls
+NAME              DESCRIPTION                               DOCKER ENDPOINT                             ERROR
+default           Current DOCKER_HOST based configuration   npipe:////./pipe/docker_engine              
+desktop-linux *   Docker Desktop                            npipe:////./pipe/dockerDesktopLinuxEngine   
++ echo 'Windows Docker context list Exit Code: 0'
+Windows Docker context list Exit Code: 0
++ timeout 12 docker.exe --context desktop-linux version
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:46:10 2026
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.99.0 (245822)
+ Engine:
+  Version:          29.9.3
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.26.10
+  Git commit:       70efc0e
+  Built:            Tue Nov  3 21:41:42 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.2
+  GitCommit:        v1.5.2-0-g29dd3dc2
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
++ echo 'Windows Docker Engine Exit Code: 0'
+Windows Docker Engine Exit Code: 0
++ timeout 12 wsl.exe --list --verbose
++ iconv -f UTF-16LE -t UTF-8
+  NAME              STATE           VERSION
+* Ubuntu            Running         2
+  docker-desktop    Running         2
++ echo 'WSL distro listing Exit Code: 0'
+WSL distro listing Exit Code: 0
++ .venv/bin/python -
+EnableIntegrationWithDefaultWslDistro false
+IntegratedWslDistros []
++ echo 'Integration-related settings read Exit Code: 0'
+Integration-related settings read Exit Code: 0

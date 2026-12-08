@@ -1,0 +1,7 @@
++ .venv/bin/python evidence/environment/audit_installation.py others
+FAIL highdicom==0.29.1 highdicom/_standard/module_attribute_map.json size=16777216, expected_size=22657586
+FAIL nvidia-cusolver-cu12==11.7.3.90 nvidia/cusolver/lib/libcusolver.so.11 size=37748736, expected_size=243303872; sha256=1_JZV4BmdbhPZsda_ekN6_DY9SpYHasygyA0KXMaLWA, expected_sha256=tkuDi_Pi8nNzpZMSr_c6X7fkUjAMQEjbNTp_MNAJodc
+FAIL nvidia-cusolver-cu12==11.7.3.90 nvidia/cusolver/lib/libcusolverMg.so.11 size=33554432, expected_size=161493576; sha256=HPOyfXyiH55vuhv9JbnzWslSKPX5xSvJOfid5xh7f6E, expected_sha256=2UdlRjHFNukJmrzJ_lUezpfQ_-uPurFCGJ6iyFvFXo4
+Other packages: packages=92 entries=26029 sizes=26029 native_hashes=532 unrecorded=0 issues=3
++ echo 'Other packages audit exit code: 1'
+Other packages audit exit code: 1

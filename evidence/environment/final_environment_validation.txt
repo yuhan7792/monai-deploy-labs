@@ -1,0 +1,266 @@
+
+$ diff -u evidence/environment/final_repair_versions_before.txt evidence/environment/final_repair_versions_after.txt
+Exit Code: 0
+Stack KiB: 32768
+MPLCONFIGDIR=/home/nicole819021/projects/monai-deploy-labs/.cache/matplotlib
+LD_LIBRARY_PATH=/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
+
+$ .venv/bin/python -V
+Python 3.12.3
+Exit Code: 0
+
+$ .venv/bin/python -m pip check
+No broken requirements found.
+Exit Code: 0
+
+$ timeout 40 .venv/bin/python -X faulthandler -c import\ torch\;\ print\(torch.__version__\,\ torch.__file__\)
+2.8.0+cu128 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/torch/__init__.py
+Exit Code: 0
+
+$ timeout 40 .venv/bin/python -X faulthandler -c import\ monai\;\ print\(monai.__version__\,\ monai.__file__\)
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+1.5.1 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/__init__.py
+Exit Code: 0
+
+$ timeout 40 .venv/bin/python -X faulthandler -c import\ holoscan\;\ from\ importlib.metadata\ import\ version\;\ print\(version\(\"holoscan-cu12\"\)\,\ holoscan.__file__\)
+3.10.0 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/__init__.py
+Exit Code: 0
+
+$ timeout 40 .venv/bin/python -X faulthandler -c import\ holoscan.core._core\ as\ core\;\ print\(core.__file__\)
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/core/_core.cpython-312-x86_64-linux-gnu.so
+Exit Code: 0
+
+$ timeout 40 .venv/bin/python -X faulthandler -c import\ highdicom\;\ print\(highdicom.__version__\,\ highdicom.__file__\)
+0.29.1 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/highdicom/__init__.py
+Exit Code: 0
+
+$ timeout 40 .venv/bin/python -X faulthandler -c import\ monai.deploy\;\ print\(monai.deploy.__file__\)
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/__init__.py
+Exit Code: 0
+
+$ timeout 40 .venv/bin/python -X faulthandler -c from\ monai.deploy.core\ import\ Application\;\ print\(Application\,\ Application.__module__\)
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+<class 'holoscan.core.Application'> holoscan.core
+Exit Code: 0
+
+$ timeout 30 .venv/bin/monai-deploy version
+You are executing Holoscan CLI from: /home/nicole819021/projects/monai-deploy-labs/.venv/bin
+
+Holoscan SDK:           3.10.0
+Holoscan CLI:           3.10.0
+MONAI Deploy App SDK:   3.5.0
+Exit Code: 0
+
+$ timeout 30 .venv/bin/monai-deploy --help
+usage: monai-deploy [-h] [-l {DEBUG,INFO,WARN,ERROR,CRITICAL}]
+                    {package,run,version,nics} ...
+
+positional arguments:
+  {package,run,version,nics}
+
+options:
+  -h, --help            show this help message and exit
+  -l {DEBUG,INFO,WARN,ERROR,CRITICAL}, --log-level {DEBUG,INFO,WARN,ERROR,CRITICAL}
+                        set the logging level (default: INFO) (default: None)
+Exit Code: 0
+
+$ timeout 30 .venv/bin/holoscan version
+You are executing Holoscan CLI from: /home/nicole819021/projects/monai-deploy-labs/.venv/bin
+
+Holoscan SDK:           3.10.0
+Holoscan CLI:           3.10.0
+Exit Code: 0
+
+$ timeout 30 .venv/bin/holoscan --help
+usage: holoscan [-h] [-l {DEBUG,INFO,WARN,ERROR,CRITICAL}]
+                {package,run,version,nics} ...
+
+positional arguments:
+  {package,run,version,nics}
+
+options:
+  -h, --help            show this help message and exit
+  -l {DEBUG,INFO,WARN,ERROR,CRITICAL}, --log-level {DEBUG,INFO,WARN,ERROR,CRITICAL}
+                        set the logging level (default: INFO) (default: None)
+Exit Code: 0
+
+$ check_git
++ expected=b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git -C upstream/monai-deploy-app-sdk remote get-url origin
++ origin=https://github.com/Project-MONAI/monai-deploy-app-sdk.git
+++ git -C upstream/monai-deploy-app-sdk rev-parse 'refs/tags/3.5.0^{commit}'
++ tag=b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git -C upstream/monai-deploy-app-sdk rev-parse HEAD
++ head=b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ timeout 15 git ls-remote https://github.com/Project-MONAI/monai-deploy-app-sdk.git 'refs/tags/3.5.0^{}'
++ remote='b37d0946c9b2d2e8d52e7a85134599e07e2079cf	refs/tags/3.5.0^{}'
++ printf 'origin=%s\ntag=%s\nHEAD=%s\nremote=%s\n' https://github.com/Project-MONAI/monai-deploy-app-sdk.git b37d0946c9b2d2e8d52e7a85134599e07e2079cf b37d0946c9b2d2e8d52e7a85134599e07e2079cf 'b37d0946c9b2d2e8d52e7a85134599e07e2079cf	refs/tags/3.5.0^{}'
+origin=https://github.com/Project-MONAI/monai-deploy-app-sdk.git
+tag=b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+HEAD=b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+remote=b37d0946c9b2d2e8d52e7a85134599e07e2079cf	refs/tags/3.5.0^{}
++ test https://github.com/Project-MONAI/monai-deploy-app-sdk.git = https://github.com/Project-MONAI/monai-deploy-app-sdk.git
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git --no-optional-locks -C upstream/monai-deploy-app-sdk status --porcelain=v1
++ test -z ''
+Exit Code: 0
+
+$ check_files simple_imaging_app app.py __main__.py app.yaml gaussian_operator.py median_operator.py sobel_operator.py input/brain_mr_input.jpg
++ local app=upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app
++ shift
++ for file in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt
+bf8747be379f8a5e89a085f01bdd0cb29aa55aa385922f108e693feee56c646c  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt
++ for file in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py
+33d3a6e9ec4ae875c503f98a7283129772b7937809d3fb32143b70c32aab0ee1  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py
++ for file in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/__main__.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/__main__.py
+674bf2848f7a0d4c7b039ee5f429a17da5fda96edc2be6873ece41a12bf74d93  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/__main__.py
++ for file in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.yaml
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.yaml
+ab9380ef657efc8be4d292797e819c19f306dee073e73d01abdb346f4d54ef84  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.yaml
++ for file in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/gaussian_operator.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/gaussian_operator.py
+99f515e61caf5394dd76173d8811887293fd4b96400a1b736f10f3e512d8c82d  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/gaussian_operator.py
++ for file in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/median_operator.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/median_operator.py
+f964ba60a4e1063a099e1ca2d2f05c78fd15f4d21a6541de815f1ca17e4dd33b  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/median_operator.py
++ for file in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/sobel_operator.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/sobel_operator.py
+98eb46223660ff27412be5a1636fc73a25b2fe0b9db30dc329634118315ffe9c  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/sobel_operator.py
++ for file in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg
+be9c43c5c785e86c4bac33a742e7e08084764458c375edc2734a8b047ccef1a6  upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg
+Exit Code: 0
+
+$ check_requirements simple_imaging_app
++ local name=simple_imaging_app
++ local report=evidence/environment/final_repair_simple_imaging_app_requirements.json
++ .venv/bin/python -m pip install --dry-run --no-index --report evidence/environment/final_repair_simple_imaging_app_requirements.json -c evidence/environment/install-constraints.txt -r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt
+Requirement already satisfied: scikit-image in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (0.26.0)
+Requirement already satisfied: setuptools>=59.5.0 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 2)) (81.0.0)
+Requirement already satisfied: numpy>=1.24 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (1.26.4)
+Requirement already satisfied: scipy>=1.11.4 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (1.17.1)
+Requirement already satisfied: networkx>=3.0 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (3.7)
+Requirement already satisfied: pillow>=10.1 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (13.0.0)
+Requirement already satisfied: imageio!=2.35.0,>=2.33 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (2.38.2)
+Requirement already satisfied: tifffile>=2022.8.12 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (2026.3.3)
+Requirement already satisfied: packaging>=21 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (25.0)
+Requirement already satisfied: lazy-loader>=0.4 in ./.venv/lib/python3.12/site-packages (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1)) (0.6)
++ .venv/bin/python -c 'import json,sys; assert not json.load(open(sys.argv[1]))["install"]; print("Declared dependencies already installed")' evidence/environment/final_repair_simple_imaging_app_requirements.json
+Declared dependencies already installed
+Exit Code: 0
+
+$ timeout 40 .venv/bin/python -X faulthandler -c import\ sys\;\ from\ PIL\ import\ Image\;\ from\ skimage.filters\ import\ gaussian\,\ median\,\ sobel\;\ from\ monai.deploy.core\ import\ Application\;\ image=Image.open\(sys.argv\[1\]\)\;\ print\(\"JPEG\"\,\ image.size\,\ image.mode\)\;\ image.verify\(\)\;\ print\(gaussian.__name__\,\ median.__name__\,\ sobel.__name__\,\ Application.__name__\) upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+JPEG (416, 512) RGB
+gaussian median sobel Application
+Exit Code: 0
+
+$ check_files mednist_classifier_monaideploy mednist_classifier_monaideploy.py app.yaml
++ local app=upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy
++ shift
++ for file in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt
+f90392e41e72ab1a443af2fdb85b76636ca3c5a1fb58fc85dd600a9db1d43321  upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt
++ for file in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py
+fad57f35b1a77970bf1210a96c3eeaccaf4114c86b9d2fa5cd4010fe2cc18d7e  upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py
++ for file in requirements.txt "$@"
++ test -s upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/app.yaml
++ sha256sum upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/app.yaml
+2de950fcf05dcc537e40a7ce634059f852d2d180ee6fde5753bb1015ec488f51  upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/app.yaml
+Exit Code: 0
+
+$ check_requirements mednist_classifier_monaideploy
++ local name=mednist_classifier_monaideploy
++ local report=evidence/environment/final_repair_mednist_classifier_monaideploy_requirements.json
++ .venv/bin/python -m pip install --dry-run --no-index --report evidence/environment/final_repair_mednist_classifier_monaideploy_requirements.json -c evidence/environment/install-constraints.txt -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt
+Requirement already satisfied: monai>=1.2.0 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (1.5.1)
+Requirement already satisfied: Pillow>=8.4.0 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 2)) (13.0.0)
+Requirement already satisfied: pydicom>=2.3.0 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 3)) (3.0.2)
+Requirement already satisfied: highdicom>=0.18.2 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 4)) (0.29.1)
+Requirement already satisfied: SimpleITK>=2.0.0 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 5)) (2.5.8)
+Requirement already satisfied: setuptools>=59.5.0 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 6)) (81.0.0)
+Requirement already satisfied: numpy<3.0,>=1.24 in ./.venv/lib/python3.12/site-packages (from monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (1.26.4)
+Requirement already satisfied: torch>=2.4.1 in ./.venv/lib/python3.12/site-packages (from monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (2.8.0+cu128)
+Requirement already satisfied: pyjpegls>=1.0.0 in ./.venv/lib/python3.12/site-packages (from highdicom>=0.18.2->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 4)) (1.4.0)
+Requirement already satisfied: typing-extensions>=4.0.0 in ./.venv/lib/python3.12/site-packages (from highdicom>=0.18.2->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 4)) (4.16.0)
+Requirement already satisfied: packaging>=17.1 in ./.venv/lib/python3.12/site-packages (from highdicom>=0.18.2->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 4)) (25.0)
+Requirement already satisfied: filelock in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (4.3.3)
+Requirement already satisfied: sympy>=1.13.3 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (1.14.0)
+Requirement already satisfied: networkx in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (3.7)
+Requirement already satisfied: jinja2 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: fsspec in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (2026.9.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.3 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (2.27.3)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (1.13.1.3)
+Requirement already satisfied: triton==3.4.0 in ./.venv/lib/python3.12/site-packages (from torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (3.4.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./.venv/lib/python3.12/site-packages (from sympy>=1.13.3->torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in ./.venv/lib/python3.12/site-packages (from jinja2->torch>=2.4.1->monai>=1.2.0->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 1)) (3.0.4)
++ .venv/bin/python -c 'import json,sys; assert not json.load(open(sys.argv[1]))["install"]; print("Declared dependencies already installed")' evidence/environment/final_repair_mednist_classifier_monaideploy_requirements.json
+Declared dependencies already installed
+Exit Code: 0
+
+$ timeout 40 .venv/bin/python -X faulthandler -c import\ pydicom\,\ highdicom\,\ SimpleITK\;\ from\ monai.deploy.operators.dicom_text_sr_writer_operator\ import\ DICOMTextSRWriterOperator\;\ print\(\"pydicom\"\,\ pydicom.__version__\,\ \"highdicom\"\,\ highdicom.__version__\,\ \"SimpleITK\"\,\ SimpleITK.Version_VersionString\(\)\,\ DICOMTextSRWriterOperator.__name__\)
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+pydicom 3.0.2 highdicom 0.29.1 SimpleITK 2.5.8 DICOMTextSRWriterOperator
+Exit Code: 0
+
+$ find upstream/monai-deploy-app-sdk .cache -iname classifier.zip -o -iname mednist_classifier_data.zip -o -iname AbdomenCT_007000.jpeg
+Exit Code: 0
+
+$ date -Is
+2026-12-08T16:34:56+08:00
+Exit Code: 0
+
+$ df -hP . /tmp /mnt/c /mnt/d
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   21G  936G   3% /home/nicole819021/projects/monai-deploy-labs
+/dev/sdf       1007G   21G  936G   3% /tmp
+C:\             450G  389G   61G  87% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
+Exit Code: 0
+
+$ df -B1 --output=target\,avail . /mnt/c /mnt/d
+Mounted on                                            Avail
+/home/nicole819021/projects/monai-deploy-labs 1004585132032
+/mnt/c                                          65489276928
+/mnt/d                                         460304093184
+Exit Code: 0
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       1.7Gi       507Mi        59Mi       5.4Gi       5.7Gi
+Swap:          2.0Gi       1.5Mi       2.0Gi
+Exit Code: 0

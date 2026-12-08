@@ -1,0 +1,458 @@
+
+$ date -Is
+2026-12-08T17:24:17+08:00
+Exit Code: 0
+
+$ pwd -P
+/home/nicole819021/projects/monai-deploy-labs
+Exit Code: 0
+
+$ .venv/bin/python -c import\ pathlib\,sys\;\ print\(sys.executable\,\ sys.version\)\;\ assert\ pathlib.Path\(sys.prefix\)\ ==\ pathlib.Path\(\".venv\"\).resolve\(\)
+/home/nicole819021/projects/monai-deploy-labs/.venv/bin/python 3.12.3 (main, Feb  4 2025, 14:48:35) [GCC 13.3.0]
+Exit Code: 0
+
+$ git -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk remote get-url origin
+https://github.com/Project-MONAI/monai-deploy-app-sdk.git
+Exit Code: 0
+
+$ git -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk rev-parse HEAD refs/tags/3.5.0\^\{commit\}
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+Exit Code: 0
+
+$ git --no-optional-locks -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk status --porcelain=v1 --untracked-files=all
+?? out_lab1/final_output.png
+Exit Code: 0
+
+$ git -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk diff --exit-code HEAD -- examples/apps/simple_imaging_app
+Exit Code: 0
+
+$ sha256sum /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg evidence/lab1/baseline/input/brain_mr_input.jpg evidence/lab1/baseline/output/final_output.png
+be9c43c5c785e86c4bac33a742e7e08084764458c375edc2734a8b047ccef1a6  /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/input/brain_mr_input.jpg
+be9c43c5c785e86c4bac33a742e7e08084764458c375edc2734a8b047ccef1a6  evidence/lab1/baseline/input/brain_mr_input.jpg
+c9b45327d6bd9c59a84fed33e6b1af648f6f93d6efeb23a66e222ada318046e7  evidence/lab1/baseline/output/final_output.png
+Exit Code: 0
+
+$ df -hP . /mnt/c /mnt/d
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   21G  936G   3% /home/nicole819021/projects/monai-deploy-labs
+C:\             450G  389G   61G  87% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
+Exit Code: 0
+
+$ df -B1 --output=target\,avail . /mnt/c /mnt/d
+Mounted on                                            Avail
+/home/nicole819021/projects/monai-deploy-labs 1004489535488
+/mnt/c                                          65469493248
+/mnt/d                                         460304093184
+Exit Code: 0
+
+$ docker version
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:42:08 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Desktop 4.99.0 (245822)
+ Engine:
+  Version:          29.9.3
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.26.10
+  Git commit:       70efc0e
+  Built:            Tue Nov  3 21:41:42 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.2
+  GitCommit:        v1.5.2-0-g29dd3dc2
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+Exit Code: 0
+
+$ docker info
+Client:
+ Version:    29.9.3
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  agent: Docker AI Agent Runner (Docker Inc.)
+    Version:  v1.153.0
+    Path:     /usr/local/lib/docker/cli-plugins/docker-agent
+  ai: Docker AI Agent - Ask Gordon (Docker Inc.)
+    Version:  v1.33.0
+    Path:     /usr/local/lib/docker/cli-plugins/docker-ai
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.38.1
+    Path:     /usr/local/lib/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.7.0
+    Path:     /usr/local/lib/docker/cli-plugins/docker-compose
+  debug: Get a shell into any image or container (Docker Inc.)
+    Version:  0.49.0
+    Path:     /usr/local/lib/docker/cli-plugins/docker-debug
+  desktop: Docker Desktop commands (Docker Inc.)
+    Version:  4.99.0
+    Path:     /usr/local/lib/docker/cli-plugins/docker-desktop
+  dhi: CLI for managing Docker Hardened Images (Docker Inc.)
+    Version:  v0.0.10
+    Path:     /usr/local/lib/docker/cli-plugins/docker-dhi
+  extension: Manages Docker extensions (Docker Inc.)
+    Version:  v0.2.32
+    Path:     /usr/local/lib/docker/cli-plugins/docker-extension
+  init: Creates Docker-related starter files for your project (Docker Inc.)
+    Version:  v1.4.1
+    Path:     /usr/local/lib/docker/cli-plugins/docker-init
+  mcp: Docker MCP Plugin (Docker Inc.)
+    Version:  v0.44.3
+    Path:     /usr/local/lib/docker/cli-plugins/docker-mcp
+  model: Docker Model Runner (Docker Inc.)
+    Version:  v1.2.9
+    Path:     /usr/local/lib/docker/cli-plugins/docker-model
+  offload: Docker Offload (Docker Inc.)
+    Version:  v0.7.36
+    Path:     /usr/local/lib/docker/cli-plugins/docker-offload
+  pass: Docker Pass Secrets Manager Plugin (beta) (Docker Inc.)
+    Version:  v0.3.2
+    Path:     /usr/local/lib/docker/cli-plugins/docker-pass
+  sandbox: "docker sandbox" is deprecated, use Docker Sandboxes instead (Docker Inc.)
+    Version:  v0.13.0
+    Path:     /usr/local/lib/docker/cli-plugins/docker-sandbox
+  scout: Docker Scout (Docker Inc.)
+    Version:  v1.28.0
+    Path:     /usr/local/lib/docker/cli-plugins/docker-scout
+
+Server:
+ Containers: 1
+  Running: 1
+  Paused: 0
+  Stopped: 0
+ Images: 3
+ Server Version: 29.9.3
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: local
+ Cgroup Driver: cgroupfs
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Discovered Devices:
+  cdi: docker.com/gpu=webgpu
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 nvidia runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc version: v1.5.2-0-g29dd3dc2
+ init version: de40ad0
+ Security Options:
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 6.18.58.1-microsoft-standard-WSL2
+ Operating System: Docker Desktop
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 12
+ Total Memory: 7.384GiB
+ Name: docker-desktop
+ ID: 9f8a592f-e70d-4cab-8139-99f2a8f2746f
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ HTTP Proxy: http.docker.internal:3128
+ HTTPS Proxy: http.docker.internal:3128
+ No Proxy: hubproxy.docker.internal
+ Labels:
+  com.docker.desktop.address=unix:///var/run/docker-cli.sock
+ Experimental: false
+ Insecure Registries:
+  hubproxy.docker.internal:5555
+  127.0.0.0/8
+  ::1/128
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+
+Exit Code: 0
+
+$ docker context ls
+NAME            DESCRIPTION                               DOCKER ENDPOINT                             ERROR
+default *       Current DOCKER_HOST based configuration   unix:///var/run/docker.sock                 
+desktop-linux   Docker Desktop                            npipe:////./pipe/dockerDesktopLinuxEngine   
+Exit Code: 0
+
+$ docker images --digests
+REPOSITORY     TAG                       DIGEST                                                                    IMAGE ID       CREATED        SIZE
+iris-api       v1                        sha256:f804906e4e7b4403dc62574fc6ce6a525c3694586f2237c38605e1b12bcb80ad   f804906e4e7b   2 weeks ago    570MB
+kindest/node   <none>                    sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5   a1ed56cfb0e7   3 months ago   1.34GB
+nvidia/cuda    12.4.1-base-ubuntu22.04   sha256:0f6bfcbf267e65123bcc2287e2153dedfc0f24772fb5ce84afe16ac4b2fada95   0f6bfcbf267e   2 years ago    348MB
+Exit Code: 0
+
+$ docker system df
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          3         1         2.261GB   917.5MB (40%)
+Containers      1         1         3.899MB   0B (0%)
+Local Volumes   1         1         1.818GB   0B (0%)
+Build Cache     11        0         570.1MB   192.5kB
+Exit Code: 0
+
+$ docker buildx version
+github.com/docker/buildx v0.38.1 0dbe87f36ed472fe36b6796c3f70b4210a731fc5
+Exit Code: 0
+
+$ docker buildx ls
+ERROR: mkdir /home/nicole819021/.docker/buildx: read-only file system
+Exit Code: 1
+
+$ .venv/bin/monai-deploy package --help
+usage: monai-deploy package [-h] [-l {DEBUG,INFO,WARN,ERROR,CRITICAL}]
+                            [--add ADDITIONAL_LIBS] --config CONFIG
+                            [--cuda {12,13}] [--docs DOCS] [--models MODELS]
+                            --platform PLATFORM [--timeout TIMEOUT]
+                            [--version VERSION] [--add-host ADD_HOSTS]
+                            [--base-image BASE_IMAGE]
+                            [--build-image BUILD_IMAGE]
+                            [--build-cache BUILD_CACHE]
+                            [--cmake-args CMAKE_ARGS]
+                            [--holoscan-sdk-file HOLOSCAN_SDK_FILE]
+                            [--includes [{debug,holoviz,torch,onnx} ...]]
+                            [--input-data INPUT_DATA]
+                            [--monai-deploy-sdk-file MONAI_DEPLOY_SDK_FILE]
+                            [--no-cache] [--sdk SDK]
+                            [--sdk-version SDK_VERSION] [--source SOURCE]
+                            [--output OUTPUT] --tag TAG [--username USERNAME]
+                            [--uid UID] [--gid GID]
+                            application
+
+positional arguments:
+  application           Holoscan application path: Python application
+                        directory with __main__.py, Python file, C++ source
+                        directory with CMakeLists.txt, or path to an
+                        executable.
+
+options:
+  -h, --help            show this help message and exit
+  -l {DEBUG,INFO,WARN,ERROR,CRITICAL}, --log-level {DEBUG,INFO,WARN,ERROR,CRITICAL}
+                        set the logging level (default: INFO)
+  --add ADDITIONAL_LIBS
+                        include additional library files, python files into
+                        the application directory.
+  --config CONFIG, -c CONFIG
+                        Holoscan application configuration file (.yaml)
+  --cuda {12,13}        set the version of the CUDA that is used to build the
+                        application. Valid values: 12, 13. (default: 13)
+  --docs DOCS, -d DOCS  path to a directory containing user documentation
+                        and/or licenses.
+  --models MODELS, -m MODELS
+                        path to a model file or a directory containing all
+                        models as subdirectories
+  --platform PLATFORM   target platform(s) for the build output separated by
+                        comma. Valid values: jetson, igx-igpu, igx-dgpu, sbsa,
+                        x86_64.
+  --timeout TIMEOUT     override default application timeout
+  --version VERSION     set the version of the application
+
+advanced build options:
+  --add-host ADD_HOSTS  Add a custom host-to-IP mapping (format: host:ip).
+  --base-image BASE_IMAGE
+                        base image name for the packaged application.
+  --build-image BUILD_IMAGE
+                        container image name for building the C++ application.
+  --build-cache BUILD_CACHE
+                        path of the local directory where build cache gets
+                        stored.
+  --cmake-args CMAKE_ARGS
+                        additional CMAKE build arguments. E.g.
+                        "-DCMAKE_BUILD_TYPE=DEBUG -DCMAKE_ARG=VALUE"
+  --holoscan-sdk-file HOLOSCAN_SDK_FILE
+                        path to the Holoscan SDK Debian or PyPI package. If
+                        not specified, the packager downloads the SDK file
+                        from the internet based on the SDK version.
+  --includes [{debug,holoviz,torch,onnx} ...]
+                        additional packages to include in the container.
+  --input-data INPUT_DATA
+                        sample input data to be embedded in the container.
+  --monai-deploy-sdk-file MONAI_DEPLOY_SDK_FILE
+                        path to the MONAI Deploy App SDK PyPI package. If not
+                        specified, the packager downloads the SDK file from
+                        the internet based on the SDK version.
+  --no-cache, -n        do not use cache when building image
+  --sdk SDK             SDK for building the application: Holoscan or MONAI-
+                        Deploy. Valid values: holoscan, monai-deploy.
+  --sdk-version SDK_VERSION
+                        set the version of the SDK that is used to build and
+                        package the application. If not specified, the
+                        packager attempts to detect the installed version.
+  --source SOURCE       override Debian package, build container image and run
+                        container image from a JSON formatted file or a
+                        secured web server (HTTPS).
+
+output options:
+  --output OUTPUT, -o OUTPUT
+                        output directory where result images will be written.
+  --tag TAG, -t TAG     name of the image and a optional tag (format:
+                        name[:tag]).
+
+security options:
+  --username USERNAME   username to be created in the container execution
+                        context.
+  --uid UID             UID associated with the username. (default:1000)
+  --gid GID             GID associated with the username. (default:1000)
+Exit Code: 0
+
+$ .venv/bin/monai-deploy run --help
+usage: monai-deploy run [-h] [-l {DEBUG,INFO,WARN,ERROR,CRITICAL}]
+                        [--address ADDRESS] [--driver] [-i <input>]
+                        [-o <output>] [-f FRAGMENTS] [--worker]
+                        [--worker-address WORKER_ADDRESS] [--rm]
+                        [--config CONFIG] [--name NAME] [--health-check]
+                        [-n NETWORK] [--nic NIC] [--use-all-nics] [-r] [-q]
+                        [--shm-size SHM_SIZE] [--terminal]
+                        [--device DEVICE [DEVICE ...]] [--gpus GPUS]
+                        [--uid UID] [--gid GID]
+                        <image[:tag]>
+
+positional arguments:
+  <image[:tag]>         HAP/MAP image name.
+
+options:
+  -h, --help            show this help message and exit
+  -l {DEBUG,INFO,WARN,ERROR,CRITICAL}, --log-level {DEBUG,INFO,WARN,ERROR,CRITICAL}
+                        set the logging level (default: INFO)
+  --address ADDRESS     address ('[<IP or hostname>][:<port>]') of the App
+                        Driver. If not specified, the App Driver uses the
+                        default host address ('0.0.0.0') with the default port
+                        number ('8765').
+  --driver              run the App Driver on the current machine. Can be used
+                        together with the '--worker' option to run both the
+                        App Driver and the App Worker on the same machine.
+  -i <input>, --input <input>
+                        input data directory path.
+  -o <output>, --output <output>
+                        output data directory path.
+  -f FRAGMENTS, --fragments FRAGMENTS
+                        comma-separated names of the fragments to be executed
+                        by the App Worker. If not specified, only one fragment
+                        (selected by the App Driver) will be executed. 'all'
+                        can be used to run all the fragments.
+  --worker              run the App Worker.
+  --worker-address WORKER_ADDRESS
+                        address (`[<IP or hostname>][:<port>]`) of the App
+                        Worker. If not specified, the App Worker uses the
+                        default host address ('0.0.0.0') with a randomly
+                        chosen port number between 10000 and 32767 that is not
+                        currently in use.
+  --rm                  remove the container after it exits.
+
+advanced run options:
+  --config CONFIG       path to the configuration file. This will override the
+                        configuration file embedded in the application.
+  --name NAME           name and hostname of the container to create.
+  --health-check        enable the health check service for a distributed
+                        application. (default: False)
+  -n NETWORK, --network NETWORK
+                        name of the Docker network this application will be
+                        connected to. (default: host)
+  --nic NIC             name of the network interface to use with a
+                        distributed multi-fragment application. This option
+                        sets UCX_NET_DEVICES environment variable with the
+                        value specified.
+  --use-all-nics        allow UCX to control the selection of network
+                        interface cards for data transfer. Otherwise, the
+                        network interface card specified with '--nic' is used.
+                        This option sets UCX_CM_USE_ALL_DEVICES to 'y'.
+                        (default: False)
+  -r, --render          enable rendering (default: False); runs the container
+                        with required flags to enable rendering of graphics.
+  -q, --quiet           suppress the STDOUT and print only STDERR from the
+                        application. (default: False)
+  --shm-size SHM_SIZE   set the size of /dev/shm. The format is
+                        <number(int,float)>[MB|m|GB|g|Mi|MiB|Gi|GiB]. Use
+                        'config' to read the shared memory value defined in
+                        the app.json manifest. If not specified, the container
+                        is launched using '--ipc=host' with host system's
+                        /dev/shm mounted.
+  --terminal            enter terminal with all configured volume mappings and
+                        environment variables. (default: False)
+  --device DEVICE [DEVICE ...]
+                        Mount additional devices. For example: --device
+                        ajantv* to mount all AJA capture cards. --device
+                        ajantv0 ajantv1 to mount AJA capture card 0 and 1.
+                        --device video1 to mount V4L2 video device 1.
+  --gpus GPUS           Override the value of NVIDIA_VISIBLE_DEVICES
+                        environment variable. default: the value specified in
+                        the package manifest file or 'all' if not specified.
+                        Refer to https://docs.nvidia.com/datacenter/cloud-
+                        native/container-toolkit/latest/docker-
+                        specialized.html#gpu-enumeration for all available
+                        options.
+
+security options:
+  --uid UID             run the container with the UID. (default:1000)
+  --gid GID             run the container with the GID. (default:1000)
+Exit Code: 0
++ date -Is
+2026-12-08T17:26:10+08:00
++ pwd -P
+/home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk
++ git rev-parse HEAD
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git --no-optional-locks status --short
+?? out_lab1/
++ df -hP . /mnt/c /mnt/d
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   21G  936G   3% /
+C:\             450G  389G   61G  87% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
+++ df -B1 --output=avail /mnt/c
+++ tail -n 1
++ available=65467375616
++ test 65467375616 -ge 32212254720
++ set +x
+$ docker buildx ls
+NAME/NODE       DRIVER/ENDPOINT   STATUS    BUILDKIT   PLATFORMS
+default*        docker                                 
+ \_ default      \_ default       running   v0.34.2    linux/amd64 (+3), linux/arm64, linux/arm (+2), linux/ppc64le, (2 more)
+desktop-linux                     error                
+
+Cannot load builder desktop-linux: protocol not available
+Exit Code: 0
++ date -Is
+2026-12-08T17:36:39+08:00
++ pwd -P
+/home/nicole819021/projects/monai-deploy-labs/experiments/lab3/simple-imaging-packaging
++ git rev-parse HEAD
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git --no-optional-locks status --short
+ M examples/apps/simple_imaging_app/requirements.txt
++ df -hP . /mnt/c /mnt/d
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   23G  933G   3% /
+C:\             450G  405G   45G  90% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
+++ df -B1 --output=avail /mnt/c
+++ tail -n 1
++ available=48262377472
++ test 48262377472 -ge 32212254720
++ set +x
+$ docker buildx ls
+NAME/NODE                   DRIVER/ENDPOINT                   STATUS    BUILDKIT   PLATFORMS
+holoscan_app_builder        docker-container                                       
+ \_ holoscan_app_builder0    \_ unix:///var/run/docker.sock   running   v0.35.1    linux/amd64 (+3), linux/arm64, linux/arm (+2), linux/ppc64le, (3 more)
+default*                    docker                                                 
+ \_ default                  \_ default                       running   v0.34.2    linux/amd64 (+3), linux/arm64, linux/arm (+2), linux/ppc64le, (2 more)
+desktop-linux                                                 error                
+
+Cannot load builder desktop-linux: protocol not available
+Exit Code: 0

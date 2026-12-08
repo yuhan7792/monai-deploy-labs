@@ -1,0 +1,92 @@
+
+$ .venv/bin/monai-deploy run --help
+usage: monai-deploy run [-h] [-l {DEBUG,INFO,WARN,ERROR,CRITICAL}]
+                        [--address ADDRESS] [--driver] [-i <input>]
+                        [-o <output>] [-f FRAGMENTS] [--worker]
+                        [--worker-address WORKER_ADDRESS] [--rm]
+                        [--config CONFIG] [--name NAME] [--health-check]
+                        [-n NETWORK] [--nic NIC] [--use-all-nics] [-r] [-q]
+                        [--shm-size SHM_SIZE] [--terminal]
+                        [--device DEVICE [DEVICE ...]] [--gpus GPUS]
+                        [--uid UID] [--gid GID]
+                        <image[:tag]>
+
+positional arguments:
+  <image[:tag]>         HAP/MAP image name.
+
+options:
+  -h, --help            show this help message and exit
+  -l {DEBUG,INFO,WARN,ERROR,CRITICAL}, --log-level {DEBUG,INFO,WARN,ERROR,CRITICAL}
+                        set the logging level (default: INFO)
+  --address ADDRESS     address ('[<IP or hostname>][:<port>]') of the App
+                        Driver. If not specified, the App Driver uses the
+                        default host address ('0.0.0.0') with the default port
+                        number ('8765').
+  --driver              run the App Driver on the current machine. Can be used
+                        together with the '--worker' option to run both the
+                        App Driver and the App Worker on the same machine.
+  -i <input>, --input <input>
+                        input data directory path.
+  -o <output>, --output <output>
+                        output data directory path.
+  -f FRAGMENTS, --fragments FRAGMENTS
+                        comma-separated names of the fragments to be executed
+                        by the App Worker. If not specified, only one fragment
+                        (selected by the App Driver) will be executed. 'all'
+                        can be used to run all the fragments.
+  --worker              run the App Worker.
+  --worker-address WORKER_ADDRESS
+                        address (`[<IP or hostname>][:<port>]`) of the App
+                        Worker. If not specified, the App Worker uses the
+                        default host address ('0.0.0.0') with a randomly
+                        chosen port number between 10000 and 32767 that is not
+                        currently in use.
+  --rm                  remove the container after it exits.
+
+advanced run options:
+  --config CONFIG       path to the configuration file. This will override the
+                        configuration file embedded in the application.
+  --name NAME           name and hostname of the container to create.
+  --health-check        enable the health check service for a distributed
+                        application. (default: False)
+  -n NETWORK, --network NETWORK
+                        name of the Docker network this application will be
+                        connected to. (default: host)
+  --nic NIC             name of the network interface to use with a
+                        distributed multi-fragment application. This option
+                        sets UCX_NET_DEVICES environment variable with the
+                        value specified.
+  --use-all-nics        allow UCX to control the selection of network
+                        interface cards for data transfer. Otherwise, the
+                        network interface card specified with '--nic' is used.
+                        This option sets UCX_CM_USE_ALL_DEVICES to 'y'.
+                        (default: False)
+  -r, --render          enable rendering (default: False); runs the container
+                        with required flags to enable rendering of graphics.
+  -q, --quiet           suppress the STDOUT and print only STDERR from the
+                        application. (default: False)
+  --shm-size SHM_SIZE   set the size of /dev/shm. The format is
+                        <number(int,float)>[MB|m|GB|g|Mi|MiB|Gi|GiB]. Use
+                        'config' to read the shared memory value defined in
+                        the app.json manifest. If not specified, the container
+                        is launched using '--ipc=host' with host system's
+                        /dev/shm mounted.
+  --terminal            enter terminal with all configured volume mappings and
+                        environment variables. (default: False)
+  --device DEVICE [DEVICE ...]
+                        Mount additional devices. For example: --device
+                        ajantv* to mount all AJA capture cards. --device
+                        ajantv0 ajantv1 to mount AJA capture card 0 and 1.
+                        --device video1 to mount V4L2 video device 1.
+  --gpus GPUS           Override the value of NVIDIA_VISIBLE_DEVICES
+                        environment variable. default: the value specified in
+                        the package manifest file or 'all' if not specified.
+                        Refer to https://docs.nvidia.com/datacenter/cloud-
+                        native/container-toolkit/latest/docker-
+                        specialized.html#gpu-enumeration for all available
+                        options.
+
+security options:
+  --uid UID             run the container with the UID. (default:1000)
+  --gid GID             run the container with the GID. (default:1000)
+Exit Code: 0

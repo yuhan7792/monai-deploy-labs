@@ -1,0 +1,22 @@
+
+$ .venv/bin/python evidence/environment/final_repair_audit.py targets nvidia-cusolver-cu12 --wheel .cache/monai-wheels/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl
+FAIL nvidia-cusolver-cu12==11.7.3.90 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cusolver/lib/libcusolver.so.11
+installed size=37748736 SHA-256=d7f25957806675b84f66c75afde90debf0d8f52a581dab3283203429731a2d60
+expected  size=243303872 SHA-256=b64b838bf3e2f27373a59312aff73a5fb7e452300c4048db353a7f30d009a1d7
+FAIL nvidia-cusolver-cu12==11.7.3.90 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cusolver/lib/libcusolverMg.so.11
+installed size=33554432 SHA-256=1cf3b27d7ca21f9e6fba1bfd25b9f35ac95228f5f9c52bc939f89de7187b7fa1
+expected  size=161493576 SHA-256=d947654631c536e9099abcc9fe551ece97d0ffeb8fbab142189ea2c85bc55e8e
+Exit Code: 1
+
+$ .venv/bin/python evidence/environment/final_repair_audit.py targets nvidia-cusolver-cu12 --wheel .cache/monai-wheels/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl
+PASS nvidia-cusolver-cu12==11.7.3.90 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cusolver/lib/libcusolver.so.11
+installed size=243303872 SHA-256=b64b838bf3e2f27373a59312aff73a5fb7e452300c4048db353a7f30d009a1d7
+expected  size=243303872 SHA-256=b64b838bf3e2f27373a59312aff73a5fb7e452300c4048db353a7f30d009a1d7
+PASS nvidia-cusolver-cu12==11.7.3.90 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cusolver/lib/libcusolverMg.so.11
+installed size=161493576 SHA-256=d947654631c536e9099abcc9fe551ece97d0ffeb8fbab142189ea2c85bc55e8e
+expected  size=161493576 SHA-256=d947654631c536e9099abcc9fe551ece97d0ffeb8fbab142189ea2c85bc55e8e
+Exit Code: 0
+
+$ .venv/bin/python -m pip check
+No broken requirements found.
+Exit Code: 0

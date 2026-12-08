@@ -1,0 +1,46 @@
+$ .venv/bin/python -X faulthandler -u evidence/lab2/refactored/test_operators.py ConfidenceTests
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Artificial unit-test fixtures only. These scores are not model measurements.
+test_invalid_confidence_values (__main__.ConfidenceTests.test_invalid_confidence_values) ... confidence=-0.001 expected ValueError, actual confidence must be a finite number between 0 and 1
+confidence=1.01 expected ValueError, actual confidence must be a finite number between 0 and 1
+confidence=nan expected ValueError, actual confidence must be a finite number between 0 and 1
+confidence=inf expected ValueError, actual confidence must be a finite number between 0 and 1
+confidence=-inf expected ValueError, actual confidence must be a finite number between 0 and 1
+confidence=True expected ValueError, actual confidence must be a finite number between 0 and 1
+confidence='0.5' expected ValueError, actual confidence must be a finite number between 0 and 1
+ok
+test_invalid_threshold_values (__main__.ConfidenceTests.test_invalid_threshold_values) ... threshold=-0.01 expected ValueError, actual confidence_threshold must be a finite number between 0 and 1
+threshold=1.01 expected ValueError, actual confidence_threshold must be a finite number between 0 and 1
+threshold=nan expected ValueError, actual confidence_threshold must be a finite number between 0 and 1
+threshold=inf expected ValueError, actual confidence_threshold must be a finite number between 0 and 1
+threshold=-inf expected ValueError, actual confidence_threshold must be a finite number between 0 and 1
+threshold=False expected ValueError, actual confidence_threshold must be a finite number between 0 and 1
+threshold='0.8' expected ValueError, actual confidence_threshold must be a finite number between 0 and 1
+ok
+test_missing_fields_and_invalid_probabilities (__main__.ConfidenceTests.test_missing_fields_and_invalid_probabilities) ... missing field=confidence expected ValueError, actual Result fields differ: missing=['confidence'], unknown=[]
+missing field=prediction expected ValueError, actual Result fields differ: missing=['prediction'], unknown=[]
+missing field=class_probabilities expected ValueError, actual Result fields differ: missing=['class_probabilities'], unknown=[]
+invalid probability sum expected ValueError, actual class_probabilities must sum to 1
+ok
+test_threshold_branches_and_immutable_predictions (__main__.ConfidenceTests.test_threshold_branches_and_immutable_predictions) ... OPERATOR_COMPLETED ConfidenceCheckOperator
+score=0.2 threshold=0.8 expected=True actual=True
+OPERATOR_COMPLETED ConfidenceCheckOperator
+score=0.8 threshold=0.8 expected=False actual=False
+OPERATOR_COMPLETED ConfidenceCheckOperator
+score=0.9 threshold=0.8 expected=False actual=False
+OPERATOR_COMPLETED ConfidenceCheckOperator
+score=1.0 threshold=0.8 expected=False actual=False
+OPERATOR_COMPLETED ConfidenceCheckOperator
+score=0.2 threshold=0.1 expected=False actual=False
+ok
+test_zero_and_one_for_shared_comparator (__main__.ConfidenceTests.test_zero_and_one_for_shared_comparator) ... shared comparator input=0 expected=True actual=True
+shared comparator input=1 expected=False actual=False
+full payload with an inconsistent zero confidence expected ValueError, actual confidence and prediction must match the top probability
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK
+Exit Code: 0 (PASS)

@@ -1,0 +1,18 @@
+
+$ check_space
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   20G  936G   3% /home/nicole819021/projects/monai-deploy-labs
+/dev/sdf       1007G   20G  936G   3% /tmp
+C:\             450G  395G   55G  88% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
+Exit Code: 0
+
+$ .venv/bin/python -m pip install --force-reinstall --no-deps --no-index --report evidence/environment/highdicom_reinstall_report.json .cache/monai-wheels/highdicom-0.29.1-py3-none-any.whl
+Processing ./.cache/monai-wheels/highdicom-0.29.1-py3-none-any.whl
+Installing collected packages: highdicom
+  Attempting uninstall: highdicom
+    Found existing installation: highdicom 0.29.1
+    Uninstalling highdicom-0.29.1:
+      Successfully uninstalled highdicom-0.29.1
+Successfully installed highdicom-0.29.1
+Exit Code: 0

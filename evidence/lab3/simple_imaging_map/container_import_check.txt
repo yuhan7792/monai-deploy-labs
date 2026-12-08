@@ -1,0 +1,6 @@
+<class 'holoscan.core.Application'>
+monai-deploy-app-sdk==3.5.0
+holoscan-cu12==3.10.0
+numpy==1.26.4
+scikit-image==0.26.0
+setuptools==68.1.2

@@ -1,0 +1,28 @@
+evidence/lab1/baseline/input/brain_mr_input.jpg
+  Format: JPEG | Resolution: 416 × 512 | Mode: RGB
+  Size: 33244 bytes | SHA-256: be9c43c5c785e86c4bac33a742e7e08084764458c375edc2734a8b047ccef1a6
+  Pillow verify and pixel decode: PASS
+evidence/lab1/baseline/output/final_output.png
+  Format: PNG | Resolution: 416 × 512 | Mode: RGB
+  Size: 119137 bytes | SHA-256: c9b45327d6bd9c59a84fed33e6b1af648f6f93d6efeb23a66e222ada318046e7
+  Pillow verify and pixel decode: PASS
+
+Installed filter API signatures
+sobel(image, mask=None, *, axis=None, mode='reflect', cval=0.0)
+median(image, footprint=None, out=None, mode='nearest', cval=0.0, behavior='ndimage')
+gaussian(image, sigma=1.0, *, mode='nearest', cval=0, preserve_range=False, truncate=4.0, channel_axis=None, out=None)
+
+Independent in-memory filter verification (no intermediate files)
+  Decoded input: ndarray dtype=uint8 shape=(512, 416, 3)
+  Sobel: ndarray dtype=float64 shape=(512, 416, 3)
+  Median: ndarray dtype=float64 shape=(512, 416, 3)
+  Gaussian before conversion: ndarray dtype=float64 shape=(512, 416, 3)
+  Gaussian saved/emitted: ndarray dtype=uint8 shape=(512, 416, 3)
+  Installed Median default footprint for the 3D image: (3, 3, 3)
+  Pixel agreement with official Baseline output: PASS
+
+Comparison PNG, display-only 3× resampling (source files preserved)
+evidence/lab1/baseline/baseline_comparison.png
+  Format: PNG | Resolution: 2648 × 1706 | Mode: RGB
+  Size: 1413341 bytes | SHA-256: c7732f88b2961c17fab0bef1b0482cab357c8489ff58e691a00f15e48202f104
+  Pillow verify and pixel decode: PASS

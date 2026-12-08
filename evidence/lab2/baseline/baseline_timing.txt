@@ -1,0 +1,1 @@
+Wall clock: 8.144 seconds | User CPU: 5.328 seconds | System CPU: 4.312 seconds

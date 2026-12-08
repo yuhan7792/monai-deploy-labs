@@ -1,0 +1,45 @@
+9767d36f8b15ff87a807d391cfd994f1cf171b52e41668ec91ff5168c90cb897
+2026-12-08 09:40:54 [INFO] Launching application python3 /opt/holoscan/app ...
+
+[info] [fragment.cpp:1186] Loading extensions from configs...
+
+[info] [gxf_executor.cpp:400] Creating context
+
+[2026-12-08 09:40:54,664] [INFO] (root) - Parsed args: Namespace(log_level=None, input=None, output=None, model=None, workdir=None, triton_server_netloc=None, argv=['/opt/holoscan/app'])
+
+[2026-12-08 09:40:54,664] [INFO] (root) - AppContext object: AppContext(input_path=/var/holoscan/input, output_path=/var/holoscan/output, model_path=/opt/holoscan/models, workdir=/var/holoscan), triton_server_netloc=
+
+[2026-12-08 09:40:54,664] [INFO] (root) - sample_data_path: /var/holoscan/input
+
+[info] [gxf_executor.cpp:2427] Activating Graph...
+
+[info] [gxf_executor.cpp:2607] Running Graph...
+
+[info] [gxf_executor.cpp:2609] Waiting for completion...
+
+[info] [greedy_scheduler.cpp:191] Scheduling 3 entities
+
+[info] [greedy_scheduler.cpp:405] Scheduler stopped: Some entities are waiting for execution, but there are no periodic or async entities to get out of the deadlock.
+
+[info] [greedy_scheduler.cpp:435] Scheduler finished.
+
+[info] [gxf_executor.cpp:2616] Deactivating Graph...
+
+[info] [gxf_executor.cpp:2625] Graph execution finished.
+
+[info] [gxf_executor.cpp:435] Destroying context
+
+Number of times operator sobel_op whose class is defined in sobel_operator called: 1
+
+Input from: /var/holoscan/input, whose absolute path: /var/holoscan/input
+
+Number of times operator median_op whose class is defined in median_operator called: 1
+
+Number of times operator gaussian_op whose class is defined in gaussian_operator called: 1
+
+Data type of output: <class 'numpy.ndarray'>, max = 0.3480125635568479
+
+Data type of output post conversion: <class 'numpy.ndarray'>, max = 88
+
+2026-12-08 09:40:55 [INFO] Application exited with 0.
+

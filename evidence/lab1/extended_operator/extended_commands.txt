@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+evidence_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+project=$(cd -- "$evidence_dir/../../.." && pwd -P)
+copy="$project/experiments/lab1/extended-operator"
+upstream="$project/upstream/monai-deploy-app-sdk"
+baseline="$project/evidence/lab1/baseline"
+
+source "$project/.venv/bin/activate"
+ulimit -c 0
+ulimit -S -s 32768
+export PYTHONDONTWRITEBYTECODE=1
+export MPLCONFIGDIR="$project/.cache/matplotlib"
+export LD_LIBRARY_PATH="$project/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+cd "$copy"
+APP=examples/apps/simple_imaging_app
+export HOLOSCAN_INPUT_PATH="$APP/input"
+export HOLOSCAN_OUTPUT_PATH="$evidence_dir/output"
+
+{
+    set -x
+    date -Is
+    pwd -P
+    df -hP . /mnt/c
+    command -v python
+    python -V
+    python -c 'import pathlib, sys; from importlib.metadata import version; assert pathlib.Path(sys.prefix) == pathlib.Path(sys.argv[1]); print(*(f"{n}=={version(n)}" for n in ("monai-deploy-app-sdk","holoscan-cu12","scikit-image","numpy","Pillow")), sep="\n")' "$project/.venv"
+    test "$(git rev-parse '3.5.0^{commit}')" = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+    git log -3 --format='%H %s'
+    test -z "$(git --no-optional-locks status --porcelain=v1 --untracked-files=all)"
+    git diff --no-ext-diff --binary 3.5.0 HEAD | cmp - "$evidence_dir/extended_git_diff_from_baseline.patch"
+    git diff --no-ext-diff --binary lab1-version-b HEAD | cmp - "$evidence_dir/extended_git_diff_from_modified.patch"
+    cmp "$HOLOSCAN_INPUT_PATH/brain_mr_input.jpg" "$baseline/input/brain_mr_input.jpg"
+    sha256sum "$HOLOSCAN_INPUT_PATH/brain_mr_input.jpg"
+    for target in output extended_stdout.log extended_stderr.log extended_timing.txt; do
+        test ! -e "$evidence_dir/$target"
+        test ! -L "$evidence_dir/$target"
+    done
+    printf 'APP=%s\nHOLOSCAN_INPUT_PATH=%s\nHOLOSCAN_OUTPUT_PATH=%s\n' "$APP" "$HOLOSCAN_INPUT_PATH" "$HOLOSCAN_OUTPUT_PATH"
+    printf 'Stack KiB: %s\nLD_LIBRARY_PATH=%s\nMPLCONFIGDIR=%s\n' "$(ulimit -s)" "$LD_LIBRARY_PATH" "$MPLCONFIGDIR"
+    set +x
+} 2>&1 | tee -a "$evidence_dir/extended_execution.log"
+
+TIMEFORMAT='Wall clock: %3R seconds | User CPU: %3U seconds | System CPU: %3S seconds'
+printf '\n$ python "%s/app.py"\nStarted: %s\n' "$APP" "$(date -Is)" | tee -a "$evidence_dir/extended_execution.log"
+if { time python "$APP/app.py" >"$evidence_dir/extended_stdout.log" 2>"$evidence_dir/extended_stderr.log"; } 2>"$evidence_dir/extended_timing.txt"; then
+    status=0
+else
+    status=$?
+fi
+{
+    printf 'Finished: %s\nExit Code: %s\n' "$(date -Is)" "$status"
+    cat "$evidence_dir/extended_timing.txt"
+    printf '\n--- stdout ---\n'
+    cat "$evidence_dir/extended_stdout.log"
+    printf '\n--- stderr ---\n'
+    cat "$evidence_dir/extended_stderr.log"
+} | tee -a "$evidence_dir/extended_execution.log"
+if [ "$status" -eq 135 ] || rg -qi 'Bus error|Input/output error|No space left on device|Errno 5\]|Errno 28\]' "$evidence_dir"/extended_{stdout,stderr}.log "$evidence_dir/extended_timing.txt"; then
+    printf 'STOP: Bus error or storage failure\n' | tee -a "$evidence_dir/extended_execution.log"
+    exit 135
+fi
+if [ "$status" -ne 0 ]; then
+    exit "$status"
+fi
+
+{
+    set -x
+    ls -lh "$HOLOSCAN_OUTPUT_PATH"
+    test "$(find "$HOLOSCAN_OUTPUT_PATH" -type f -printf '%P\n')" = final_output.png
+    test -s "$HOLOSCAN_OUTPUT_PATH/final_output.png"
+    for operator in sobel_op median_op intensity_clipping_op gaussian_op; do
+        test "$(grep -c "Number of times operator $operator " "$evidence_dir/extended_stdout.log")" -eq 1
+        grep -E "Number of times operator $operator .* called: 1$" "$evidence_dir/extended_stdout.log"
+    done
+    grep -F 'Graph execution finished.' "$evidence_dir/extended_stderr.log"
+    set +x
+} 2>&1 | tee -a "$evidence_dir/extended_execution.log"
+
+{
+    set -x
+    date -Is
+    git rev-parse HEAD
+    git --no-optional-locks status --porcelain=v1 --untracked-files=all
+    test -z "$(git --no-optional-locks status --porcelain=v1 --untracked-files=all)"
+    git --no-optional-locks -C "$upstream" status --porcelain=v1 --untracked-files=all
+    git -C "$upstream" diff --exit-code HEAD
+    cmp "$upstream/out_lab1/final_output.png" "$baseline/output/final_output.png"
+    sha256sum -c "$evidence_dir/prior_versions_sha256.txt"
+    set +x
+} 2>&1 | tee -a "$evidence_dir/extended_git_status.txt"

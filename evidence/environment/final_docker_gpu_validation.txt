@@ -1,0 +1,209 @@
++ docker version
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:42:08 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+failed to connect to the docker API at unix:///var/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /var/run/docker.sock: connect: no such file or directory
++ docker context show
+default
++ docker context ls
+NAME            DESCRIPTION                               DOCKER ENDPOINT                             ERROR
+default *       Current DOCKER_HOST based configuration   unix:///var/run/docker.sock                 
+desktop-linux   Docker Desktop                            npipe:////./pipe/dockerDesktopLinuxEngine   
++ nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
+Failed to initialize NVML: GPU access blocked by the operating system
+Failed to properly shut down NVML: GPU access blocked by the operating system
+
++ date -Is
+2026-12-08T16:14:13+08:00
++ ls -ld /dev/dxg /var/run/docker.sock
+ls: cannot access '/var/run/docker.sock': No such file or directory
+crw-rw-rw- 1 root root 10, 258 Dec  8 15:58 /dev/dxg
++ timeout 15 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
+name, driver_version, memory.total [MiB]
+NVIDIA GeForce RTX 4060 Laptop GPU, 592.00, 8188 MiB
++ timeout 30 .venv/bin/python -u evidence/environment/validate_cuda.py
+Python: /home/nicole819021/projects/monai-deploy-labs/.venv/bin/python
+PyTorch: 2.8.0+cu128
+torch.version.cuda: 12.8
+torch.cuda.is_available(): True
+GPU: NVIDIA GeForce RTX 4060 Laptop GPU
+CUDA Tensor cuda:0: [2, 3] çš„ç¸½å’Œ = 5
++ cuda_status=0
++ echo 'CUDA tensor test exit status: 0'
+CUDA tensor test exit status: 0
++ timeout 15 docker version
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:42:08 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+failed to connect to the docker API at unix:///var/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /var/run/docker.sock: connect: no such file or directory
++ engine_status=1
++ echo 'Docker Engine exit status: 1'
+Docker Engine exit status: 1
++ '[' 1 -eq 0 ']'
++ echo 'Docker GPU passthrough not run: Docker Engine unavailable at the existing endpoint'
+Docker GPU passthrough not run: Docker Engine unavailable at the existing endpoint
++ ls -la /mnt/wsl/docker-desktop
+total 22966
+drwxr-xr-x 4 nobody nogroup      100 Dec  8 15:58 .
+drwxrwxrwt 3 nobody nogroup       80 Dec  8 15:58 ..
+drwxr-xr-x 3 nobody nogroup     2048 Oct 30 23:37 cli-tools
+-rwxr-xr-x 1 nobody nogroup 23513624 Dec  8 15:58 docker-desktop-user-distro
+drwxr-xr-x 4 nobody nogroup       80 Dec  8 15:58 shared-sockets
++ find /mnt/wsl/docker-desktop -maxdepth 5 -type s -print
+/mnt/wsl/docker-desktop/shared-sockets/host-services/vpnkit.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/webgpu.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/docker.proxy.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/system-telemetry.otlp.grpc.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/vpnkit-data.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/dns.system.grpc.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/network-proxy.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/hubproxy.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/filesystem.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/http-proxy.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/gvisor-ethernet-vpnkit-protocol.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/http-proxy-restricted.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/docker-desktop-build.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/secrets-engine.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/backend.sock
+/mnt/wsl/docker-desktop/shared-sockets/host-services/dns.internal.grpc.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/cri-dockerd-proxy.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/docker.container-proxy.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/mutagen-conduit.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/filesystem-event.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/docker-api-proxy-control.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/docker.proxy.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/diagnosticd.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/stats.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/image-inspector.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/container-filesystem.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/volume-contents.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/procd.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/socketforwarder-receive-fds.sock
+/mnt/wsl/docker-desktop/shared-sockets/guest-services/wsl2-bootstrap-expose-ports.sock
++ ls -l '/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe'
+ls: cannot access '/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe': No such file or directory
++ ls -ld /var/run/docker.sock /run/docker.sock /usr/lib/wsl/lib/libcuda.so.1
+ls: cannot access '/var/run/docker.sock': No such file or directory
+ls: cannot access '/run/docker.sock': No such file or directory
+-r-xr-xr-x 4 nobody nogroup 175360 May 28  2026 /usr/lib/wsl/lib/libcuda.so.1
++ date -Is
+2026-12-08T16:15:46+08:00
++ socket=/mnt/wsl/docker-desktop/shared-sockets/host-services/docker.proxy.sock
++ ls -l /mnt/wsl/docker-desktop/shared-sockets/host-services/docker.proxy.sock
+srw-rw---- 1 root root 0 Dec  8 15:58 /mnt/wsl/docker-desktop/shared-sockets/host-services/docker.proxy.sock
++ timeout 15 docker --host unix:///mnt/wsl/docker-desktop/shared-sockets/host-services/docker.proxy.sock version
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:42:08 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+permission denied while trying to connect to the docker API at unix:///mnt/wsl/docker-desktop/shared-sockets/host-services/docker.proxy.sock
++ engine_status=1
++ echo 'Existing Docker Desktop proxy exit status: 1'
+Existing Docker Desktop proxy exit status: 1
++ '[' 1 -eq 0 ']'
++ id
+uid=1000(nicole819021) gid=1000(nicole819021) groups=1000(nicole819021),65534(nogroup)
++ ls -l /mnt/wsl/docker-desktop/shared-sockets/guest-services/docker.proxy.sock /mnt/wsl/docker-desktop/shared-sockets/host-services/docker.proxy.sock
+srwxr-xr-x 1 nobody nogroup 0 Dec  8 15:58 /mnt/wsl/docker-desktop/shared-sockets/guest-services/docker.proxy.sock
+srw-rw---- 1 nobody nogroup 0 Dec  8 15:58 /mnt/wsl/docker-desktop/shared-sockets/host-services/docker.proxy.sock
++ timeout 10 cmd.exe /d /c where docker.exe
+<3>WSL (8 - ) ERROR: UtilBindVsockAnyPort:317: socket failed 1
++ date -Is
+2026-12-08T16:17:43+08:00
++ id
+uid=1000(nicole819021) gid=1000(nicole819021) groups=1000(nicole819021),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),100(users),107(netdev),1001(docker)
++ socket=/mnt/wsl/docker-desktop/shared-sockets/guest-services/docker.proxy.sock
++ ls -l /mnt/wsl/docker-desktop/shared-sockets/guest-services/docker.proxy.sock
+srwxr-xr-x 1 root root 0 Dec  8 15:58 /mnt/wsl/docker-desktop/shared-sockets/guest-services/docker.proxy.sock
++ timeout 10 docker --host unix:///mnt/wsl/docker-desktop/shared-sockets/guest-services/docker.proxy.sock version
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:42:08 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+permission denied while trying to connect to the docker API at unix:///mnt/wsl/docker-desktop/shared-sockets/guest-services/docker.proxy.sock
++ status=1
++ echo 'Existing Docker Desktop guest proxy exit status: 1'
+Existing Docker Desktop guest proxy exit status: 1
++ '[' 1 -eq 0 ']'
++ timeout 10 cmd.exe /d /c where docker.exe
+'\\wsl.localhost\Ubuntu\home\nicole819021\projects\monai-deploy-labs' 
+¬O¥Ø«e¥Î¨Ó±Ò°Ê CMD.EXE ªº¥Ø¿ý¸ô®|¡C¤£¤ä´© UNC ¸ô®|¡C
+¹w³]¥Ø¿ý¬O Windows ¥Ø¿ý¡C
+C:\Users\nicol\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe
++ where_status=0
++ echo 'Windows Docker CLI lookup exit status: 0'
+Windows Docker CLI lookup exit status: 0
++ '[' 0 -eq 0 ']'
++ timeout 15 docker.exe --context desktop-linux version
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:46:10 2026
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.99.0 (245822)
+ Engine:
+  Version:          29.9.3
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.26.10
+  Git commit:       70efc0e
+  Built:            Tue Nov  3 21:41:42 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.2
+  GitCommit:        v1.5.2-0-g29dd3dc2
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
++ win_status=0
++ echo 'Windows Docker Desktop Engine exit status: 0'
+Windows Docker Desktop Engine exit status: 0
++ '[' 0 -eq 0 ']'
++ timeout 45 docker.exe --context desktop-linux run --rm --pull=never --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi
+Tue Dec  8 08:17:45 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 590.62                 Driver Version: 592.00         CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 ...    On  |   00000000:01:00.0  On |                  N/A |
+| N/A   54C    P8              4W /   84W |    1128MiB /   8188MiB |      3%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
++ echo 'Docker GPU passthrough exit status: 0'
+Docker GPU passthrough exit status: 0

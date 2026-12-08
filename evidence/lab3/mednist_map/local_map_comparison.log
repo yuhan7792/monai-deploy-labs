@@ -1,0 +1,36 @@
+========== JSON COMPARISON ==========
+Local Prediction: AbdomenCT
+MAP Prediction: AbdomenCT
+Local SHA256: 71d549675be4d48329662adefbbcf4b5a9c35b6890fb93bc44bb51118cf052fd
+MAP SHA256: 71d549675be4d48329662adefbbcf4b5a9c35b6890fb93bc44bb51118cf052fd
+Prediction Match: True
+JSON SHA256 Match: True
+
+========== DICOM SR COMPARISON ==========
+Local File: 1.2.826.0.1.3680043.8.498.98290780752383428247226205072065232318.dcm
+MAP File: 1.2.826.0.1.3680043.8.498.44432287265251541335780674047071125787.dcm
+Local File Size: 1452
+MAP File Size: 1452
+Local SHA256: ed3998f0f7f8bdbcb0749c573b627ee201e67ad7a051eee99626337acb8b1ee8
+MAP SHA256: e955ed25c5379ae95a0cb610da22ed1d596b50c601051992ef7146c840b4168b
+Local Modality: SR
+MAP Modality: SR
+Local SOP Class UID: 1.2.840.10008.5.1.4.1.1.88.11
+MAP SOP Class UID: 1.2.840.10008.5.1.4.1.1.88.11
+Local SR Text: ['AbdomenCT']
+MAP SR Text: ['AbdomenCT']
+SR Text Match: True
+Modality Match: True
+SOP Class Match: True
+SOP Instance UID Match: False
+
+========== EXECUTION TIME ==========
+Local Time: 8.144 seconds
+MAP Time: 11.977 seconds
+Difference: 3.833 seconds
+Increase: 47.07 %
+
+========== FINAL RESULT ==========
+Comparison: PASS
+Saved: /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/mednist_map/local_map_comparison.json
+Exit Code: 0

@@ -1,0 +1,31 @@
+Extracted classifier.zip to assets/mednist/model/classifier.zip
+Extracted input/AbdomenCT_007000.jpeg to assets/mednist/input/AbdomenCT_007000.jpeg
+TorchScript ZIP structure and CRC PASS
+{
+  "official_notebook": "https://monai.readthedocs.io/projects/monai-deploy-app-sdk/en/3.5.0/notebooks/tutorials/02_mednist_app-prebuilt.html",
+  "download_url": "https://drive.google.com/uc?id=1IoEJZFFixcNtPPKeKZfD_xSJSFQCbawl",
+  "archive": {
+    "path": "assets/mednist/mednist_classifier_data.zip",
+    "bytes": 28567284,
+    "sha256": "29f42f088e9c1a6b8154c3c95f9e1a08c75de35a9a5745275bc57f955c56a730"
+  },
+  "model": {
+    "path": "assets/mednist/model/classifier.zip",
+    "bytes": 28566170,
+    "sha256": "cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319"
+  },
+  "image": {
+    "path": "assets/mednist/input/AbdomenCT_007000.jpeg",
+    "bytes": 858,
+    "sha256": "6d51b4c697cd3d44e2fbfb0cc8122c47541cad1eb9bf4d96115c33671857eae3",
+    "format": "JPEG",
+    "size": [
+      64,
+      64
+    ],
+    "mode": "L",
+    "documented_sample_class": "AbdomenCT",
+    "label_basis": "Official ZIP sample filename and the SDK 3.5.0 tutorial (no separate annotation file)."
+  },
+  "published_digest_found": false
+}

@@ -1,0 +1,36 @@
++ date -Is
+2026-12-08T16:21:23+08:00
++ pwd -P
+/home/nicole819021/projects/monai-deploy-labs
++ test /home/nicole819021/projects/monai-deploy-labs = /home/nicole819021/projects/monai-deploy-labs
++ cat .venv/pyvenv.cfg
+home = /usr/bin
+include-system-site-packages = false
+version = 3.12.3
+executable = /usr/bin/python3.12
+command = /usr/bin/python3 -m venv /home/nicole819021/projects/monai-deploy-labs/.venv
++ .venv/bin/python -V
+Python 3.12.3
++ .venv/bin/python -c 'import sys; from pathlib import Path; print(sys.executable, sys.prefix, sys.base_prefix, sep="\n"); assert Path(sys.prefix) == Path(".venv").resolve()'
+/home/nicole819021/projects/monai-deploy-labs/.venv/bin/python
+/home/nicole819021/projects/monai-deploy-labs/.venv
+/usr
++ df -hP . /tmp /mnt/c /mnt/d
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   20G  937G   3% /home/nicole819021/projects/monai-deploy-labs
+/dev/sdf       1007G   20G  937G   3% /tmp
+C:\             450G  390G   61G  87% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
++ df -B1 --output=target,avail . /mnt/c /mnt/d
+Mounted on                                            Avail
+/home/nicole819021/projects/monai-deploy-labs 1005242150912
+/mnt/c                                          64782229504
+/mnt/d                                         460304093184
++ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       1.6Gi       273Mi        37Mi       5.7Gi       5.8Gi
+Swap:          2.0Gi       464Ki       2.0Gi
++ .venv/bin/python -m pip --version
+pip 26.3 from /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/pip (python 3.12)
++ .venv/bin/python -c 'from importlib.metadata import version; print("holoscan-cu12", version("holoscan-cu12"))'
+holoscan-cu12 3.10.0

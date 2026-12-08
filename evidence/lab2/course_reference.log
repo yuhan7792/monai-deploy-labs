@@ -1,0 +1,97 @@
+20261201_MONAI_Deploy.pdf SHA-256: 1f3ecbb64da849b1f0aba86d37fa7d35e579e5a01cb3f00f6b48006d7afbbf72
+
+Slide footer 21, PDF page 19
+05  LAB 2 · AI INFERENCE
+Lab 2｜MedNIST 預訓練分類
+25 分鐘：將既有模型整合到可部署 Application。
+｜MONAI Deploy · SDK 3.5.0 教學基準 21
+LoadPILOperator
+JPEG → Image
+ClassifierOperator
+Transform + TorchScript
+Result
+JSON / result_text
+六類資料
+AbdomenCT、BreastMRI、CXR、ChestCT、
+Hand、HeadCT
+注意
+教學用影像類型分類，不是疾病診斷模型。
+不重新訓練模型；重點是前處理、模型載入、I/O 及可重現性。
+
+Slide footer 22, PDF page 20
+05  LAB 2 · AI INFERENCE
+Lab 2｜本地推論
+｜MONAI Deploy · SDK 3.5.0 教學基準 22
+APP=examples/apps/mednist_classifier_monaideploy
+export HOLOSCAN_INPUT_PATH=./input/sample.jpeg
+export HOLOSCAN_MODEL_PATH=./classifier.zip
+export HOLOSCAN_OUTPUT_PATH=./out_lab2
+python "$APP/mednist_classifier_monaideploy.py"
+cat out_lab2/output.json
+閱讀重點
+先確認模型路徑。
+使用單張測試影像。
+確認 JSON 結果。
+若 input 是資料夾，官方
+loader 可能只取第一張。
+Checkpoint 3：本地程式成功讀取既有模型並輸出 JSON。
+
+Slide footer 23, PDF page 21
+05  LAB 2 · AI INFERENCE
+模型整合：不只是呼叫 model(x)
+Model contract 必須和訓練時一致。
+｜MONAI Deploy · SDK 3.5.0 教學基準 23
+Preprocessing
+灰階、尺寸、正規化
+Tensor shape / dtype
+維持訓練時規則
+Inference
+載入 TorchScript
+CPU / GPU device
+eval + inference mode
+Postprocessing
+類別索引與名稱
+輸出格式與 metadata
+推論時間與版本
+模型權重、前後處理與類別順序都是部署契約的一部分。
+
+Slide footer 24, PDF page 22
+05  LAB 2 · AI INFERENCE
+Lab 2｜設計可讀的結果格式
+以下是延伸作業的示意 JSON，不是官方輸出的原樣。
+｜MONAI Deploy · SDK 3.5.0 教學基準 24
+{
+"image": "sample.jpeg",
+"prediction": "ChestCT",
+"confidence": 0.982,
+"model_version": "1.0",
+"inference_time_ms": 35,
+"review_required": false
+}
+閱讀重點
+定義 schema。
+confidence 需由模型輸
+出計算。
+版本與時間應實際記錄。
+數值只是示例。
+機器可讀的輸出介面比 print() 更適合系統整合。
+
+Slide footer 25, PDF page 23
+05  LAB 2 · AI INFERENCE
+Lab 2｜重構為四個 Operators
+作業延伸：由官方兩個 Operator 的範例拆分職責。
+｜MONAI Deploy · SDK 3.5.0 教學基準 25
+Loader
+Image
+Inference
+prediction + score
+Confidence 
+Check
+review flag
+Result Writer
+JSON
+低 confidence
+標記 review_required=true
+正常 confidence
+同一 schema；review_required=false
+Checkpoint 4：確認資料流設計；四個 Operators 的完整重構可課後完成。

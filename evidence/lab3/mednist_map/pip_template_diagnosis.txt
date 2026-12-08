@@ -1,0 +1,74 @@
+
+FILE: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan_cli/packager/templates/Dockerfile-cu12.jinja2
+
+========== LINE 189 ==========
+186:         INDEX_URL="https://download.pytorch.org/whl"; \
+187:     fi; \
+188:     echo "Installing torch==${PYTORCH_WHEEL_VERSION} from $INDEX_URL"; \
+189:     python3 -m pip install --break-system-packages --force-reinstall torch==${PYTORCH_WHEEL_VERSION} torchvision==${LIBTORCH_VISION_VERSION} torchaudio --index-url $INDEX_URL; \
+190:     if ! find /usr/local/lib/python3.12/dist-packages/torch -name libtorch_cuda.so | grep -q .; then \
+191:         echo "libtorch_cuda.so not found, torch installation failed"; \
+192:         exit 1; \
+
+========== LINE 335 ==========
+332: {% if application_type == 'PythonModule' or application_type == 'PythonFile' %}
+333: COPY ./pip/requirements.txt /tmp/requirements.txt
+334: 
+335: RUN pip install --upgrade pip
+336: RUN pip install --no-cache-dir --user -r /tmp/requirements.txt
+337: 
+338: {% if sdk_type == 'holoscan' %}
+
+========== LINE 336 ==========
+333: COPY ./pip/requirements.txt /tmp/requirements.txt
+334: 
+335: RUN pip install --upgrade pip
+336: RUN pip install --no-cache-dir --user -r /tmp/requirements.txt
+337: 
+338: {% if sdk_type == 'holoscan' %}
+339: # Install Holoscan SDK
+
+========== LINE 344 ==========
+341: {% if custom_holoscan_sdk == True %}
+342: # Copy user-specified Holoscan SDK wheel file
+343: COPY ./{{ holoscan_sdk_filename }} /tmp/{{ holoscan_sdk_filename }}
+344: RUN pip install /tmp/{{ holoscan_sdk_filename }}
+345: 
+346: {% else %}
+347: # Install Holoscan SDK wheel from PyPI
+
+========== LINE 348 ==========
+345: 
+346: {% else %}
+347: # Install Holoscan SDK wheel from PyPI
+348: RUN pip install holoscan-cu12=={{holoscan_sdk_filename}}
+349: {% endif %}
+350: {% else %}
+351: 
+
+========== LINE 356 ==========
+353: {% if custom_monai_deploy_sdk == True %}
+354: # Copy user-specified MONAI Deploy SDK file
+355: COPY ./{{ monai_deploy_sdk_filename }} /tmp/{{ monai_deploy_sdk_filename }}
+356: RUN pip install /tmp/{{ monai_deploy_sdk_filename }}
+357: {% else %}
+358: 
+359: # Install MONAI Deploy from PyPI org
+
+========== LINE 360 ==========
+357: {% else %}
+358: 
+359: # Install MONAI Deploy from PyPI org
+360: RUN pip install monai-deploy-app-sdk=={{ monai_deploy_app_sdk_version }}
+361: 
+362: {% endif %}
+363: {% endif %}
+
+========== LINE 390 ==========
+387: COPY ./lib {{ lib_dir }}
+388: 
+389: {% if application_type == 'PythonModule' or application_type == 'PythonFile' %}
+390: ENV PYTHONPATH=$PYTHONPATH:{{ additional_lib_paths }}:{{ lib_dir }}
+391: {% endif %}
+392: 
+393: {% endif %}

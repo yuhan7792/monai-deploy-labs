@@ -1,0 +1,7 @@
+monai-deploy-app-sdk==3.5.0
+holoscan-cu12==3.10.0
+holoscan-cli==3.10.0
+monai==1.5.1
+torch==2.8.0+cu128
+torchvision==0.23.0+cu128
+setuptools==81.0.0

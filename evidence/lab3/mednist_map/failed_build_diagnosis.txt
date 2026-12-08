@@ -1,0 +1,79 @@
+========== DOCKER BUILDERS ==========
+NAME/NODE                   DRIVER/ENDPOINT                   STATUS    BUILDKIT   PLATFORMS
+holoscan_app_builder        docker-container                                       
+ \_ holoscan_app_builder0    \_ unix:///var/run/docker.sock   running   v0.35.1    linux/amd64 (+3), linux/arm64, linux/arm (+2), linux/ppc64le, (3 more)
+default*                    docker                                                 
+ \_ default                  \_ default                       running   v0.34.2    linux/amd64 (+3), linux/arm64, linux/arm (+2), linux/ppc64le, (2 more)
+desktop-linux                                                 error                
+
+Cannot load builder desktop-linux: protocol not available
+========== BUILDER DISK USAGE ==========
+ID                           RECLAIMABLE   SIZE      LAST ACCESSED
+2fos1kxlcw2w1890zzoq8gwnz    true          4.128kB   7 minutes ago
+2v1w4yrrv6v5ormemue4vvech    true          4.128kB   19 minutes ago
+hxv3atq4f6uzsxb90k3ptouc1*   true          8.192kB   34 minutes ago
+j9oyiciocssjs9ht6v4z4h7s9*   true          8.192kB   7 minutes ago
+xnznqt9qm6pa7o0x47mtm3fka*   true          8.192kB   31 minutes ago
+881gd4c7s19hlukdo9l9fcea0*   true          12.29kB   31 minutes ago
+ibtqkc7imwpohubpd579aa2f7    true          12.29kB   7 minutes ago
+lxegpc8jy2ci6acm9dqvs1ikj*   true          12.29kB   34 minutes ago
+vahmc1xennkne0dx289buz2b2*   true          12.29kB   7 minutes ago
+vqy0rlfq7f4xfovqpfrq2w02e    true          12.48kB   34 minutes ago
+7i6drfh11b3vpg5h28w99ja27    true          12.55kB   31 minutes ago
+bdubqxqvurx94fwkpix2g04yr    true          16.57kB   19 minutes ago
+xxvej2evj1lznglm8modjo9oa    true          17.91kB   19 minutes ago
+exnv1kqqwvb9zfh99w5z381le    true          20.77kB   34 minutes ago
+ul6dpcf2w8mwed0wgsp0pj1au    true          20.77kB   31 minutes ago
+3znfak6b0ocjwmubk1l7kr5w1    true          20.97kB   34 minutes ago
+ycc3xk9rs3xgzvvnc52dg6aqv    true          20.97kB   31 minutes ago
+ijucud0j9tq46gclzd4935rze    true          21.17kB   31 minutes ago
+vp9duib7gm0he6k7zczpa5wex    true          21.17kB   34 minutes ago
+qqyj9ri2db99jpiw935f19eey    true          24.77kB   19 minutes ago
+d7iy8px8q7s02mhdzht8wpkma    true          28.83kB   19 minutes ago
+1olk66pxo6vt8zovi0scn40d5    true          29.29kB   19 minutes ago
+3wa5i4qaels57qd9q1j9c0ro3    true          31.46kB   19 minutes ago
+k1t0t69ajiaj90h2d6zua1g4s    true          36.38kB   19 minutes ago
+m2tjkx0viwyrmdymdpujptm73    true          40.47kB   19 minutes ago
+vp1uh4kp79tu1wpn5dqffd1o9    true          41.16kB   19 minutes ago
+gbeoymhearmj7bblef3xo7yyj    true          46.74kB   19 minutes ago
+nctctw477wit1rb7pgm56u1j6    true          68.91kB   19 minutes ago
+uh3pd47s1gsomcbyue29mlirb    true          75.03kB   19 minutes ago
+naz20ogpn42tm0dotndwm0wnh*   true          254kB     34 minutes ago
+w3qguzzm26w8hja01je5t7jyk*   true          254kB     31 minutes ago
+oyl1euay2hp68pnv3xobuu7jo    true          325.9kB   19 minutes ago
+aula8qyzbkvlll2n7bsikla28    true          382.1kB   34 minutes ago
+q0mrlou7eimm38d1doedsb0dl    true          382.2kB   31 minutes ago
+5q6qcpgqnuthv4rj2caiejb4x    true          10.08MB   19 minutes ago
+we38miwt4lk1btt44b6zzxvex    true          16.51MB   7 minutes ago
+t30xb2qdzyaaiyzo6o1vdv9b3    true          22.37MB   31 minutes ago
+6elv6r6xvdz7v1aw413j8aosp    true          22.37MB   34 minutes ago
+gew5lk91hyjztvloxr1jl8z0l    true          25.5MB    19 minutes ago
+7yyzqjbyx6fi6thxg6ocsfwju*   true          28.65MB   7 minutes ago
+ytx6xh0cbb0g18orj8hvkeae8    true          89.44MB   19 minutes ago
+dpskosqgd0gy7hc05d2d1fs3z    true          103.1MB   19 minutes ago
+phhoscuxdss8t6k6jka4rym2o    true          117.4MB   19 minutes ago
+w5tvqhxmt6clggazrvmcxt0nf    true          267.9MB   19 minutes ago
+2qg3cbla051a7ddulzp3r72gi    true          337.2MB   31 minutes ago
+dbprubbwypa838smfuq1udsv7    true          389.3MB   34 minutes ago
+zjmkhqh8beb4xfexd4lp2pas9    true          920.7MB   31 minutes ago
+s5msrfqocsh5dilpozzq5zg9c    true          1.164GB   34 minutes ago
+6vvpt28x7y0k6103v0fclb7va    true          5.168GB   19 minutes ago
+c06aozyf4x6lx2kkv62d7pa82    true          7.81GB    7 minutes ago
+Reclaimable:	16.5GB
+Total:		16.5GB
+========== LOCAL BUILD CACHE ==========
+2.9G	/home/nicole819021/.holoscan_build_cache
+========== PROJECT CACHE ==========
+8.0K	/home/nicole819021/projects/monai-deploy-labs/.cache/pip/selfcheck
+48K	/home/nicole819021/projects/monai-deploy-labs/.cache/matplotlib
+34M	/home/nicole819021/projects/monai-deploy-labs/.cache/lab3
+34M	/home/nicole819021/projects/monai-deploy-labs/.cache/lab3/nvidia-ctk
+2.0G	/home/nicole819021/projects/monai-deploy-labs/.cache/pip
+2.0G	/home/nicole819021/projects/monai-deploy-labs/.cache/pip/http-v2
+3.2G	/home/nicole819021/projects/monai-deploy-labs/.cache/monai-wheels
+5.2G	/home/nicole819021/projects/monai-deploy-labs/.cache
+========== DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             450G  419G   31G  94% /mnt/c
+D:\             932G  503G  429G  54% /mnt/d
+/dev/sdf       1007G   24G  933G   3% /

@@ -1,0 +1,24 @@
+2026-12-08T17:39:27+08:00
+be9c43c5c785e86c4bac33a742e7e08084764458c375edc2734a8b047ccef1a6  examples/apps/simple_imaging_app/input/brain_mr_input.jpg
+$ monai-deploy run simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310 -i examples/apps/simple_imaging_app/input -o /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/simple_imaging_map/output 
+Started: 2026-12-08T17:39:27+08:00
+Finished: 2026-12-08T17:39:28+08:00
+Exit Code: 2
+Wall clock: 1.254 seconds
+
+--- stdout ---
+b17c3d7dd6c0718414ffaa7494dcd532e1f6c2b12d6546e8f005dd96c2bad57d
+
+--- stderr ---
+[2026-12-08 17:39:27,528] [INFO] (runner) - Checking dependencies...
+[2026-12-08 17:39:27,528] [INFO] (runner) - --> Verifying if "docker" is installed...
+
+[2026-12-08 17:39:27,528] [INFO] (runner) - --> Verifying if "docker-buildx" is installed...
+
+[2026-12-08 17:39:27,529] [INFO] (runner) - --> Verifying if "simple_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310" is available...
+
+[2026-12-08 17:39:27,714] [INFO] (runner) - Reading HAP/MAP manifest...
+[2026-12-08 17:39:28,098] [INFO] (runner) - --> Verifying if "nvidia-ctk" is installed...
+
+[2026-12-08 17:39:28,181] [ERROR] (runner) - "nvidia-ctk" not installed, please install NVIDIA Container Toolkit.
+[2026-12-08 17:39:28,181] [ERROR] (runner) - Execution Aborted

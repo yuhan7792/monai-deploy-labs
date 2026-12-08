@@ -1,0 +1,51 @@
++ date -Is
+2026-12-08T16:40:47+08:00
++ pwd -P
+/home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk
++ git remote get-url origin
+https://github.com/Project-MONAI/monai-deploy-app-sdk.git
++ git rev-parse HEAD 'refs/tags/3.5.0^{commit}'
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git rev-parse HEAD
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+++ git rev-parse 'refs/tags/3.5.0^{commit}'
++ test b37d0946c9b2d2e8d52e7a85134599e07e2079cf = b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git --no-optional-locks status --short --untracked-files=all
+++ git --no-optional-locks status --porcelain=v1 --untracked-files=all
++ test -z ''
++ git diff --exit-code HEAD -- examples/apps/simple_imaging_app
++ git ls-files examples/apps/simple_imaging_app
+examples/apps/simple_imaging_app/__init__.py
+examples/apps/simple_imaging_app/__main__.py
+examples/apps/simple_imaging_app/_version.py
+examples/apps/simple_imaging_app/app.py
+examples/apps/simple_imaging_app/app.yaml
+examples/apps/simple_imaging_app/final_output.png
+examples/apps/simple_imaging_app/gaussian_operator.py
+examples/apps/simple_imaging_app/input/brain_mr_input.jpg
+examples/apps/simple_imaging_app/median_operator.py
+examples/apps/simple_imaging_app/requirements.txt
+examples/apps/simple_imaging_app/sobel_operator.py
++ test -s examples/apps/simple_imaging_app/input/brain_mr_input.jpg
++ sha256sum examples/apps/simple_imaging_app/input/brain_mr_input.jpg
+be9c43c5c785e86c4bac33a742e7e08084764458c375edc2734a8b047ccef1a6  examples/apps/simple_imaging_app/input/brain_mr_input.jpg
++ test '!' -e ./out_lab1
++ test '!' -L ./out_lab1
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/baseline_stdout.log
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/baseline_stderr.log
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/input
++ test '!' -e /home/nicole819021/projects/monai-deploy-labs/evidence/lab1/baseline/output
++ set +x
++ date -Is
+2026-12-08T16:40:51+08:00
++ git rev-parse HEAD
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git --no-optional-locks status --short --untracked-files=all
+?? out_lab1/final_output.png
++ git diff --exit-code HEAD -- examples/apps/simple_imaging_app
+++ git --no-optional-locks status --porcelain=v1 -- examples/apps/simple_imaging_app
++ test -z ''
+++ git --no-optional-locks status --porcelain=v1 --untracked-files=no
++ test -z ''
++ set +x

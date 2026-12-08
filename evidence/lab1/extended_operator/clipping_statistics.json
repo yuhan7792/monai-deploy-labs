@@ -1,0 +1,27 @@
+{
+  "lower": 0.0,
+  "upper": 0.11370576795407478,
+  "shape": [
+    512,
+    416,
+    3
+  ],
+  "dtype": "float64",
+  "before": {
+    "min": 0.0,
+    "max": 0.27578717739905306,
+    "mean": 0.030615827969901314,
+    "std_population": 0.036350658527932754
+  },
+  "after": {
+    "min": 0.0,
+    "max": 0.11370576795407478,
+    "mean": 0.029159396856157198,
+    "std_population": 0.03168090443007123
+  },
+  "total_channel_elements": 638976,
+  "below_lower": 0,
+  "above_upper": 31935,
+  "clipped_channel_elements": 31935,
+  "clipped_ratio": 0.049978402944711536
+}

@@ -1,0 +1,108 @@
+
+========== holoscan-cli ==========
+
+FILE: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan_cli/packager/container_builder.py
+403:         self._copy_pip_requirements()
+404: 
+405:     def _copy_pip_requirements(self):
+406:         pip_folder = os.path.join(self._temp_dir, "pip")
+407:         os.makedirs(pip_folder, exist_ok=True)
+408:         pip_requirements_path = os.path.join(pip_folder, "requirements.txt")
+409: 
+410:         # Build requirements content first
+411:         requirements_content = []
+412:         if self._build_parameters.requirements_file_path is not None:
+413:             with open(self._build_parameters.requirements_file_path) as lr:
+
+FILE: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan_cli/packager/container_builder.py
+419: 
+420:         # Write all content at once
+421:         with open(pip_requirements_path, "w") as requirements_file:
+422:             requirements_file.writelines(requirements_content)
+423:             self._logger.debug(
+424:                 "================ Begin requirements.txt ================"
+425:             )
+426:             for req in requirements_content:
+427:                 self._logger.debug(f"  {req.strip()}")
+428:             self._logger.debug(
+429:                 "================ End requirements.txt =================="
+
+FILE: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan_cli/packager/container_builder.py
+424:                 "================ Begin requirements.txt ================"
+425:             )
+426:             for req in requirements_content:
+427:                 self._logger.debug(f"  {req.strip()}")
+428:             self._logger.debug(
+429:                 "================ End requirements.txt =================="
+430:             )
+431: 
+432:     def _copy_sdk_file(self, sdk_file: Optional[Path]):
+433:         if sdk_file is not None and os.path.isfile(sdk_file):
+434:             dest = os.path.join(self._temp_dir, sdk_file.name)
+
+FILE: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan_cli/packager/parameters.py
+445:         self._data["application_directory"] = (
+446:             self.application
+447:             if os.path.isdir(self.application)
+448:             else Path(os.path.dirname(self.application))
+449:         )
+450:         requirements_file_path = self.application_directory / "requirements.txt"
+451:         if os.path.exists(requirements_file_path):
+452:             self._data["requirements_file_path"] = requirements_file_path
+453:         else:
+454:             self._data["requirements_file_path"] = None
+455:         self._data["command"] = self._set_app_command()
+
+FILE: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan_cli/packager/templates/Dockerfile-cu12.jinja2
+328: 
+329: ENV PATH=/home/${UNAME}/.local/bin:/opt/nvidia/holoscan/bin:$PATH
+330: ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/${UNAME}/.local/lib/python3.12/site-packages/holoscan/lib
+331: 
+332: {% if application_type == 'PythonModule' or application_type == 'PythonFile' %}
+333: COPY ./pip/requirements.txt /tmp/requirements.txt
+334: 
+335: RUN pip install --upgrade pip
+336: RUN pip install --no-cache-dir --user -r /tmp/requirements.txt
+337: 
+338: {% if sdk_type == 'holoscan' %}
+
+FILE: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan_cli/packager/templates/Dockerfile-cu12.jinja2
+331: 
+332: {% if application_type == 'PythonModule' or application_type == 'PythonFile' %}
+333: COPY ./pip/requirements.txt /tmp/requirements.txt
+334: 
+335: RUN pip install --upgrade pip
+336: RUN pip install --no-cache-dir --user -r /tmp/requirements.txt
+337: 
+338: {% if sdk_type == 'holoscan' %}
+339: # Install Holoscan SDK
+340: 
+341: {% if custom_holoscan_sdk == True %}
+
+FILE: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan_cli/packager/templates/Dockerfile.jinja2
+340: 
+341: ENV PATH=/home/${UNAME}/.local/bin:/opt/nvidia/holoscan/bin:$PATH
+342: ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/${UNAME}/.local/lib/python3.12/site-packages/holoscan/lib
+343: 
+344: {% if application_type == 'PythonModule' or application_type == 'PythonFile' %}
+345: COPY ./pip/requirements.txt /tmp/requirements.txt
+346: 
+347: RUN pip install --upgrade pip
+348: RUN pip install --no-cache-dir --user -r /tmp/requirements.txt
+349: 
+350: {% if sdk_type == 'holoscan' %}
+
+FILE: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan_cli/packager/templates/Dockerfile.jinja2
+343: 
+344: {% if application_type == 'PythonModule' or application_type == 'PythonFile' %}
+345: COPY ./pip/requirements.txt /tmp/requirements.txt
+346: 
+347: RUN pip install --upgrade pip
+348: RUN pip install --no-cache-dir --user -r /tmp/requirements.txt
+349: 
+350: {% if sdk_type == 'holoscan' %}
+351: # Install Holoscan SDK
+352: 
+353: {% if custom_holoscan_sdk == True %}
+
+========== monai-deploy-app-sdk ==========

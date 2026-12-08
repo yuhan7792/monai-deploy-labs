@@ -1,0 +1,54 @@
++ date -Is
+2026-12-08T17:02:48+08:00
++ df -hP . /mnt/c
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdf       1007G   21G  936G   3% /home/nicole819021/projects/monai-deploy-labs
+C:\             450G  389G   61G  87% /mnt/c
+++ df -B1 --output=avail /mnt/c
+++ tail -1
++ bytes=65472053248
++ test 65472053248 -ge 32212254720
++ for url in "$drive" "$download"
+++ mktemp
++ body=/tmp/tmp.SzheM1clB1
++ curl --silent --show-error --location --max-redirs 5 --connect-timeout 10 --max-time 25 --max-filesize 104857600 --output /tmp/tmp.SzheM1clB1 --write-out 'HTTP %{http_code} | response content type %{content_type} | bytes %{size_download}\n' 'https://drive.google.com/file/d/1yJ4P-xMNEfN6lIOq_u6x1eMAq1_MJu-E/view?usp=sharing'
+HTTP 401 | response content type text/html; charset=utf-8 | bytes 9054
++ status=0
++ echo 'curl Exit Code: 0'
+curl Exit Code: 0
++ file /tmp/tmp.SzheM1clB1
+/tmp/tmp.SzheM1clB1: HTML document, Unicode text, UTF-8 text, with very long lines (2593)
++ .venv/bin/python -c 'import sys,zipfile; sys.exit(not zipfile.is_zipfile(sys.argv[1]))' /tmp/tmp.SzheM1clB1
++ .venv/bin/python - /tmp/tmp.SzheM1clB1
+HTML title: <none>
++ for url in "$drive" "$download"
+++ mktemp
++ body=/tmp/tmp.2lnZtCJ2jk
++ curl --silent --show-error --location --max-redirs 5 --connect-timeout 10 --max-time 25 --max-filesize 104857600 --output /tmp/tmp.2lnZtCJ2jk --write-out 'HTTP %{http_code} | response content type %{content_type} | bytes %{size_download}\n' 'https://drive.google.com/uc?export=download&id=1yJ4P-xMNEfN6lIOq_u6x1eMAq1_MJu-E'
+HTTP 200 | response content type text/html; charset=utf-8 | bytes 924749
++ status=0
++ echo 'curl Exit Code: 0'
+curl Exit Code: 0
++ file /tmp/tmp.2lnZtCJ2jk
+/tmp/tmp.2lnZtCJ2jk: HTML document, ASCII text, with very long lines (65536), with no line terminators
++ .venv/bin/python -c 'import sys,zipfile; sys.exit(not zipfile.is_zipfile(sys.argv[1]))' /tmp/tmp.2lnZtCJ2jk
++ .venv/bin/python - /tmp/tmp.2lnZtCJ2jk
+HTML title: <none>
++ url='https://drive.google.com/uc?id=1IoEJZFFixcNtPPKeKZfD_xSJSFQCbawl'
+++ mktemp
++ body=/tmp/tmp.K7ThxWOy8l
++ curl --fail --silent --show-error --location --max-redirs 5 --connect-timeout 10 --max-time 25 --max-filesize 104857600 --output /tmp/tmp.K7ThxWOy8l --write-out 'HTTP %{http_code} | response content type %{content_type} | bytes %{size_download}\n' 'https://drive.google.com/uc?id=1IoEJZFFixcNtPPKeKZfD_xSJSFQCbawl'
+HTTP 200 | response content type text/html; charset=utf-8 | bytes 2422
++ status=0
++ echo 'Notebook link curl Exit Code: 0'
+Notebook link curl Exit Code: 0
++ '[' 0 -eq 0 ']'
++ .venv/bin/python -c 'import sys,zipfile; sys.exit(not zipfile.is_zipfile(sys.argv[1]))' /tmp/tmp.K7ThxWOy8l
++ echo 'No archive obtained from the official notebook link.'
+No archive obtained from the official notebook link.
+GET official version-pinned notebook endpoint: https://drive.google.com/uc?id=1IoEJZFFixcNtPPKeKZfD_xSJSFQCbawl
+HTTP 200 text/html
+Serving Drive's published download confirmation form: https://drive.usercontent.google.com/download fields ['confirm', 'id', 'uuid'] session UUID omitted
+HTTP 200 application/octet-stream
+Archive members: ['classifier.zip', 'input/AbdomenCT_007000.jpeg']
+Downloaded assets/mednist/mednist_classifier_data.zip size 28567284 local SHA-256 29f42f088e9c1a6b8154c3c95f9e1a08c75de35a9a5745275bc57f955c56a730

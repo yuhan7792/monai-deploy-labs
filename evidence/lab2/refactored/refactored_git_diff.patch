@@ -1,0 +1,279 @@
+diff --git a/examples/apps/mednist_classifier_monaideploy/refactored_mednist.py b/examples/apps/mednist_classifier_monaideploy/refactored_mednist.py
+new file mode 100644
+index 0000000..c4483bc
+--- /dev/null
++++ b/examples/apps/mednist_classifier_monaideploy/refactored_mednist.py
+@@ -0,0 +1,165 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Four-Operator MedNIST teaching example, based on the SDK 3.5.0 baseline."""
++
++from hashlib import file_digest
++import json
++import os
++from pathlib import Path
++from tempfile import NamedTemporaryFile
++from time import perf_counter_ns
++from types import SimpleNamespace
++
++import numpy as np
++import torch
++from monai.deploy.conditions import CountCondition
++from monai.deploy.core import Application, Operator
++from monai.transforms import Compose, EnsureChannelFirst, EnsureType, ScaleIntensity
++
++from mednist_classifier_monaideploy import LoadPILOperator, MEDNIST_CLASSES
++from result_contract import THRESHOLD_DEFAULT, model_version_for, probability, requires_review, validate_inference, validate_result
++
++
++class LoaderOperator(LoadPILOperator):
++    """Reuse the official JPEG loader and attach source metadata to the SDK Image."""
++
++    def __init__(self, fragment, *args, input_path, **kwargs):
++        if not input_path.is_file() or input_path.suffix.lower() not in {".jpg", ".jpeg"}:
++            raise ValueError("Expected one JPEG input file")
++        super().__init__(fragment, *args, input_folder=input_path, **kwargs)
++
++    def compute(self, op_input, op_output, context):
++        def emit(image, port):
++            array = image.asnumpy()
++            if array.shape != (64, 64) or array.dtype != np.uint8:
++                raise ValueError("Expected the official grayscale 64 × 64 uint8 input")
++            op_output.emit({"image": image, "name": self.input_path.name,
++                            "mode": "L", "shape": list(array.shape)}, port)
++
++        super().compute(op_input, SimpleNamespace(emit=emit), context)
++        print("OPERATOR_COMPLETED LoaderOperator", flush=True)
++
++
++class InferenceOperator(Operator):
++    """Produce a typed prediction payload from the official TorchScript weights."""
++
++    def __init__(self, fragment, *args, app_context, **kwargs):
++        self.device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
++        with Path(app_context.model_path).open("rb") as stream:
++            self.model_sha256 = file_digest(stream, "sha256").hexdigest()
++        if not app_context.models:
++            raise ValueError("The SDK did not recognize the supplied model")
++        model = app_context.models.get()
++        if model.model_type != "torch_script":
++            raise ValueError("Expected the MedNIST TorchScript model")
++        self.predictor = model.predictor.to(self.device).eval()
++        # Keep the pinned official preprocessing order and defaults.
++        self.transform = Compose([EnsureChannelFirst(channel_dim="no_channel"), ScaleIntensity(), EnsureType()])
++        super().__init__(fragment, *args, **kwargs)
++
++    def setup(self, spec):
++        spec.input("image")
++        spec.output("inference")
++
++    def compute(self, op_input, op_output, context):
++        payload = op_input.receive("image")
++        tensor = self.transform(payload["image"].asnumpy())[None].float().to(self.device)
++        if tensor.shape != (1, 1, 64, 64) or tensor.dtype != torch.float32:
++            raise ValueError("Invalid MedNIST input tensor contract")
++        with torch.no_grad():
++            if tensor.is_cuda:
++                torch.cuda.synchronize(tensor.device)
++            start = perf_counter_ns()
++            logits = self.predictor(tensor)
++            if tensor.is_cuda:
++                torch.cuda.synchronize(tensor.device)
++            milliseconds = (perf_counter_ns() - start) / 1_000_000
++
++        if (logits.shape != (1, len(MEDNIST_CLASSES)) or logits.dtype != torch.float32
++                or logits.device != tensor.device or not torch.isfinite(logits).all().item()):
++            raise ValueError("Invalid MedNIST logits contract")
++        # Float64 softmax matches the earlier independent Baseline diagnostic.
++        scores = torch.softmax(logits.to(torch.float64), dim=1)[0].tolist()
++        index = int(logits.argmax(dim=1).item())
++        result = {
++            "image": payload["name"],
++            "prediction": MEDNIST_CLASSES[index],
++            "confidence": scores[index],
++            "model_version": model_version_for(self.model_sha256),
++            "inference_time_ms": milliseconds,
++            "prediction_index": index,
++            "class_probabilities": dict(zip(MEDNIST_CLASSES, scores, strict=True)),
++            "device": str(tensor.device),
++            "model_sha256": self.model_sha256,
++        }
++        validate_inference(result)
++        print("INFERENCE " + json.dumps({
++            "image_metadata": {key: payload[key] for key in ("name", "mode", "shape")},
++            "input": {"shape": list(tensor.shape), "dtype": str(tensor.dtype), "device": str(tensor.device)},
++            "output": {"shape": list(logits.shape), "dtype": str(logits.dtype), "device": str(logits.device)},
++            "classes": MEDNIST_CLASSES,
++            "logits": logits[0].tolist(), "probabilities": scores,
++            "probability_sum": sum(scores), **result,
++        }, allow_nan=False), flush=True)
++        op_output.emit(result, "inference")
++        print("OPERATOR_COMPLETED InferenceOperator", flush=True)
++
++
++class ConfidenceCheckOperator(Operator):
++    """Add a review flag while preserving the inference payload."""
++
++    def __init__(self, fragment, *args, threshold=THRESHOLD_DEFAULT, **kwargs):
++        self.threshold = probability(threshold, "confidence_threshold")
++        super().__init__(fragment, *args, **kwargs)
++
++    def setup(self, spec):
++        spec.input("inference")
++        spec.output("reviewed_result")
++
++    def compute(self, op_input, op_output, context):
++        result = op_input.receive("inference")
++        validate_inference(result)
++        op_output.emit({**result, "confidence_threshold": self.threshold,
++                        "review_required": requires_review(result["confidence"], self.threshold)}, "reviewed_result")
++        print("OPERATOR_COMPLETED ConfidenceCheckOperator", flush=True)
++
++
++class ResultWriterOperator(Operator):
++    """Validate and publish one JSON result without overwriting existing output."""
++
++    def __init__(self, fragment, *args, output_folder, **kwargs):
++        self.output_folder = output_folder
++        super().__init__(fragment, *args, **kwargs)
++
++    def setup(self, spec):
++        spec.input("reviewed_result")
++
++    def compute(self, op_input, op_output, context):
++        result = op_input.receive("reviewed_result")
++        validate_result(result)
++        text = json.dumps(result, indent=2, allow_nan=False) + "\n"
++        self.output_folder.mkdir(parents=True, exist_ok=True)
++        destination = self.output_folder / "output.json"
++        # Publish the complete file exclusively; a previous result cannot be replaced.
++        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=self.output_folder) as staged:
++            staged.write(text)
++            staged.flush()
++            os.link(staged.name, destination)
++        print(f"Output: {destination}", flush=True)
++        print("OPERATOR_COMPLETED ResultWriterOperator", flush=True)
++
++
++class App(Application):
++    def compose(self):
++        context = Application.init_app_context(self.argv)
++        threshold = float(os.environ.get("MEDNIST_CONFIDENCE_THRESHOLD", THRESHOLD_DEFAULT))
++        loader = LoaderOperator(self, CountCondition(self, 1), input_path=Path(context.input_path), name="loader")
++        inference = InferenceOperator(self, app_context=context, name="inference")
++        check = ConfidenceCheckOperator(self, threshold=threshold, name="confidence_check")
++        writer = ResultWriterOperator(self, output_folder=Path(context.output_path), name="result_writer")
++        self.add_flow(loader, inference, {("image", "image")})
++        self.add_flow(inference, check, {("inference", "inference")})
++        self.add_flow(check, writer, {("reviewed_result", "reviewed_result")})
++
++
++if __name__ == "__main__":
++    App().run()
+diff --git a/examples/apps/mednist_classifier_monaideploy/result_contract.py b/examples/apps/mednist_classifier_monaideploy/result_contract.py
+new file mode 100644
+index 0000000..a6206a3
+--- /dev/null
++++ b/examples/apps/mednist_classifier_monaideploy/result_contract.py
+@@ -0,0 +1,102 @@
++"""The JSON contract and consistency checks for the four-Operator example."""
++
++import math
++import re
++
++from mednist_classifier_monaideploy import MEDNIST_CLASSES
++
++THRESHOLD_DEFAULT = 0.8
++MODEL_SHA_PATTERN = r"^[0-9a-f]{64}$"
++MODEL_VERSION_PATTERN = r"^local-sha256-[0-9a-f]{12}$"
++DEVICE_PATTERN = r"^(cpu|cuda:[0-9]+)$"
++PROBABILITY = {"type": "number", "minimum": 0, "maximum": 1}
++INFERENCE_FIELDS = {
++    "image": {"type": "string", "minLength": 1},
++    "prediction": {"enum": MEDNIST_CLASSES},
++    "confidence": PROBABILITY,
++    "model_version": {"type": "string", "pattern": MODEL_VERSION_PATTERN},
++    "inference_time_ms": {"type": "number", "minimum": 0},
++    "prediction_index": {"type": "integer", "minimum": 0, "maximum": len(MEDNIST_CLASSES) - 1},
++    "class_probabilities": {
++        "type": "object",
++        "properties": {label: PROBABILITY for label in MEDNIST_CLASSES},
++        "required": MEDNIST_CLASSES,
++        "additionalProperties": False,
++    },
++    "device": {"type": "string", "pattern": DEVICE_PATTERN},
++    "model_sha256": {"type": "string", "pattern": MODEL_SHA_PATTERN},
++}
++RESULT_FIELDS = {
++    **INFERENCE_FIELDS,
++    "confidence_threshold": PROBABILITY,
++    "review_required": {"type": "boolean"},
++}
++RESULT_SCHEMA = {
++    "$schema": "https://json-schema.org/draft/2020-12/schema",
++    "title": "MedNIST four-Operator result",
++    "description": "Educational image-category classification result.",
++    "type": "object",
++    "properties": RESULT_FIELDS,
++    "required": list(RESULT_FIELDS),
++    "additionalProperties": False,
++}
++
++
++def probability(value, name):
++    if type(value) not in (int, float) or not 0 <= value <= 1:
++        raise ValueError(f"{name} must be a finite number between 0 and 1")
++    return float(value)
++
++
++def requires_review(confidence, threshold):
++    return probability(confidence, "confidence") < probability(threshold, "confidence_threshold")
++
++
++def model_version_for(sha256):
++    return f"local-sha256-{sha256[:12]}"
++
++
++def require_fields(record, fields):
++    if not isinstance(record, dict):
++        raise ValueError("Expected an object")
++    if record.keys() != fields.keys():
++        raise ValueError(f"Result fields differ: missing={sorted(fields.keys() - record.keys())}, "
++                         f"unknown={sorted(record.keys() - fields.keys(), key=str)}")
++
++
++def validate_inference(record):
++    require_fields(record, INFERENCE_FIELDS)
++    confidence = probability(record["confidence"], "confidence")
++    image = record["image"]
++    if not isinstance(image, str) or not image.strip():
++        raise ValueError("image must be a nonempty filename")
++    index = record["prediction_index"]
++    if type(index) is not int or not 0 <= index < len(MEDNIST_CLASSES) or record["prediction"] != MEDNIST_CLASSES[index]:
++        raise ValueError("prediction must match the official class index")
++    scores = record["class_probabilities"]
++    if not isinstance(scores, dict) or scores.keys() != set(MEDNIST_CLASSES):
++        raise ValueError("class_probabilities must contain the six official classes")
++    values = [probability(scores[label], label) for label in MEDNIST_CLASSES]
++    if not math.isclose(math.fsum(values), 1.0, rel_tol=0, abs_tol=1e-12):
++        raise ValueError("class_probabilities must sum to 1")
++    if index != max(range(len(values)), key=values.__getitem__) or not math.isclose(
++        confidence, values[index], rel_tol=0, abs_tol=1e-12
++    ):
++        raise ValueError("confidence and prediction must match the top probability")
++    milliseconds = record["inference_time_ms"]
++    if type(milliseconds) not in (int, float) or not 0 <= milliseconds < math.inf:
++        raise ValueError("inference_time_ms must be finite and nonnegative")
++    device, sha256 = record["device"], record["model_sha256"]
++    if not isinstance(device, str) or not re.fullmatch(DEVICE_PATTERN, device):
++        raise ValueError("device must be cpu or cuda:<index>")
++    if not isinstance(sha256, str) or not re.fullmatch(MODEL_SHA_PATTERN, sha256):
++        raise ValueError("model_sha256 must be 64 lowercase hexadecimal digits")
++    if record["model_version"] != model_version_for(sha256):
++        raise ValueError("model_version must identify the supplied model_sha256")
++
++
++def validate_result(record):
++    require_fields(record, RESULT_FIELDS)
++    validate_inference({name: record[name] for name in INFERENCE_FIELDS})
++    if record["review_required"] is not requires_review(record["confidence"], record["confidence_threshold"]):
++        raise ValueError("review_required must be the boolean determined by confidence and threshold")

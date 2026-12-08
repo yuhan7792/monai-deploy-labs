@@ -1,0 +1,7 @@
+Image ID: sha256:e03aa394f6b70131a8e35bc20ba90e011f666da9a921ee528474e6e2fb6fb566
+Size: 18169989097 bytes
+Architecture: amd64
+OS: linux
+Created: 2026-12-08T10:27:19.300024642Z
+Tags: ["mednist_app-x64-workstation-dgpu-linux-amd64:1.0-holoscan310"]
+Labels: {"base":"nvcr.io/nvidia/cuda:12.8.1-runtime-ubuntu24.04","maintainer":"NVIDIA CORPORATION <cudatools@nvidia.com>","org.monai.deploy.app-sdk":"3.5.0","org.nvidia.holoscan":"3.10.0","org.opencontainers.image.ref.name":"ubuntu","org.opencontainers.image.title":"MONAI Deploy App Package - MedNIST Classifier App","org.opencontainers.image.version":"1.0","tag":"mednist_app:1.0-holoscan310"}

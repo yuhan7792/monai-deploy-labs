@@ -1,0 +1,64 @@
+$ .venv/bin/python -X faulthandler -u evidence/lab2/refactored/test_operators.py WriterTests
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Artificial unit-test fixtures only. These scores are not model measurements.
+test_json_round_trip_and_identical_schema (__main__.WriterTests.test_json_round_trip_and_identical_schema) ... OPERATOR_COMPLETED ConfidenceCheckOperator
+Output: /tmp/tmpekc67qhg/review/output.json
+OPERATOR_COMPLETED ResultWriterOperator
+threshold=0.8 expected review=True actual JSON={
+  "image": "synthetic-test.jpeg",
+  "prediction": "AbdomenCT",
+  "confidence": 0.2,
+  "model_version": "local-sha256-aaaaaaaaaaaa",
+  "inference_time_ms": 1.0,
+  "prediction_index": 0,
+  "class_probabilities": {
+    "AbdomenCT": 0.2,
+    "BreastMRI": 0.16,
+    "CXR": 0.16,
+    "ChestCT": 0.16,
+    "Hand": 0.16,
+    "HeadCT": 0.16
+  },
+  "device": "cpu",
+  "model_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "confidence_threshold": 0.8,
+  "review_required": true
+}
+OPERATOR_COMPLETED ConfidenceCheckOperator
+Output: /tmp/tmpekc67qhg/pass/output.json
+OPERATOR_COMPLETED ResultWriterOperator
+threshold=0.1 expected review=False actual JSON={
+  "image": "synthetic-test.jpeg",
+  "prediction": "AbdomenCT",
+  "confidence": 0.2,
+  "model_version": "local-sha256-aaaaaaaaaaaa",
+  "inference_time_ms": 1.0,
+  "prediction_index": 0,
+  "class_probabilities": {
+    "AbdomenCT": 0.2,
+    "BreastMRI": 0.16,
+    "CXR": 0.16,
+    "ChestCT": 0.16,
+    "Hand": 0.16,
+    "HeadCT": 0.16
+  },
+  "device": "cpu",
+  "model_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "confidence_threshold": 0.1,
+  "review_required": false
+}
+Both JSON objects share the same required fields and schema.
+ok
+test_writer_rejects_invalid_result_and_preserves_existing_output (__main__.WriterTests.test_writer_rejects_invalid_result_and_preserves_existing_output) ... OPERATOR_COMPLETED ConfidenceCheckOperator
+conflicting review flag expected ValueError, actual review_required must be the boolean determined by confidence and threshold
+Output: /tmp/tmpgtw0chux/results/output.json
+OPERATOR_COMPLETED ResultWriterOperator
+existing output expected FileExistsError, actual [Errno 17] File exists: '/tmp/tmpgtw0chux/results/tmp126l32us' -> '/tmp/tmpgtw0chux/results/output.json'
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+OK
+Exit Code: 0 (PASS)

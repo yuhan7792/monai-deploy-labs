@@ -1,0 +1,162 @@
+{
+  "data_range": 255,
+  "ssim_parameters": {
+    "data_range": 255,
+    "channel_axis": 2,
+    "win_size": 7,
+    "gaussian_weights": false,
+    "use_sample_covariance": true,
+    "K1": 0.01,
+    "K2": 0.03
+  },
+  "pixel_scale": [
+    0,
+    255
+  ],
+  "changed_pixel_definition": "At least one RGB channel differs at the same spatial position.",
+  "pairs": {
+    "A_vs_B": {
+      "mae": 1.66229248046875,
+      "mse": 16.78125469501202,
+      "psnr_db": 35.8825593198256,
+      "ssim": 0.9335979002939124,
+      "different_pixels": 105183,
+      "total_pixels": 212992,
+      "different_pixel_percent": 49.383544921875,
+      "max_absolute_channel_difference": 62.0
+    },
+    "A_vs_C": {
+      "mae": 1.9576416015625,
+      "mse": 26.320049579326923,
+      "psnr_db": 33.92793657840589,
+      "ssim": 0.9145134191848429,
+      "different_pixels": 106557,
+      "total_pixels": 212992,
+      "different_pixel_percent": 50.028639573317314,
+      "max_absolute_channel_difference": 62.0
+    },
+    "B_vs_C": {
+      "mae": 0.39655480018028844,
+      "mse": 5.160724346454327,
+      "psnr_db": 41.00369698467394,
+      "ssim": 0.9841563174340765,
+      "different_pixels": 10641,
+      "total_pixels": 212992,
+      "different_pixel_percent": 4.995962289663462,
+      "max_absolute_channel_difference": 42.0
+    }
+  },
+  "files": {
+    "input": {
+      "format": "JPEG",
+      "width": 416,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 33244,
+      "sha256": "be9c43c5c785e86c4bac33a742e7e08084764458c375edc2734a8b047ccef1a6"
+    },
+    "A": {
+      "format": "PNG",
+      "width": 416,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 119137,
+      "sha256": "c9b45327d6bd9c59a84fed33e6b1af648f6f93d6efeb23a66e222ada318046e7"
+    },
+    "B": {
+      "format": "PNG",
+      "width": 416,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 90430,
+      "sha256": "086fab7475b42237214bf61d6b51f90987c975a5e69fb392d02f35120eb12aec"
+    },
+    "C": {
+      "format": "PNG",
+      "width": 416,
+      "height": 512,
+      "mode": "RGB",
+      "bytes": 83380,
+      "sha256": "f109fd36aecb4489f8c0d4db4e2eb8127621f92ad166fc602732d4b13646f49e"
+    }
+  },
+  "mean_channel_intensities": {
+    "A": 7.917903019831731,
+    "B": 7.327247032752404,
+    "C": 6.930692232572115
+  },
+  "version_c_verified_stage_values": {
+    "read_image": {
+      "shape": [
+        512,
+        416,
+        3
+      ],
+      "dtype": "uint8",
+      "min": 0.0,
+      "max": 255.0,
+      "mean": 57.85453913762019,
+      "std_population": 51.52133615715693
+    },
+    "sobel": {
+      "shape": [
+        512,
+        416,
+        3
+      ],
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 0.44098688737053926,
+      "mean": 0.033654303392232215,
+      "std_population": 0.04947507307185463
+    },
+    "median": {
+      "shape": [
+        512,
+        416,
+        3
+      ],
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 0.27578717739905306,
+      "mean": 0.030615827969901314,
+      "std_population": 0.036350658527932754
+    },
+    "clipping": {
+      "shape": [
+        512,
+        416,
+        3
+      ],
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 0.11370576795407478,
+      "mean": 0.029159396856157198,
+      "std_population": 0.03168090443007123
+    },
+    "gaussian_before_conversion": {
+      "shape": [
+        512,
+        416,
+        3
+      ],
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 0.11370576795407478,
+      "mean": 0.029159396856157198,
+      "std_population": 0.031680889503683106
+    },
+    "gaussian_out1": {
+      "shape": [
+        512,
+        416,
+        3
+      ],
+      "dtype": "uint8",
+      "min": 0.0,
+      "max": 28.0,
+      "mean": 6.930692232572115,
+      "std_population": 8.002881302612872
+    }
+  }
+}

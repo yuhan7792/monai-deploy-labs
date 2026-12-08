@@ -1,0 +1,2 @@
+holoscan-cli @ https://files.pythonhosted.org/packages/42/e3/e34f39fffcbdc04967978cfc5c3f1a4c59c356751af551a64cfa23acbff6/holoscan_cli-3.10.0-py3-none-any.whl#sha256=1aef7f83d3c3ea7f8632c64e3fc5eb9a609b171405de6120baae43d4159f466f
+python-on-whales @ https://files.pythonhosted.org/packages/a9/cb/5049e041a1d0e6f6cb6ac8737a8215fb4e67cb147f140ef31e67361dc61a/python_on_whales-0.81.0-py3-none-any.whl#sha256=6d5f81f56d0f95fd311a7cce29a01a1a60841074e4936000dc5f2dc9a7ffafac

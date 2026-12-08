@@ -1,0 +1,18 @@
+# Match the verified Lab 2 environment.
+
+monai==1.5.1
+Pillow==13.0.0
+pydicom==3.0.2
+highdicom==0.29.1
+SimpleITK==2.5.8
+setuptools==81.0.0
+numpy==1.26.4
+scipy==1.17.1
+
+# MONAI Deploy SDK 3.5.0 compatible Holoscan stack.
+holoscan-cu12==3.10.0
+holoscan-cli==3.10.0
+
+# PyTorch CUDA 12.8.
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0+cu128

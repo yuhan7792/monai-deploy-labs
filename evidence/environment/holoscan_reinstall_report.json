@@ -1,0 +1,91 @@
+{
+  "version": "1",
+  "pip_version": "26.3",
+  "install": [
+    {
+      "download_info": {
+        "url": "file:///home/nicole819021/projects/monai-deploy-labs/.cache/monai-wheels/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl",
+        "archive_info": {
+          "hashes": {
+            "sha256": "d9734c1a7ea1ae745089b927f80585bd62d367aa56f1ab40c525780a92c95673"
+          },
+          "hash": "sha256=d9734c1a7ea1ae745089b927f80585bd62d367aa56f1ab40c525780a92c95673"
+        }
+      },
+      "is_direct": true,
+      "is_yanked": false,
+      "requested": true,
+      "metadata": {
+        "metadata_version": "2.1",
+        "name": "holoscan-cu12",
+        "version": "3.10.0",
+        "summary": "The Holoscan SDK: building high-performance AI streaming applications",
+        "description": "# Holoscan SDK\n\nThe **Holoscan SDK CUDA 12 Python Wheel** is part of [NVIDIA Holoscan](https://developer.nvidia.com/holoscan-sdk), the AI sensor processing platform that combines hardware systems for low-latency sensor and network connectivity, optimized libraries for data processing and AI, and core microservices to run streaming, imaging, and other applications, from embedded to edge to cloud. It can be used to build streaming AI pipelines for a variety of domains, including Medical Devices, High Performance Computing at the Edge, Industrial Inspection and more.\n\n## Getting Started\n\nVisit the Holoscan User Guide to [get started](https://docs.nvidia.com/holoscan/sdk-user-guide/getting_started.html) with the Holoscan SDK.\n\n## Prerequisites\n\n- Prerequisites for each supported platform are documented in [the user guide](https://docs.nvidia.com/holoscan/sdk-user-guide/sdk_installation.html#prerequisites). Note that the python wheels have a lot of optional dependencies which you may install manually based on your needs (see compatibility matrix at the bottom).\n- The `holoscan-cu12` python wheels are formally tested on Ubuntu 22.04. They are generally expected to work on any Linux distribution with glibc 2.35 or above (see output of `ldd --version`) and CUDA Runtime 12.6 or above.\n- Python: 3.10 to 3.13\n\n## Troubleshooting\n\n> Version 0.6.0 gets installed instead of the latest version\n\nThe latest version of the wheels were built and tested on Ubuntu 22.04 with glibc 2.35. You'll need to switch to a Linux distribution with a more recent version of glibc to use the Holoscan SDK python wheels 1.0 or above (check your version with `ldd --version`), or use the [Holoscan SDK NGC container](https://catalog.ngc.nvidia.com/orgs/nvidia/teams/clara-holoscan/containers/holoscan) instead.\n\n> ```console\n> ERROR: Could not find a version that satisfies the requirement holoscan-cu12==<version>\n> ERROR: No matching distribution found for holoscan-cu12==<version>\n> ```\n\n> ```console\n> ERROR: Could not find a version that satisfies the requirement holoscan-cu13==<version>\n> ERROR: No matching distribution found for holoscan-cu13==<version>\n> ```\n\nSame as above, OR incompatible python version.\n\n> ```console\n> libc.so.6: version 'GLIBC_2.32 not found\n> libstdc++.so.6: version `GLIBCXX_3.4.29` not found\n> ```\n\nSame as above.\n\n> ```console\n> ImportError: libcudart.so.12: cannot open shared object file: No such file or directory\n> ```\n>\n> ```console\n> ImportError: libcudart.so.13: cannot open shared object file: No such file or directory\n> ```\n\nCUDA runtime is missing from your system (required even for CPU only pipelines).\n\n- **x86_64**: two options\n  - A) System Installation: Follow the official [installation steps](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html) for installing the CUDA Toolkit.\n  - B) PIP installation:\n    - For `holoscan-cu12`:\n\n      ```sh\n      python3 -m pip install nvidia-cuda-runtime-cu12\n      ```\n      \n    - Export the CUDA runtime library path:\n\n      ```sh\n      export CUDA_WHL_LIB_DIR=$(python3 -c 'import nvidia.cuda_runtime; print(nvidia.cuda_runtime.__path__[0])')/lib\n      export LD_LIBRARY_PATH=\"$CUDA_WHL_LIB_DIR:$LD_LIBRARY_PATH\"\n      ```\n\n- **IGX Orin**: Ensure the [compute stack](https://docs.nvidia.com/igx-orin/user-guide/latest/base-os.html#installing-the-compute-stack) is installed.\n- **Jetson Orin**: Re-install [JetPack 6.2.1](https://developer.nvidia.com/embedded/jetpack).\n\n> ```console\n> catastrophic error: cannot open source file \"vector_types.h\"\n> ```\n\nCUDA Runtime headers are missing from your system.\n\nResolution: same as above.\n\nReference: <https://docs.cupy.dev/en/latest/install.html#cupy-always-raises-nvrtc-error-compilation-6>\n\n> ```console\n> Error: libnvinfer.so.8: cannot open shared object file: No such file or directory\n> ...\n> Error: libnvonnxparser.so.8: cannot open shared object file: No such file or directory\n> ```\n\nTensorRT is missing from your system (note that it is only needed by the `holoscan.operators.InferenceOp` operator.).\n\n- **x86_64**:\n  - A) System Installation: Follow the official [installation steps](https://docs.nvidia.com/deeplearning/tensorrt/install-guide/index.html).\n  - B) PIP installation:\n\n    ```sh\n    python3 -m pip install tensorrt-libs~=8.6.1 --index-url https://pypi.nvidia.com\n    export TRT_WHL_LIB_DIR=$(python3 -c 'import tensorrt_libs; print(tensorrt_libs.__path__[0])')\n    export CUDNN_WHL_LIB_DIR=$(python3 -c 'import nvidia.cudnn; print(nvidia.cudnn.__path__[0])')/lib\n    export CUBLAS_WHL_LIB_DIR=$(python3 -c 'import nvidia.cublas; print(nvidia.cublas.__path__[0])')/lib\n    export LD_LIBRARY_PATH=\"$TRT_WHL_LIB_DIR:$CUDNN_WHL_LIB_DIR:$CUBLAS_WHL_LIB_DIR:$LD_LIBRARY_PATH\"\n    ```\n\n- **IGX Orin**: Ensure the [compute stack](https://docs.nvidia.com/igx-orin/user-guide/latest/base-os.html#installing-the-compute-stack) is installed.\n- **Jetson**: Re-install [JetPack 6.2.1](https://developer.nvidia.com/embedded/jetpack).\n",
+        "description_content_type": "text/markdown",
+        "keywords": [
+          "AI",
+          "CUDA",
+          "medical",
+          "streaming",
+          "HPC",
+          "nvidia"
+        ],
+        "home_page": "https://github.com/nvidia-holoscan",
+        "author": "NVIDIA Corporation",
+        "license": "Apache-2.0",
+        "license_file": [
+          "public/LICENSE.txt",
+          "public/cmake/modules/cpack/NOTICE.txt",
+          "public/cmake/modules/cpack/README.md",
+          "legal/NVIDIA-AI-PRODUCT-EULA.txt"
+        ],
+        "classifier": [
+          "Development Status :: 5 - Production/Stable",
+          "Environment :: Console",
+          "Environment :: GPU :: NVIDIA CUDA :: 12",
+          "Intended Audience :: Developers",
+          "Intended Audience :: Education",
+          "Intended Audience :: Science/Research",
+          "Intended Audience :: Healthcare Industry",
+          "License :: OSI Approved :: Apache Software License",
+          "Operating System :: POSIX :: Linux",
+          "Programming Language :: C++",
+          "Programming Language :: Python :: 3",
+          "Programming Language :: Python :: 3.10",
+          "Programming Language :: Python :: 3.11",
+          "Programming Language :: Python :: 3.12",
+          "Programming Language :: Python :: 3.13",
+          "Topic :: Scientific/Engineering :: Artificial Intelligence",
+          "Topic :: Software Development :: Libraries :: Python Modules"
+        ],
+        "requires_dist": [
+          "pip >22.0.2",
+          "numpy <2.0,>=1.0.4",
+          "cloudpickle <4.0,>=3.0",
+          "pillow >=11.2",
+          "cupy-cuda12x <14.0,>=12.2",
+          "wheel-axle-runtime <1.0"
+        ],
+        "requires_python": ">=3.10",
+        "project_url": [
+          "Source, https://github.com/nvidia-holoscan/holoscan-sdk",
+          "Documentation, https://docs.nvidia.com/holoscan/sdk-user-guide/index.html",
+          "Issue Tracker, https://github.com/nvidia-holoscan/holoscan-sdk/issues"
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "implementation_name": "cpython",
+    "implementation_version": "3.12.3",
+    "os_name": "posix",
+    "platform_machine": "x86_64",
+    "platform_release": "6.18.58.1-microsoft-standard-WSL2",
+    "platform_system": "Linux",
+    "platform_version": "#1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026",
+    "python_full_version": "3.12.3",
+    "platform_python_implementation": "CPython",
+    "python_version": "3.12",
+    "sys_platform": "linux"
+  }
+}

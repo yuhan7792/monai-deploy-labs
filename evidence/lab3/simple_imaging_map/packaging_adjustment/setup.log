@@ -1,0 +1,30 @@
++ git clone --shared --single-branch --branch 3.5.0 /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk /home/nicole819021/projects/monai-deploy-labs/experiments/lab3/simple-imaging-packaging
+Cloning into '/home/nicole819021/projects/monai-deploy-labs/experiments/lab3/simple-imaging-packaging'...
+Note: switching to 'b37d0946c9b2d2e8d52e7a85134599e07e2079cf'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab3/simple-imaging-packaging rev-parse HEAD
+b37d0946c9b2d2e8d52e7a85134599e07e2079cf
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab3/simple-imaging-packaging status --short
++ cp /home/nicole819021/projects/monai-deploy-labs/experiments/lab3/simple-imaging-packaging/examples/apps/simple_imaging_app/requirements.txt /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/simple_imaging_map/packaging_adjustment/requirements_before.txt
++ printf '\n# Match the verified MONAI Deploy SDK 3.5.0 and Holoscan 3.10 stack.\nholoscan-cu12==3.10.0\nholoscan-cli==3.10.0\n'
++ cp /home/nicole819021/projects/monai-deploy-labs/experiments/lab3/simple-imaging-packaging/examples/apps/simple_imaging_app/requirements.txt /home/nicole819021/projects/monai-deploy-labs/evidence/lab3/simple_imaging_map/packaging_adjustment/requirements_after.txt
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab3/simple-imaging-packaging diff --check
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab3/simple-imaging-packaging diff -- examples/apps/simple_imaging_app
++ git -C /home/nicole819021/projects/monai-deploy-labs/experiments/lab3/simple-imaging-packaging status --short
+ M examples/apps/simple_imaging_app/requirements.txt
++ git -C /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk diff --exit-code HEAD

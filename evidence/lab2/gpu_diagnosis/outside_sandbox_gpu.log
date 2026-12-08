@@ -1,0 +1,95 @@
+Mode: outside-sandbox
+2026-12-08T17:04:19+08:00
+Inherited LD_LIBRARY_PATH=<unset> CUDA_VISIBLE_DEVICES=<unset> NVIDIA_VISIBLE_DEVICES=<unset>
+Probe LD_LIBRARY_PATH=/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
+
+$ uname -a
+Linux Nicole 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Exit Code: 0
+
+$ ls -l /dev/dxg /usr/lib/wsl/lib/libcuda.so.1 /usr/lib/wsl/lib/libdxcore.so
+crw-rw-rw- 1 root root 10, 258 Dec  8 15:58 /dev/dxg
+-r-xr-xr-x 4 root root  175360 May 28  2026 /usr/lib/wsl/lib/libcuda.so.1
+-r-xr-xr-x 1 root root  942048 Mar 31  2024 /usr/lib/wsl/lib/libdxcore.so
+Exit Code: 0
+
+$ nvidia-smi
+Tue Dec  8 17:04:19 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 590.62                 Driver Version: 592.00         CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 ...    On  |   00000000:01:00.0  On |                  N/A |
+| N/A   50C    P8              4W /   95W |    1273MiB /   8188MiB |      4%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Exit Code: 0
+
+$ .venv/bin/python -u -X faulthandler /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/gpu_diagnosis/probe_gpu.py torch
+PyTorch: 2.8.0+cu128 build CUDA: 12.8
+torch.cuda.is_available(): True
+torch.cuda.device_count(): 1
+GPU name: NVIDIA GeForce RTX 4060 Laptop GPU
+CUDA tensor: tensor([5., 7., 9.], device='cuda:0')
+mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+mapped: /usr/lib/wsl/drivers/nvam.inf_amd64_6c98bb76a18a5f20/libcuda.so.1.1
+mapped: /usr/lib/wsl/lib/libcuda.so.1
+mapped: /usr/lib/wsl/lib/libdxcore.so
+Exit Code: 0
+
+$ .venv/bin/python -u -X faulthandler /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/gpu_diagnosis/probe_gpu.py holoscan
+Holoscan: 3.10.0 /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/__init__.py
+Holoscan native core: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/core/_core.cpython-312-x86_64-linux-gnu.so
+[info] [fragment.cpp:1186] Loading extensions from configs...
+[info] [gxf_executor.cpp:400] Creating context
+[info] [gxf_executor.cpp:2427] Activating Graph...
+[info] [gxf_executor.cpp:2607] Running Graph...
+[info] [gxf_executor.cpp:2609] Waiting for completion...
+[info] [greedy_scheduler.cpp:191] Scheduling 1 entities
+Holoscan graph probe executed once.
+mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/lib/libgxf_cuda.so
+mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+mapped: /usr/lib/wsl/drivers/nvam.inf_amd64_6c98bb76a18a5f20/libcuda.so.1.1
+mapped: /usr/lib/wsl/lib/libcuda.so.1
+mapped: /usr/lib/wsl/lib/libdxcore.so
+[info] [greedy_scheduler.cpp:347] Scheduler stopped: no more entities to schedule
+[info] [greedy_scheduler.cpp:435] Scheduler finished.
+[info] [gxf_executor.cpp:2616] Deactivating Graph...
+[info] [gxf_executor.cpp:2625] Graph execution finished.
+[info] [gxf_executor.cpp:435] Destroying context
+mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/lib/libgxf_cuda.so
+mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+mapped: /usr/lib/wsl/drivers/nvam.inf_amd64_6c98bb76a18a5f20/libcuda.so.1.1
+mapped: /usr/lib/wsl/lib/libcuda.so.1
+mapped: /usr/lib/wsl/lib/libdxcore.so
+Exit Code: 0
+
+$ .venv/bin/python -u -X faulthandler /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/gpu_diagnosis/probe_gpu.py driver
+cuInit(0): 0
+cuDriverGetVersion status=0 version=13010
+cuDeviceGetCount status=0 count=1
+mapped: /usr/lib/wsl/drivers/nvam.inf_amd64_6c98bb76a18a5f20/libcuda.so.1.1
+mapped: /usr/lib/wsl/lib/libcuda.so.1
+mapped: /usr/lib/wsl/lib/libdxcore.so
+Exit Code: 0
+
+$ .venv/bin/python -u -X faulthandler /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/gpu_diagnosis/probe_gpu.py runtime
+cudaRuntimeGetVersion status=0 version=12080
+cudaGetDeviceCount status=0 count=1
+CUDA runtime status description: b'no error'
+mapped: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12
+mapped: /usr/lib/wsl/drivers/nvam.inf_amd64_6c98bb76a18a5f20/libcuda.so.1.1
+mapped: /usr/lib/wsl/lib/libcuda.so.1
+mapped: /usr/lib/wsl/lib/libdxcore.so
+Exit Code: 0

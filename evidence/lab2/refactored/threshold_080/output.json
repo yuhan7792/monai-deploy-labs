@@ -1,0 +1,20 @@
+{
+  "image": "AbdomenCT_007000.jpeg",
+  "prediction": "AbdomenCT",
+  "confidence": 0.19368872818556734,
+  "model_version": "local-sha256-cf96d5f9fe66",
+  "inference_time_ms": 654.580186,
+  "prediction_index": 0,
+  "class_probabilities": {
+    "AbdomenCT": 0.19368872818556734,
+    "BreastMRI": 0.17350518339307933,
+    "CXR": 0.15555283137298043,
+    "ChestCT": 0.1468372150416053,
+    "Hand": 0.19193024556689198,
+    "HeadCT": 0.13848579643987563
+  },
+  "device": "cuda:0",
+  "model_sha256": "cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319",
+  "confidence_threshold": 0.8,
+  "review_required": true
+}

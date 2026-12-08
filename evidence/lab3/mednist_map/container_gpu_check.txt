@@ -1,0 +1,22 @@
+/home/holoscan/.local/lib/python3.12/site-packages/holoscan/core/__init__.py:106: RuntimeWarning: Current stack size (8.0 MB) is below the recommended minimum (32.0 MB). This may cause segmentation faults or crashes. Consider increasing the stack size with 'ulimit -s 32768', or if using Docker, launch the container with '--ulimit stack=33554432'.
+  warnings.warn(
+/home/holoscan/.local/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+========== IMPORT CHECK ==========
+PyTorch import: PASS
+MONAI import: PASS
+Holoscan import: PASS
+highdicom import: PASS
+MONAI Deploy import: PASS
+
+========== CUDA CHECK ==========
+PyTorch: 2.8.0+cu128
+CUDA Version: 12.8
+CUDA Available: True
+GPU Count: 1
+GPU Name: NVIDIA GeForce RTX 4060 Laptop GPU
+Tensor Result: tensor([5., 7., 9.], device='cuda:0')
+Device: cuda:0
+
+GPU CUDA Test: PASS
+Exit Code: 0

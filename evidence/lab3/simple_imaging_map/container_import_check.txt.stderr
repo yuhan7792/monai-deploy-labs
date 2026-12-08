@@ -1,0 +1,2 @@
+/home/holoscan/.local/lib/python3.12/site-packages/holoscan/core/__init__.py:106: RuntimeWarning: Current stack size (8.0 MB) is below the recommended minimum (32.0 MB). This may cause segmentation faults or crashes. Consider increasing the stack size with 'ulimit -s 32768', or if using Docker, launch the container with '--ulimit stack=33554432'.
+  warnings.warn(

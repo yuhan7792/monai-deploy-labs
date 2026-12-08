@@ -1,0 +1,718 @@
+2026-12-08T15:12:01+08:00
+安裝階段未啟動。GitHub、PyPI 和 PyTorch 官方索引的網路檢查失敗，且尚未取得固定 commit 的範例 requirements.txt。未執行 pip dry run 或 pip install，無相依衝突診斷結果。
+
+現有 .venv 基線
++ .venv/bin/python -V
+Python 3.12.3
++ .venv/bin/python -m pip --version
+pip 26.3 from /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/pip (python 3.12)
++ .venv/bin/python -m pip --no-cache-dir check
+No broken requirements found.
+2026-12-08T15:17:23+08:00
++ cat .venv/pyvenv.cfg
+home = /usr/bin
+include-system-site-packages = false
+version = 3.12.3
+executable = /usr/bin/python3.12
+command = /usr/bin/python3 -m venv /home/nicole819021/projects/monai-deploy-labs/.venv
++ .venv/bin/python -c 'import sys; print(sys.executable, sys.prefix, sys.base_prefix, sep="\n"); assert sys.prefix != sys.base_prefix'
+/home/nicole819021/projects/monai-deploy-labs/.venv/bin/python
+/home/nicole819021/projects/monai-deploy-labs/.venv
+/usr
++ .venv/bin/python -V
+Python 3.12.3
++ .venv/bin/python -m pip --version
+pip 26.3 from /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/pip (python 3.12)
++ .venv/bin/python -m pip --no-cache-dir check
+No broken requirements found.
++ repo=upstream/monai-deploy-app-sdk
++ rg -n '^(from|import) ' upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy --glob '*.py'
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/_version.py:13:import errno
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/_version.py:14:import os
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/_version.py:15:import re
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/_version.py:16:import subprocess
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/_version.py:17:import sys
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/__init__.py:1:import os
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/__init__.py:2:import sys
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/gaussian_operator.py:12:from pathlib import Path
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/gaussian_operator.py:14:from monai.deploy.core import ConditionType, Fragment, Operator, OperatorSpec
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/__main__.py:1:from app import App
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/sobel_operator.py:12:from pathlib import Path
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/sobel_operator.py:14:from monai.deploy.core import Fragment, Operator, OperatorSpec
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/median_operator.py:12:from monai.deploy.core import Fragment, Operator, OperatorSpec
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py:12:import logging
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py:13:from pathlib import Path
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py:15:from gaussian_operator import GaussianOperator
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py:16:from median_operator import MedianOperator
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py:17:from sobel_operator import SobelOperator
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py:19:from monai.deploy.conditions import CountCondition
+upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.py:20:from monai.deploy.core import AppContext, Application
+upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py:12:import logging
+upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py:13:import os
+upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py:14:from pathlib import Path
+upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py:15:from typing import Optional
+upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py:17:import torch
+upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py:19:from monai.deploy.conditions import CountCondition
+upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py:20:from monai.deploy.core import AppContext, Application, ConditionType, Fragment, Image, Operator, OperatorSpec
+upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py:21:from monai.deploy.operators.dicom_text_sr_writer_operator import DICOMTextSRWriterOperator, EquipmentInfo, ModelInfo
+upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py:22:from monai.transforms import Compose, EnsureChannelFirst, EnsureType, ScaleIntensity
++ .venv/bin/python -m pip --isolated --cache-dir /home/nicole819021/projects/monai-deploy-labs/.cache/pip install --dry-run --report evidence/environment/pip-plan.json --index-url https://pypi.org/simple --extra-index-url https://download.pytorch.org/whl/cu128 -c evidence/environment/install-constraints.txt -r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt monai-deploy-app-sdk holoscan-cu12 holoscan-cli monai torch matplotlib
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cu128
+Collecting monai-deploy-app-sdk
+  Downloading monai_deploy_app_sdk-3.5.0-py3-none-any.whl.metadata (8.2 kB)
+Collecting holoscan-cu12
+  Downloading holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl.metadata (6.8 kB)
+Collecting holoscan-cli
+  Downloading holoscan_cli-3.10.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting monai
+  Downloading monai-1.5.1-py3-none-any.whl.metadata (13 kB)
+Collecting torch
+  Downloading torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (30 kB)
+Collecting matplotlib
+  Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+Collecting scikit-image (from -r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1))
+  Downloading scikit_image-0.26.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (15 kB)
+Requirement already satisfied: setuptools>=59.5.0 in ./.venv/lib/python3.12/site-packages (from -r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 2)) (84.2.1)
+Collecting Pillow>=8.4.0 (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 2))
+  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pydicom>=2.3.0 (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 3))
+  Downloading pydicom-3.0.2-py3-none-any.whl.metadata (9.4 kB)
+Collecting highdicom>=0.18.2 (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 4))
+  Downloading highdicom-0.29.1-py3-none-any.whl.metadata (6.1 kB)
+Collecting SimpleITK>=2.0.0 (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 5))
+  Downloading simpleitk-2.5.8-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (7.4 kB)
+Collecting numpy>=1.21.6 (from monai-deploy-app-sdk)
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting colorama>=0.4.1 (from monai-deploy-app-sdk)
+  Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Collecting tritonclient>=2.53.0 (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading tritonclient-2.75.0-py3-none-any.whl.metadata (3.1 kB)
+Collecting typeguard>=3.0.0 (from monai-deploy-app-sdk)
+  Downloading typeguard-4.7.0-py3-none-any.whl.metadata (3.8 kB)
+Requirement already satisfied: pip>22.0.2 in ./.venv/lib/python3.12/site-packages (from holoscan-cu12) (26.3)
+Collecting numpy>=1.21.6 (from monai-deploy-app-sdk)
+  Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting cloudpickle<4.0,>=3.0 (from holoscan-cu12)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-12-08T15:20:07+08:00
++ .venv/bin/python -c 'import pkg_resources'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pkg_resources'
++ rg -n 'import pkg_resources|setuptools' upstream/monai-deploy-app-sdk/monai/deploy/utils/importutil.py
+20:import pkg_resources
+Collecting cupy-cuda12x<14.0,>=12.2 (from holoscan-cu12)
+  Downloading cupy_cuda12x-13.6.0-cp312-cp312-manylinux2014_x86_64.whl.metadata (2.4 kB)
+Collecting wheel-axle-runtime<1.0 (from holoscan-cu12)
+  Downloading wheel_axle_runtime-0.0.13-py3-none-any.whl.metadata (10 kB)
+Collecting fastrlock>=0.5 (from cupy-cuda12x<14.0,>=12.2->holoscan-cu12)
+  Downloading fastrlock-0.8.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (9.8 kB)
+Collecting filelock (from wheel-axle-runtime<1.0->holoscan-cu12)
+  Downloading filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting Jinja2<4.0.0,>=3.1.6 (from holoscan-cli)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting packaging<26.0,>=25.0 (from holoscan-cli)
+  Downloading packaging-25.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting psutil<8.0,>=7.0.0 (from holoscan-cli)
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting python-on-whales>=0.77.0 (from holoscan-cli)
+  Downloading python_on_whales-0.81.0-py3-none-any.whl.metadata (18 kB)
+Collecting pyyaml<7.0,>=6.0 (from holoscan-cli)
+  Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting requests<3.0,>=2.32 (from holoscan-cli)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting MarkupSafe>=2.0 (from Jinja2<4.0.0,>=3.1.6->holoscan-cli)
+  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting charset_normalizer<4,>=2 (from requests<3.0,>=2.32->holoscan-cli)
+  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests<3.0,>=2.32->holoscan-cli)
+  Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests<3.0,>=2.32->holoscan-cli)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests<3.0,>=2.32->holoscan-cli)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting typing-extensions>=4.10.0 (from torch)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting sympy>=1.13.3 (from torch)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch)
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting fsspec (from torch)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.8.93 (from torch)
+  Downloading nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (88.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.0/88.0 MB 7.4 MB/s  0:00:11
+Collecting nvidia-cuda-runtime-cu12==12.8.90 (from torch)
+  Downloading nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (954 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 954.8/954.8 kB 12.3 MB/s  0:00:00
+Collecting nvidia-cuda-cupti-cu12==12.8.90 (from torch)
+  Downloading nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.2 MB)
+已檢查 PyPI setuptools 81.0.0 wheel，包含 pkg_resources/__init__.py。
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 8.0 MB/s  0:00:01
+Collecting nvidia-cudnn-cu12==9.10.2.21 (from torch)
+  Downloading nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl (706.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 706.8/706.8 MB 7.5 MB/s  0:01:34
+Collecting nvidia-cublas-cu12==12.8.4.1 (from torch)
+  Downloading nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl (594.3 MB)
++ .venv/bin/python -m pip --isolated --cache-dir /home/nicole819021/projects/monai-deploy-labs/.cache/pip install --dry-run --report evidence/environment/pip-setuptools-plan.json --index-url https://pypi.org/simple setuptools==81.0.0
+Collecting setuptools==81.0.0
+  Downloading setuptools-81.0.0-py3-none-any.whl.metadata (6.6 kB)
+Would install setuptools-81.0.0
++ repo=upstream/monai-deploy-app-sdk
++ torch_url=https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c
++ .venv/bin/python -m pip --isolated --cache-dir /home/nicole819021/projects/monai-deploy-labs/.cache/pip install --dry-run --report evidence/environment/pip-plan-pypi.json --index-url https://pypi.org/simple -c evidence/environment/install-constraints.txt -r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt monai-deploy-app-sdk holoscan-cu12 holoscan-cli monai 'torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c' matplotlib
+Collecting torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c
+  Downloading torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl (889.0 MB)
+預先下載官方 PyPI wheel https://files.pythonhosted.org/packages/5c/5b/4e4fff7bad39adf89f735f2bc87248c81db71205b62bcc0d5ca5b606b3c3/nvidia_nccl_cu12-2.27.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+預先下載官方 PyPI wheel https://files.pythonhosted.org/packages/c2/f5/e1854cb2f2bcd4280c44736c93550cc300ff4b8c95ebe370d0aa7d2b473d/nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+預先下載官方 PyPI wheel https://files.pythonhosted.org/packages/1f/13/ee4e00f30e676b66ae65b4f08cb5bcbb8392c03f54f2d5413ea99a5d1c80/nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 594.3/594.3 MB 2.2 MB/s  0:02:58
+Collecting nvidia-cufft-cu12==11.3.3.83 (from torch)
+  Downloading nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (193.1 MB)
+通過 PyPI SHA-256 驗證 nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+通過 PyPI SHA-256 驗證 nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+
+為避免重複下載，已中止同時使用兩個索引的第一輪 dry run（退出碼 130），由固定 PyTorch 官方 wheel URL 並使用 PyPI 解析其餘相依的第二輪接續。第一輪無套件安裝。
+通過 PyPI SHA-256 驗證 nvidia_nccl_cu12-2.27.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 889.0/889.0 MB ?  0:05:29
+Collecting monai-deploy-app-sdk
+  Using cached monai_deploy_app_sdk-3.5.0-py3-none-any.whl.metadata (8.2 kB)
+Collecting holoscan-cu12
+  Using cached holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl.metadata (6.8 kB)
+Collecting holoscan-cli
+  Using cached holoscan_cli-3.10.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting monai
+  Using cached monai-1.5.1-py3-none-any.whl.metadata (13 kB)
+Collecting matplotlib
+  Using cached matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+Collecting scikit-image (from -r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1))
+  Using cached scikit_image-0.26.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (15 kB)
+Collecting setuptools>=59.5.0 (from -r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 2))
+  Using cached setuptools-81.0.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting Pillow>=8.4.0 (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 2))
+  Using cached pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pydicom>=2.3.0 (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 3))
+  Using cached pydicom-3.0.2-py3-none-any.whl.metadata (9.4 kB)
+Collecting highdicom>=0.18.2 (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 4))
+  Using cached highdicom-0.29.1-py3-none-any.whl.metadata (6.1 kB)
+Collecting SimpleITK>=2.0.0 (from -r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 5))
+  Using cached simpleitk-2.5.8-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (7.4 kB)
+Collecting filelock (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Using cached filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+Collecting typing-extensions>=4.10.0 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting sympy>=1.13.3 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Using cached networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting jinja2 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Using cached fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.8.93 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-runtime-cu12==12.8.90 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-cupti-cu12==12.8.90 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cudnn-cu12==9.10.2.21 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cublas-cu12==12.8.4.1 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cufft-cu12==11.3.3.83 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-curand-cu12==10.3.9.90 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cusolver-cu12==11.7.3.90 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusparse-cu12==12.5.8.93 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusparselt-cu12==0.7.1 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl.metadata (7.0 kB)
+Collecting nvidia-nccl-cu12==2.27.3 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_nccl_cu12-2.27.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.0 kB)
+Collecting nvidia-nvtx-cu12==12.8.90 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvjitlink-cu12==12.8.93 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cufile-cu12==1.13.1.3 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting triton==3.4.0 (from torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading triton-3.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+Collecting numpy>=1.21.6 (from monai-deploy-app-sdk)
+  Using cached numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting colorama>=0.4.1 (from monai-deploy-app-sdk)
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting tritonclient>=2.53.0 (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Using cached tritonclient-2.75.0-py3-none-any.whl.metadata (3.1 kB)
+Collecting typeguard>=3.0.0 (from monai-deploy-app-sdk)
+  Using cached typeguard-4.7.0-py3-none-any.whl.metadata (3.8 kB)
+Requirement already satisfied: pip>22.0.2 in ./.venv/lib/python3.12/site-packages (from holoscan-cu12) (26.3)
+Collecting numpy>=1.21.6 (from monai-deploy-app-sdk)
+  Using cached numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting cloudpickle<4.0,>=3.0 (from holoscan-cu12)
+  Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting cupy-cuda12x<14.0,>=12.2 (from holoscan-cu12)
+  Using cached cupy_cuda12x-13.6.0-cp312-cp312-manylinux2014_x86_64.whl.metadata (2.4 kB)
+Collecting wheel-axle-runtime<1.0 (from holoscan-cu12)
+  Using cached wheel_axle_runtime-0.0.13-py3-none-any.whl.metadata (10 kB)
+Collecting fastrlock>=0.5 (from cupy-cuda12x<14.0,>=12.2->holoscan-cu12)
+  Using cached fastrlock-0.8.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (9.8 kB)
+Collecting packaging<26.0,>=25.0 (from holoscan-cli)
+  Using cached packaging-25.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting psutil<8.0,>=7.0.0 (from holoscan-cli)
+  Using cached psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting python-on-whales>=0.77.0 (from holoscan-cli)
+  Using cached python_on_whales-0.81.0-py3-none-any.whl.metadata (18 kB)
+Collecting pyyaml<7.0,>=6.0 (from holoscan-cli)
+  Using cached pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting requests<3.0,>=2.32 (from holoscan-cli)
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Using cached markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting charset_normalizer<4,>=2 (from requests<3.0,>=2.32->holoscan-cli)
+  Using cached charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests<3.0,>=2.32->holoscan-cli)
+  Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests<3.0,>=2.32->holoscan-cli)
+  Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests<3.0,>=2.32->holoscan-cli)
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting contourpy>=1.0.1 (from matplotlib)
+  Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib)
+  Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib)
+  Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pyparsing>=3 (from matplotlib)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting scipy>=1.11.4 (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1))
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting imageio!=2.35.0,>=2.33 (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1))
+  Downloading imageio-2.38.2-py3-none-any.whl.metadata (9.7 kB)
+Collecting tifffile>=2022.8.12 (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1))
+  Downloading tifffile-2026.11.26-py3-none-any.whl.metadata (32 kB)
+Collecting lazy-loader>=0.4 (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1))
+  Downloading lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+Collecting pyjpegls>=1.0.0 (from highdicom>=0.18.2->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 4))
+  Downloading pyjpegls-1.5.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.5 kB)
+Collecting contourpy>=1.0.1 (from matplotlib)
+  Downloading contourpy-1.3.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting pyjpegls>=1.0.0 (from highdicom>=0.18.2->-r upstream/monai-deploy-app-sdk/examples/apps/mednist_classifier_monaideploy/requirements.txt (line 4))
+  Downloading pyjpegls-1.5.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.5 kB)
+INFO: pip is looking at multiple versions of pyjpegls to determine which version is compatible with other requirements. This could take a while.
+  Downloading pyjpegls-1.4.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.5 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting pydantic!=2.0.*,<3,>=2 (from python-on-whales>=0.77.0->holoscan-cli)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting annotated-types>=0.6.0 (from pydantic!=2.0.*,<3,>=2->python-on-whales>=0.77.0->holoscan-cli)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic!=2.0.*,<3,>=2->python-on-whales>=0.77.0->holoscan-cli)
+  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic!=2.0.*,<3,>=2->python-on-whales>=0.77.0->holoscan-cli)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting scipy>=1.11.4 (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1))
+  Downloading scipy-1.18.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+INFO: pip is looking at multiple versions of scipy to determine which version is compatible with other requirements. This could take a while.
+  Downloading scipy-1.17.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch @ https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=4354fc05bb79b208d6995a04ca1ceef6a9547b1c4334435574353d381c55087c)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting tifffile>=2022.8.12 (from scikit-image->-r upstream/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt (line 1))
+  Downloading tifffile-2026.11.16-py3-none-any.whl.metadata (33 kB)
+INFO: pip is looking at multiple versions of tifffile to determine which version is compatible with other requirements. This could take a while.
+  Downloading tifffile-2026.11.12-py3-none-any.whl.metadata (33 kB)
+  Downloading tifffile-2026.11.8-py3-none-any.whl.metadata (35 kB)
+  Downloading tifffile-2026.10.15-py3-none-any.whl.metadata (34 kB)
+  Downloading tifffile-2026.9.20-py3-none-any.whl.metadata (34 kB)
+  Downloading tifffile-2026.9.15-py3-none-any.whl.metadata (33 kB)
+  Downloading tifffile-2026.9.9-py3-none-any.whl.metadata (33 kB)
+INFO: pip is still looking at multiple versions of tifffile to determine which version is compatible with other requirements. This could take a while.
+  Downloading tifffile-2026.8.23-py3-none-any.whl.metadata (34 kB)
+  Downloading tifffile-2026.8.16-py3-none-any.whl.metadata (34 kB)
+  Downloading tifffile-2026.7.31-py3-none-any.whl.metadata (33 kB)
+  Downloading tifffile-2026.7.14-py3-none-any.whl.metadata (33 kB)
+  Downloading tifffile-2026.6.1-py3-none-any.whl.metadata (33 kB)
+INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+  Downloading tifffile-2026.5.15-py3-none-any.whl.metadata (32 kB)
+  Downloading tifffile-2026.5.2-py3-none-any.whl.metadata (32 kB)
+  Downloading tifffile-2026.4.11-py3-none-any.whl.metadata (31 kB)
+  Downloading tifffile-2026.3.3-py3-none-any.whl.metadata (31 kB)
+Collecting ml-dtypes<=0.5.4 (from tritonclient>=2.53.0->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading ml_dtypes-0.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (8.9 kB)
+Collecting python-rapidjson>=0.9.1 (from tritonclient>=2.53.0->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading python_rapidjson-1.26-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (27 kB)
+Collecting aiohttp<4.0.0,>=3.8.1 (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting cuda-python (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading cuda_python-13.5.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting geventhttpclient>=2.3.3 (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading geventhttpclient-2.6.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (12 kB)
+Collecting greenlet<3.4.0 (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading greenlet-3.3.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.7 kB)
+Collecting grpcio>=1.81.1 (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading grpcio-1.86.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+Collecting perf-analyzer (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading perf_analyzer-2.61.0-py3-none-manylinux_2_39_x86_64.whl.metadata (6.4 kB)
+Collecting protobuf<7.0,>=6.30.0 (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting attrs>=17.3.0 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+Collecting gevent>=25.9 (from geventhttpclient>=2.3.3->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading gevent-26.9.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (14 kB)
+Collecting brotli (from geventhttpclient>=2.3.3->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading brotli-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.1 kB)
+Collecting zope.event (from gevent>=25.9->geventhttpclient>=2.3.3->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading zope_event-6.2-py3-none-any.whl.metadata (5.4 kB)
+Collecting zope.interface (from gevent>=25.9->geventhttpclient>=2.3.3->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading zope_interface-8.7-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl.metadata (48 kB)
+Collecting cuda-bindings~=13.5.1 (from cuda-python->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+Collecting cuda-core~=1.3.0 (from cuda-python->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading cuda_core-1.3.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cuda-pathfinder~=1.1 (from cuda-python->tritonclient[all]>=2.53.0->monai-deploy-app-sdk)
+  Downloading cuda_pathfinder-1.9.1-py3-none-any.whl.metadata (1.9 kB)
+Would install ImageIO-2.38.2 Jinja2-3.1.6 MarkupSafe-3.0.4 PyYAML-6.0.4 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-types-0.8.0 attrs-26.1.0 brotli-1.2.1 certifi-2026.11.20 charset-normalizer-3.5.3 cloudpickle-3.1.3 colorama-0.4.6 contourpy-1.3.3 cuda-bindings-13.5.1 cuda-core-1.3.1 cuda-pathfinder-1.9.1 cuda-python-13.5.1 cupy-cuda12x-13.6.0 cycler-0.12.1 fastrlock-0.8.4 filelock-4.3.3 fonttools-4.69.1 frozenlist-1.8.0 fsspec-2026.9.0 gevent-26.9.0 geventhttpclient-2.6.2 greenlet-3.3.2 grpcio-1.86.0 highdicom-0.29.1 holoscan-cli-3.10.0 holoscan-cu12-3.10.0 idna-3.21 kiwisolver-1.5.1 lazy-loader-0.6 matplotlib-3.11.2 ml_dtypes-0.5.4 monai-1.5.1 monai-deploy-app-sdk-3.5.0 mpmath-1.3.0 multidict-7.2.1 networkx-3.7 numpy-1.26.4 nvidia-cublas-cu12-12.8.4.1 nvidia-cuda-cupti-cu12-12.8.90 nvidia-cuda-nvrtc-cu12-12.8.93 nvidia-cuda-runtime-cu12-12.8.90 nvidia-cudnn-cu12-9.10.2.21 nvidia-cufft-cu12-11.3.3.83 nvidia-cufile-cu12-1.13.1.3 nvidia-curand-cu12-10.3.9.90 nvidia-cusolver-cu12-11.7.3.90 nvidia-cusparse-cu12-12.5.8.93 nvidia-cusparselt-cu12-0.7.1 nvidia-nccl-cu12-2.27.3 nvidia-nvjitlink-cu12-12.8.93 nvidia-nvtx-cu12-12.8.90 packaging-25.0 perf-analyzer-2.61.0 pillow-13.0.0 propcache-0.5.4 protobuf-6.33.6 psutil-7.2.2 pydantic-2.14.4 pydantic_core-2.50.5 pydicom-3.0.2 pyjpegls-1.4.0 pyparsing-3.3.3 python-dateutil-4.0.0 python-on-whales-0.81.0 python-rapidjson-1.26 requests-2.34.2 scikit-image-0.26.0 scipy-1.17.1 setuptools-81.0.0 simpleitk-2.5.8 sympy-1.14.0 tifffile-2026.3.3 torch-2.8.0+cu128 triton-3.4.0 tritonclient-2.75.0 typeguard-4.7.0 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 wheel-axle-runtime-0.0.13 yarl-1.25.1 zope.event-6.2 zope.interface-8.7
++ .venv/bin/python /tmp/monai-labs-install-plan.py pip-plan-pypi.json
+torch==2.8.0+cu128 https://download-r2.pytorch.org/whl/cu128/torch-2.8.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl
+  Requires-Dist: ['filelock', 'typing-extensions>=4.10.0', 'setuptools; python_version >= "3.12"', 'sympy>=1.13.3', 'networkx', 'jinja2', 'fsspec', 'nvidia-cuda-nvrtc-cu12==12.8.93; platform_system == "Linux" and platform_machine == "x86_64"', 'nvidia-cuda-runtime-cu12==12.8.90; platform_system == "Linux" and platform_machine == "x86_64"', 'nvidia-cuda-cupti-cu12==12.8.90; platform_system == "Linux" and platform_machine == "x86_64"', 'nvidia-cudnn-cu12==9.10.2.21; platform_system == "Linux" and platform_machine == "x86_64"', 'nvidia-cublas-cu12==12.8.4.1; platform_system == "Linux" and platform_machine == "x86_64"', 'nvidia-cufft-cu12==11.3.3.83; platform_system == "Linux" and platform_machine == "x86_64"', 'nvidia-curand-cu12==10.3.9.90; platform_system == "Linux" and platform_machine == "x86_64"', 'nvidia-cusolver-cu12==11.7.3.90; platform_system == "Linux" and platform_machine == "x86_64"', 'nvidia-cusparse-cu12==12.5.8.93; platform_system == "Linux" and platform_machine == "x86_64"', 'nvidia-cusparselt-cu12==0.7.1; platform_system == "Linux" and platform_machine == "x86_64"', 'nvidia-nccl-cu12==2.27.3; platform_system == "Linux" and platform_machine == "x86_64"', 'nvidia-nvtx-cu12==12.8.90; platform_system == "Linux" and platform_machine == "x86_64"', 'nvidia-nvjitlink-cu12==12.8.93; platform_system == "Linux" and platform_machine == "x86_64"', 'nvidia-cufile-cu12==1.13.1.3; platform_system == "Linux" and platform_machine == "x86_64"', 'triton==3.4.0; platform_system == "Linux" and platform_machine == "x86_64"', 'optree>=0.13.0; extra == "optree"', 'opt-einsum>=3.3; extra == "opt-einsum"', 'pyyaml; extra == "pyyaml"']
+  沿用 SHA-256 已驗證的本機 wheel
+nvidia-cublas-cu12==12.8.4.1 https://files.pythonhosted.org/packages/dc/61/e24b560ab2e2eaeb3c839129175fb330dfcfc29e5203196e5541a4c44682/nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl
+  沿用 SHA-256 已驗證的本機 wheel
+nvidia-cuda-cupti-cu12==12.8.90 https://files.pythonhosted.org/packages/f8/02/2adcaa145158bf1a8295d83591d22e4103dbfd821bcaf6f3f53151ca4ffa/nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  沿用 SHA-256 已驗證的本機 wheel
+nvidia-cuda-nvrtc-cu12==12.8.93 https://files.pythonhosted.org/packages/05/6b/32f747947df2da6994e999492ab306a903659555dddc0fbdeb9d71f75e52/nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl
+  沿用 SHA-256 已驗證的本機 wheel
+nvidia-cuda-runtime-cu12==12.8.90 https://files.pythonhosted.org/packages/0d/9b/a997b638fcd068ad6e4d53b8551a7d30fe8b404d6f1804abf1df69838932/nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  沿用 SHA-256 已驗證的本機 wheel
+nvidia-cudnn-cu12==9.10.2.21 https://files.pythonhosted.org/packages/ba/51/e123d997aa098c61d029f76663dedbfb9bc8dcf8c60cbd6adbe42f76d049/nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl
+  沿用 SHA-256 已驗證的本機 wheel
+nvidia-cufft-cu12==11.3.3.83 https://files.pythonhosted.org/packages/1f/13/ee4e00f30e676b66ae65b4f08cb5bcbb8392c03f54f2d5413ea99a5d1c80/nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  沿用 SHA-256 已驗證的本機 wheel
+nvidia-cufile-cu12==1.13.1.3 https://files.pythonhosted.org/packages/bb/fe/1bcba1dfbfb8d01be8d93f07bfc502c93fa23afa6fd5ab3fc7c1df71038a/nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+nvidia-curand-cu12==10.3.9.90 https://files.pythonhosted.org/packages/fb/aa/6584b56dc84ebe9cf93226a5cde4d99080c8e90ab40f0c27bda7a0f29aa1/nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl
+nvidia-cusolver-cu12==11.7.3.90 https://files.pythonhosted.org/packages/85/48/9a13d2975803e8cf2777d5ed57b87a0b6ca2cc795f9a4f59796a910bfb80/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl
+nvidia-cusparse-cu12==12.5.8.93 https://files.pythonhosted.org/packages/c2/f5/e1854cb2f2bcd4280c44736c93550cc300ff4b8c95ebe370d0aa7d2b473d/nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  沿用 SHA-256 已驗證的本機 wheel
+nvidia-cusparselt-cu12==0.7.1 https://files.pythonhosted.org/packages/56/79/12978b96bd44274fe38b5dde5cfb660b1d114f70a65ef962bcbbed99b549/nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl
+nvidia-nccl-cu12==2.27.3 https://files.pythonhosted.org/packages/5c/5b/4e4fff7bad39adf89f735f2bc87248c81db71205b62bcc0d5ca5b606b3c3/nvidia_nccl_cu12-2.27.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+  沿用 SHA-256 已驗證的本機 wheel
+nvidia-nvjitlink-cu12==12.8.93 https://files.pythonhosted.org/packages/f6/74/86a07f1d0f42998ca31312f998bd3b9a7eff7f52378f4f270c8679c77fb9/nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl
+nvidia-nvtx-cu12==12.8.90 https://files.pythonhosted.org/packages/a2/eb/86626c1bbc2edb86323022371c39aa48df6fd8b0a1647bc274577f72e90b/nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+triton==3.4.0 https://files.pythonhosted.org/packages/d0/66/b1eb52839f563623d185f0927eb3530ee4d5ffe9d377cdaf5346b306689e/triton-3.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+monai-deploy-app-sdk==3.5.0 https://files.pythonhosted.org/packages/b6/ba/47a89837e5b1894003aa5308e5e9a53b590396bf6d2c4a64b51898122d0b/monai_deploy_app_sdk-3.5.0-py3-none-any.whl
+  Requires-Dist: ['numpy>=1.21.6', 'holoscan-cu12', 'holoscan-cli', 'colorama>=0.4.1', 'tritonclient[all]>=2.53.0', 'typeguard>=3.0.0', 'cucim~=21.06; extra == "all"', 'cucim~=21.06; extra == "cucim"']
+holoscan-cu12==3.10.0 https://files.pythonhosted.org/packages/0a/3e/97a08e37c9efefefb1e7b48f8da707efc69d21ee94914fa249c422a1b383/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl
+  Requires-Dist: ['pip >22.0.2', 'numpy <2.0,>=1.0.4', 'cloudpickle <4.0,>=3.0', 'pillow >=11.2', 'cupy-cuda12x <14.0,>=12.2', 'wheel-axle-runtime <1.0']
+cloudpickle==3.1.3 https://files.pythonhosted.org/packages/a4/42/3b121b42b114919ffc6195a81c1c7065a465f62f46477fbdb87a07699e51/cloudpickle-3.1.3-py3-none-any.whl
+cupy-cuda12x==13.6.0 https://files.pythonhosted.org/packages/e0/95/d7e1295141e7d530674a3cc567e13ed0eb6b81524cb122d797ed996b5bea/cupy_cuda12x-13.6.0-cp312-cp312-manylinux2014_x86_64.whl
+numpy==1.26.4 https://files.pythonhosted.org/packages/0f/50/de23fde84e45f5c4fda2488c759b69990fd4512387a8632860f3ac9cd225/numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+wheel-axle-runtime==0.0.13 https://files.pythonhosted.org/packages/5a/b2/3d41ce3639f952b50e4da22269ec663f1524c69a16fc7b6ca0549f4d3168/wheel_axle_runtime-0.0.13-py3-none-any.whl
+holoscan-cli==3.10.0 https://files.pythonhosted.org/packages/42/e3/e34f39fffcbdc04967978cfc5c3f1a4c59c356751af551a64cfa23acbff6/holoscan_cli-3.10.0-py3-none-any.whl
+  Requires-Dist: ['Jinja2 (>=3.1.6,<4.0.0)', 'packaging (>=25.0,<26.0)', 'pip (>25.1.0)', 'psutil (>=7.0.0,<8.0)', 'python-on-whales (>=0.77.0)', 'pyyaml (>=6.0,<7.0)', 'requests (>=2.32,<3.0)']
+Jinja2==3.1.6 https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl
+packaging==25.0 https://files.pythonhosted.org/packages/20/12/38679034af332785aac8774540895e234f4d07f7545804097de4b666afd8/packaging-25.0-py3-none-any.whl
+psutil==7.2.2 https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl
+PyYAML==6.0.4 https://files.pythonhosted.org/packages/94/80/1d27f7084b983b7cfd1fb35e65a38276d9eddfdcdabc0922bb26cf9521bc/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+requests==2.34.2 https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl
+charset-normalizer==3.5.3 https://files.pythonhosted.org/packages/67/92/6db11254f4009dd980e17473a0ee4a4b54945df4d8346af4bef8999ab85a/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+idna==3.21 https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl
+urllib3==2.8.0 https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl
+monai==1.5.1 https://files.pythonhosted.org/packages/83/3b/ee8c03de875507d8d56c86b5ede71514812d657a4a600844d3fa73478098/monai-1.5.1-py3-none-any.whl
+  Requires-Dist: ['numpy<3.0,>=1.24', 'torch>=2.4.1', 'clearml>=1.10.0rc0; extra == "all"', 'einops; extra == "all"', 'fire; extra == "all"', 'gdown>=4.7.3; extra == "all"', 'h5py; extra == "all"', 'huggingface-hub; extra == "all"', 'itk>=5.2; extra == "all"', 'jsonschema; extra == "all"', 'lmdb; extra == "all"', 'lpips==0.1.4; extra == "all"', 'matplotlib>=3.6.3; extra == "all"', 'mlflow>=2.12.2; extra == "all"', 'nibabel; extra == "all"', 'ninja; extra == "all"', 'nvidia-ml-py; extra == "all"', 'onnx>=1.13.0; extra == "all"', 'openslide-bin; extra == "all"', 'openslide-python; extra == "all"', 'optuna; extra == "all"', 'pandas; extra == "all"', 'pillow; extra == "all"', 'psutil; extra == "all"', 'pyamg<5.3.0,>=5.0.0; extra == "all"', 'pydicom; extra == "all"', 'pynrrd; extra == "all"', 'pytorch-ignite==0.4.11; extra == "all"', 'pyyaml; extra == "all"', 'scikit-image>=0.14.2; extra == "all"', 'tensorboard; extra == "all"', 'tensorboardX; extra == "all"', 'torchio; extra == "all"', 'torchvision; extra == "all"', 'tqdm>=4.47.0; extra == "all"', 'zarr; extra == "all"', 'nni; (platform_system == "Linux" and "arm" not in platform_machine and "aarch" not in platform_machine) and extra == "all"', 'cucim-cu12; (platform_system == "Linux" and python_version >= "3.9" and python_version <= "3.10") and extra == "all"', 'imagecodecs; (platform_system == "Linux" or platform_system == "Darwin") and extra == "all"', 'tifffile; (platform_system == "Linux" or platform_system == "Darwin") and extra == "all"', 'onnxruntime; python_version <= "3.10" and extra == "all"', 'transformers<4.41.0,>=4.36.0; python_version <= "3.10" and extra == "all"', 'scipy>=1.12.0; python_version >= "3.9" and extra == "all"', 'clearml; extra == "clearml"', 'cucim-cu12; (platform_system == "Linux" and python_version >= "3.9" and python_version <= "3.10") and extra == "cucim"', 'einops; extra == "einops"', 'fire; extra == "fire"', 'gdown>=4.7.3; extra == "gdown"', 'h5py; extra == "h5py"', 'huggingface-hub; extra == "huggingface-hub"', 'pytorch-ignite==0.4.11; extra == "ignite"', 'imagecodecs; (platform_system == "Linux" or platform_system == "Darwin") and extra == "imagecodecs"', 'itk>=5.2; extra == "itk"', 'jsonschema; extra == "jsonschema"', 'lmdb; extra == "lmdb"', 'lpips==0.1.4; extra == "lpips"', 'matplotlib>=3.6.3; extra == "matplotlib"', 'mlflow>=2.12.2; extra == "mlflow"', 'nibabel; extra == "nibabel"', 'ninja; extra == "ninja"', 'nni; (platform_system == "Linux" and "arm" not in platform_machine and "aarch" not in platform_machine) and extra == "nni"', 'onnx>=1.13.0; extra == "onnx"', 'onnxruntime; python_version <= "3.10" and extra == "onnx"', 'openslide-bin; extra == "openslide"', 'openslide-python; extra == "openslide"', 'optuna; extra == "optuna"', 'packaging; extra == "packaging"', 'pandas; extra == "pandas"', 'pillow!=8.3.0; extra == "pillow"', 'polygraphy; extra == "polygraphy"', 'psutil; extra == "psutil"', 'pyamg<5.3.0,>=5.0.0; extra == "pyamg"', 'pydicom; extra == "pydicom"', 'pynrrd; extra == "pynrrd"', 'nvidia-ml-py; extra == "pynvml"', 'pyyaml; extra == "pyyaml"', 'scipy>=1.12.0; python_version >= "3.9" and extra == "scipy"', 'scikit-image>=0.14.2; extra == "skimage"', 'tensorboard; extra == "tensorboard"', 'tensorboardX; extra == "tensorboardx"', 'tifffile; (platform_system == "Linux" or platform_system == "Darwin") and extra == "tifffile"', 'torchio; extra == "torchio"', 'torchvision; extra == "torchvision"', 'tqdm>=4.47.0; extra == "tqdm"', 'transformers<4.41.0,>=4.36.0; python_version <= "3.10" and extra == "transformers"', 'zarr; extra == "zarr"']
+matplotlib==3.11.2 https://files.pythonhosted.org/packages/b8/90/2b3fd67ee273163faeda6d514be70b5596eaa0fd77b60ffc294ad0b34f5f/matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+scikit-image==0.26.0 https://files.pythonhosted.org/packages/f4/a2/70401a107d6d7466d64b466927e6b96fcefa99d57494b972608e2f8be50f/scikit_image-0.26.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+setuptools==81.0.0 https://files.pythonhosted.org/packages/e1/e3/c164c88b2e5ce7b24d667b9bd83589cf4f3520d97cad01534cd3c4f55fdb/setuptools-81.0.0-py3-none-any.whl
+  Requires-Dist: ['pytest!=8.1.*,>=6; extra == "test"', 'virtualenv>=13.0.0; extra == "test"', 'wheel>=0.44.0; extra == "test"', 'pip>=19.1; extra == "test"', 'packaging>=24.2; extra == "test"', 'jaraco.envs>=2.2; extra == "test"', 'pytest-xdist>=3; extra == "test"', 'jaraco.path>=3.7.2; extra == "test"', 'build[virtualenv]>=1.0.3; extra == "test"', 'filelock>=3.4.0; extra == "test"', 'ini2toml[lite]>=0.14; extra == "test"', 'tomli-w>=1.0.0; extra == "test"', 'pytest-timeout; extra == "test"', 'pytest-perf; sys_platform != "cygwin" and extra == "test"', 'jaraco.develop>=7.21; (python_version >= "3.9" and sys_platform != "cygwin") and extra == "test"', 'pytest-home>=0.5; extra == "test"', 'pytest-subprocess; extra == "test"', 'pyproject-hooks!=1.1; extra == "test"', 'jaraco.test>=5.5; extra == "test"', 'sphinx>=3.5; extra == "doc"', 'jaraco.packaging>=9.3; extra == "doc"', 'rst.linker>=1.9; extra == "doc"', 'furo; extra == "doc"', 'sphinx-lint; extra == "doc"', 'jaraco.tidelift>=1.4; extra == "doc"', 'pygments-github-lexers==0.0.5; extra == "doc"', 'sphinx-favicon; extra == "doc"', 'sphinx-inline-tabs; extra == "doc"', 'sphinx-reredirects; extra == "doc"', 'sphinxcontrib-towncrier; extra == "doc"', 'sphinx-notfound-page<2,>=1; extra == "doc"', 'pyproject-hooks!=1.1; extra == "doc"', 'towncrier<24.7; extra == "doc"', 'packaging>=24.2; extra == "core"', 'more_itertools>=8.8; extra == "core"', 'jaraco.text>=3.7; extra == "core"', 'importlib_metadata>=6; python_version < "3.10" and extra == "core"', 'tomli>=2.0.1; python_version < "3.11" and extra == "core"', 'wheel>=0.43.0; extra == "core"', 'platformdirs>=4.2.2; extra == "core"', 'jaraco.functools>=4; extra == "core"', 'more_itertools; extra == "core"', 'pytest-checkdocs>=2.4; extra == "check"', 'pytest-ruff>=0.2.1; sys_platform != "cygwin" and extra == "check"', 'ruff>=0.13.0; sys_platform != "cygwin" and extra == "check"', 'pytest-cov; extra == "cover"', 'pytest-enabler>=2.2; extra == "enabler"', 'pytest-mypy; extra == "type"', 'mypy==1.18.*; extra == "type"', 'importlib_metadata>=7.0.2; python_version < "3.10" and extra == "type"', 'jaraco.develop>=7.21; sys_platform != "cygwin" and extra == "type"']
+pillow==13.0.0 https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+pydicom==3.0.2 https://files.pythonhosted.org/packages/46/e0/60466c6d712dad2cf807df315e39863e91609ffd1064ecb835994460bbda/pydicom-3.0.2-py3-none-any.whl
+highdicom==0.29.1 https://files.pythonhosted.org/packages/21/4c/9b9f09294af04c4528e5079f0681d490c8ac9bed3414b659e6e550ac9460/highdicom-0.29.1-py3-none-any.whl
+simpleitk==2.5.8 https://files.pythonhosted.org/packages/b8/be/66bb6a0119e86327e784fec32f586996760342d8cc53c3e5d143a8c34325/simpleitk-2.5.8-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+certifi==2026.11.20 https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl
+colorama==0.4.6 https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl
+contourpy==1.3.3 https://files.pythonhosted.org/packages/cc/8f/ec6289987824b29529d0dfda0d74a07cec60e54b9c92f3c9da4c0ac732de/contourpy-1.3.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+cycler==0.12.1 https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl
+fastrlock==0.8.4 https://files.pythonhosted.org/packages/80/32/c4b8cc145dfe4ad9bc6cc433197d6da78e06e5b0825fd19516698418d820/fastrlock-0.8.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+fonttools==4.69.1 https://files.pythonhosted.org/packages/ba/5e/f81d7eb69048a5216b28b32f24c85f4ec6d3502cef7e2ebcb968b6a8e1fb/fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+ImageIO==2.38.2 https://files.pythonhosted.org/packages/30/34/7fb055831d4dd5aa9994cc296b61e341f4cd5221c8119b15b0617c721c61/imageio-2.38.2-py3-none-any.whl
+kiwisolver==1.5.1 https://files.pythonhosted.org/packages/fc/f4/dadfec469313c7f428efa7e84b4aba9732f813c13ea7131a24b7b008ef57/kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+lazy-loader==0.6 https://files.pythonhosted.org/packages/23/93/4e45e37f26c820216704b36b8e67cc55c490a7abd287a78a26a2c0e21386/lazy_loader-0.6-py3-none-any.whl
+MarkupSafe==3.0.4 https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+networkx==3.7 https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl
+pyjpegls==1.4.0 https://files.pythonhosted.org/packages/de/6a/fb77db54cb32a5adcbed0176e20c4d6d970a29b28fc386d918c35ecfd3c8/pyjpegls-1.4.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+pyparsing==3.3.3 https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl
+python-dateutil==4.0.0 https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl
+python-on-whales==0.81.0 https://files.pythonhosted.org/packages/a9/cb/5049e041a1d0e6f6cb6ac8737a8215fb4e67cb147f140ef31e67361dc61a/python_on_whales-0.81.0-py3-none-any.whl
+pydantic==2.14.4 https://files.pythonhosted.org/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl
+pydantic_core==2.50.5 https://files.pythonhosted.org/packages/be/5b/897bf2e3cc5f65dc01507d90323c13cab659c0432cc3c70b353e5be40f2f/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+annotated-types==0.8.0 https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl
+scipy==1.17.1 https://files.pythonhosted.org/packages/01/8e/1e35281b8ab6d5d72ebe9911edcdffa3f36b04ed9d51dec6dd140396e220/scipy-1.17.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+sympy==1.14.0 https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl
+mpmath==1.3.0 https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl
+tifffile==2026.3.3 https://files.pythonhosted.org/packages/1a/e4/e804505f87627cd8cdae9c010c47c4485fd8c1ce31a7dd0ab7fcc4707377/tifffile-2026.3.3-py3-none-any.whl
+tritonclient==2.75.0 https://files.pythonhosted.org/packages/51/9a/ed772828209b80f4bf72db2767b5502d912e9bd5e7cd776f8b65491877f4/tritonclient-2.75.0-py3-none-any.whl
+ml_dtypes==0.5.4 https://files.pythonhosted.org/packages/3a/cb/28ce52eb94390dda42599c98ea0204d74799e4d8047a0eb559b6fd648056/ml_dtypes-0.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+python-rapidjson==1.26 https://files.pythonhosted.org/packages/5f/68/a847224f2a1e52c373e4ae5aaf7dad77965ef86c0769e8ebf6c9b25ae6a4/python_rapidjson-1.26-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+aiohttp==3.14.5 https://files.pythonhosted.org/packages/da/e4/aa172eb534b7f02f1f8ff1c3213347eaf3cf218db91a727c6863c22f1035/aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+greenlet==3.3.2 https://files.pythonhosted.org/packages/50/1f/5155f55bd71cabd03765a4aac9ac446be129895271f73872c36ebd4b04b6/greenlet-3.3.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+multidict==7.2.1 https://files.pythonhosted.org/packages/43/50/6bd8600b4843f0a9d939e0cc0f4160f4c727bd6c69e4f7e294a1caa93db8/multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+protobuf==6.33.6 https://files.pythonhosted.org/packages/16/92/d1e32e3e0d894fe00b15ce28ad4944ab692713f2e7f0a99787405e43533a/protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl
+yarl==1.25.1 https://files.pythonhosted.org/packages/bc/7b/ca212cbe170ac8b96e45317ecbcf9c3c3ecf0cdec98d5b088a9c4088929b/yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+aiohappyeyeballs==2.7.1 https://files.pythonhosted.org/packages/71/43/1947f06babed6b3f1d7f38b0c767f52df66bfb2bc10b468c4a7de9eceff2/aiohappyeyeballs-2.7.1-py3-none-any.whl
+aiosignal==1.4.0 https://files.pythonhosted.org/packages/fb/76/641ae371508676492379f16e2fa48f4e2c11741bd63c48be4b12a6b09cba/aiosignal-1.4.0-py3-none-any.whl
+attrs==26.1.0 https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl
+frozenlist==1.8.0 https://files.pythonhosted.org/packages/6a/bd/d91c5e39f490a49df14320f4e8c80161cfcce09f1e2cde1edd16a551abb3/frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+geventhttpclient==2.6.2 https://files.pythonhosted.org/packages/73/2b/6a437e338cce5c3331da4eeacc01f6a150b0df3c407d5cc6c72834b54b8e/geventhttpclient-2.6.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl
+gevent==26.9.0 https://files.pythonhosted.org/packages/05/89/c07717de442a898229a5e8ec6fbaf878e4d328868362c905fe14c5a72521/gevent-26.9.0-cp312-cp312-manylinux_2_28_x86_64.whl
+grpcio==1.86.0 https://files.pythonhosted.org/packages/6b/c1/042dcf2faeaf9f70b1e0b6a5aaf98e91b3da3399791bec09ddfff3567036/grpcio-1.86.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+typing_extensions==4.16.0 https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl
+propcache==0.5.4 https://files.pythonhosted.org/packages/85/9f/83a07b6ec0e043c050cfdd35fb0cf1b7897b91d554d6eea293740309afe7/propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+typeguard==4.7.0 https://files.pythonhosted.org/packages/d3/1e/c766744774d5cdf7733f183b52941ca80e201e9f523900aceb00d832bdb1/typeguard-4.7.0-py3-none-any.whl
+typing-inspection==0.4.5 https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl
+brotli==1.2.1 https://files.pythonhosted.org/packages/b6/cc/b0b5b6b1ff4544bec3a702d5ad2e0badf22db296d16277a6ee59dabaffdc/brotli-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+cuda-python==13.5.1 https://files.pythonhosted.org/packages/6d/95/ccafaacb611941b32e0d8fbf28fae2ad3802b19f947c9548a13cc313b5a0/cuda_python-13.5.1-py3-none-any.whl
+cuda-bindings==13.5.1 https://files.pythonhosted.org/packages/84/66/e9c8ab43f7ebeeb0dadf575f76d3a277b7b52157c88c0e1e74a0d9a61611/cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+cuda-core==1.3.1 https://files.pythonhosted.org/packages/85/b3/e6fd847fd26ca09e8c655a2328bca6ae70c3e2c28a6e43a42872ecf1bfa2/cuda_core-1.3.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+cuda-pathfinder==1.9.1 https://files.pythonhosted.org/packages/62/8e/e6101ff068e7e78b362879ffc0c7cbfe68c9742943c9b034f009fe19f88f/cuda_pathfinder-1.9.1-py3-none-any.whl
+filelock==4.3.3 https://files.pythonhosted.org/packages/89/27/26e0ff3ad56081f0b33527ca308ff7ca75bbb6783013f63ba4f1f6cfa894/filelock-4.3.3-py3-none-any.whl
+fsspec==2026.9.0 https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl
+perf-analyzer==2.61.0 https://files.pythonhosted.org/packages/7f/17/a4c74942d3b23aa396076682cd62cfb42b32a37977f3c3dd7ab89ae933fa/perf_analyzer-2.61.0-py3-none-manylinux_2_39_x86_64.whl
+tzdata==2026.6 https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl
+zope.event==6.2 https://files.pythonhosted.org/packages/9e/33/848922889e946d4befc415c219fe516af75c49555d8e736e183bfd30db42/zope_event-6.2-py3-none-any.whl
+zope.interface==8.7 https://files.pythonhosted.org/packages/54/af/0eddc2dd0fcfa3da3a6256c4f58278729076c77296b6f00567b03718026d/zope_interface-8.7-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl
++ .venv/bin/python -m pip --isolated --cache-dir /home/nicole819021/projects/monai-deploy-labs/.cache/pip install --index-url https://pypi.org/simple --report evidence/environment/pip-install.json -r .cache/monai-wheels/resolved-requirements.txt
+Processing ./.cache/monai-wheels/torch-2.8.0+cu128-cp312-cp312-manylinux_2_28_x86_64.whl (from -r .cache/monai-wheels/resolved-requirements.txt (line 1))
+Processing ./.cache/monai-wheels/nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl (from -r .cache/monai-wheels/resolved-requirements.txt (line 2))
+Processing ./.cache/monai-wheels/nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r .cache/monai-wheels/resolved-requirements.txt (line 3))
+Processing ./.cache/monai-wheels/nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (from -r .cache/monai-wheels/resolved-requirements.txt (line 4))
+Processing ./.cache/monai-wheels/nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r .cache/monai-wheels/resolved-requirements.txt (line 5))
+Processing ./.cache/monai-wheels/nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl (from -r .cache/monai-wheels/resolved-requirements.txt (line 6))
+Processing ./.cache/monai-wheels/nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r .cache/monai-wheels/resolved-requirements.txt (line 7))
+Collecting nvidia-cufile-cu12 @ https://files.pythonhosted.org/packages/bb/fe/1bcba1dfbfb8d01be8d93f07bfc502c93fa23afa6fd5ab3fc7c1df71038a/nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=1d069003be650e131b21c932ec3d8969c1715379251f8d23a1860554b1cb24fc (from -r .cache/monai-wheels/resolved-requirements.txt (line 8))
+  Downloading nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 1.7 MB/s  0:00:00
+Collecting nvidia-curand-cu12 @ https://files.pythonhosted.org/packages/fb/aa/6584b56dc84ebe9cf93226a5cde4d99080c8e90ab40f0c27bda7a0f29aa1/nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl#sha256=b32331d4f4df5d6eefa0554c565b626c7216f87a06a4f56fab27c3b68a830ec9 (from -r .cache/monai-wheels/resolved-requirements.txt (line 9))
+  Downloading nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl (63.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.6/63.6 MB 6.0 MB/s  0:00:10
+Collecting nvidia-cusolver-cu12 @ https://files.pythonhosted.org/packages/85/48/9a13d2975803e8cf2777d5ed57b87a0b6ca2cc795f9a4f59796a910bfb80/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl#sha256=4376c11ad263152bd50ea295c05370360776f8c3427b30991df774f9fb26c450 (from -r .cache/monai-wheels/resolved-requirements.txt (line 10))
+  Downloading nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl (267.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 267.5/267.5 MB 3.7 MB/s  0:01:03
+Processing ./.cache/monai-wheels/nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r .cache/monai-wheels/resolved-requirements.txt (line 11))
+Collecting nvidia-cusparselt-cu12 @ https://files.pythonhosted.org/packages/56/79/12978b96bd44274fe38b5dde5cfb660b1d114f70a65ef962bcbbed99b549/nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl#sha256=f1bb701d6b930d5a7cea44c19ceb973311500847f81b634d802b7b539dc55623 (from -r .cache/monai-wheels/resolved-requirements.txt (line 12))
+  Downloading nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl (287.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 287.2/287.2 MB 1.1 MB/s  0:01:03
+Processing ./.cache/monai-wheels/nvidia_nccl_cu12-2.27.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r .cache/monai-wheels/resolved-requirements.txt (line 13))
+Collecting nvidia-nvjitlink-cu12 @ https://files.pythonhosted.org/packages/f6/74/86a07f1d0f42998ca31312f998bd3b9a7eff7f52378f4f270c8679c77fb9/nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl#sha256=81ff63371a7ebd6e6451970684f916be2eab07321b73c9d244dc2b4da7f73b88 (from -r .cache/monai-wheels/resolved-requirements.txt (line 14))
+  Downloading nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.3/39.3 MB 6.7 MB/s  0:00:05
+Collecting nvidia-nvtx-cu12 @ https://files.pythonhosted.org/packages/a2/eb/86626c1bbc2edb86323022371c39aa48df6fd8b0a1647bc274577f72e90b/nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=5b17e2001cc0d751a5bc2c6ec6d26ad95913324a4adb86788c944f8ce9ba441f (from -r .cache/monai-wheels/resolved-requirements.txt (line 15))
+  Downloading nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (89 kB)
+Collecting triton @ https://files.pythonhosted.org/packages/d0/66/b1eb52839f563623d185f0927eb3530ee4d5ffe9d377cdaf5346b306689e/triton-3.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=31c1d84a5c0ec2c0f8e8a072d7fd150cab84a9c239eaddc6706c081bfae4eb04 (from -r .cache/monai-wheels/resolved-requirements.txt (line 16))
+  Downloading triton-3.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (155.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 MB 4.8 MB/s  0:00:31
+Collecting monai-deploy-app-sdk @ https://files.pythonhosted.org/packages/b6/ba/47a89837e5b1894003aa5308e5e9a53b590396bf6d2c4a64b51898122d0b/monai_deploy_app_sdk-3.5.0-py3-none-any.whl#sha256=4f22ef027925129b433725f8dc4d4d772dc54bce7e0bab2660056cf4c5855603 (from -r .cache/monai-wheels/resolved-requirements.txt (line 17))
+  Downloading monai_deploy_app_sdk-3.5.0-py3-none-any.whl (155 kB)
+Collecting holoscan-cu12 @ https://files.pythonhosted.org/packages/0a/3e/97a08e37c9efefefb1e7b48f8da707efc69d21ee94914fa249c422a1b383/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl#sha256=d9734c1a7ea1ae745089b927f80585bd62d367aa56f1ab40c525780a92c95673 (from -r .cache/monai-wheels/resolved-requirements.txt (line 18))
+  Downloading holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl (36.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.0/36.0 MB 4.5 MB/s  0:00:07
+Collecting cloudpickle @ https://files.pythonhosted.org/packages/a4/42/3b121b42b114919ffc6195a81c1c7065a465f62f46477fbdb87a07699e51/cloudpickle-3.1.3-py3-none-any.whl#sha256=1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb (from -r .cache/monai-wheels/resolved-requirements.txt (line 19))
+  Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Collecting cupy-cuda12x @ https://files.pythonhosted.org/packages/e0/95/d7e1295141e7d530674a3cc567e13ed0eb6b81524cb122d797ed996b5bea/cupy_cuda12x-13.6.0-cp312-cp312-manylinux2014_x86_64.whl#sha256=79b0cacb5e8b190ef409f9e03f06ac8de1b021b0c0dda47674d446f5557e0eb1 (from -r .cache/monai-wheels/resolved-requirements.txt (line 20))
+  Downloading cupy_cuda12x-13.6.0-cp312-cp312-manylinux2014_x86_64.whl (112.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 112.9/112.9 MB 5.3 MB/s  0:00:21
+Collecting numpy @ https://files.pythonhosted.org/packages/0f/50/de23fde84e45f5c4fda2488c759b69990fd4512387a8632860f3ac9cd225/numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl#sha256=675d61ffbfa78604709862923189bad94014bef562cc35cf61d3a07bba02a7ed (from -r .cache/monai-wheels/resolved-requirements.txt (line 21))
+  Downloading numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.0/18.0 MB 5.4 MB/s  0:00:03
+Collecting wheel-axle-runtime @ https://files.pythonhosted.org/packages/5a/b2/3d41ce3639f952b50e4da22269ec663f1524c69a16fc7b6ca0549f4d3168/wheel_axle_runtime-0.0.13-py3-none-any.whl#sha256=b27bb8bb34fdeced7b373286bcd43e4f425b21a330b0619b6c52fc9c16855a28 (from -r .cache/monai-wheels/resolved-requirements.txt (line 22))
+  Downloading wheel_axle_runtime-0.0.13-py3-none-any.whl (16 kB)
+Collecting holoscan-cli @ https://files.pythonhosted.org/packages/42/e3/e34f39fffcbdc04967978cfc5c3f1a4c59c356751af551a64cfa23acbff6/holoscan_cli-3.10.0-py3-none-any.whl#sha256=1aef7f83d3c3ea7f8632c64e3fc5eb9a609b171405de6120baae43d4159f466f (from -r .cache/monai-wheels/resolved-requirements.txt (line 23))
+  Downloading holoscan_cli-3.10.0-py3-none-any.whl (77 kB)
+Collecting Jinja2 @ https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl#sha256=85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67 (from -r .cache/monai-wheels/resolved-requirements.txt (line 24))
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Collecting packaging @ https://files.pythonhosted.org/packages/20/12/38679034af332785aac8774540895e234f4d07f7545804097de4b666afd8/packaging-25.0-py3-none-any.whl#sha256=29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484 (from -r .cache/monai-wheels/resolved-requirements.txt (line 25))
+  Downloading packaging-25.0-py3-none-any.whl (66 kB)
+Collecting psutil @ https://files.pythonhosted.org/packages/b5/70/5d8df3b09e25bce090399cf48e452d25c935ab72dad19406c77f4e828045/psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl#sha256=076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9 (from -r .cache/monai-wheels/resolved-requirements.txt (line 26))
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Collecting PyYAML @ https://files.pythonhosted.org/packages/94/80/1d27f7084b983b7cfd1fb35e65a38276d9eddfdcdabc0922bb26cf9521bc/pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl#sha256=93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0 (from -r .cache/monai-wheels/resolved-requirements.txt (line 27))
+  Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 3.6 MB/s  0:00:00
+Collecting requests @ https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl#sha256=2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0 (from -r .cache/monai-wheels/resolved-requirements.txt (line 28))
+  Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Collecting charset-normalizer @ https://files.pythonhosted.org/packages/67/92/6db11254f4009dd980e17473a0ee4a4b54945df4d8346af4bef8999ab85a/charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl#sha256=e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6 (from -r .cache/monai-wheels/resolved-requirements.txt (line 29))
+  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Collecting idna @ https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl#sha256=387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7 (from -r .cache/monai-wheels/resolved-requirements.txt (line 30))
+  Downloading idna-3.21-py3-none-any.whl (69 kB)
+Collecting urllib3 @ https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl#sha256=0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3 (from -r .cache/monai-wheels/resolved-requirements.txt (line 31))
+  Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Collecting monai @ https://files.pythonhosted.org/packages/83/3b/ee8c03de875507d8d56c86b5ede71514812d657a4a600844d3fa73478098/monai-1.5.1-py3-none-any.whl#sha256=3112e6ce63352f2ebb8a324a5c199b026aa8e61e914b4912cda3e890e6f7e7c5 (from -r .cache/monai-wheels/resolved-requirements.txt (line 32))
+  Downloading monai-1.5.1-py3-none-any.whl (2.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 3.9 MB/s  0:00:00
+Collecting matplotlib @ https://files.pythonhosted.org/packages/b8/90/2b3fd67ee273163faeda6d514be70b5596eaa0fd77b60ffc294ad0b34f5f/matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=df4f7784aca81a94f254c0a2767d592ee25f407e488f5fa7203e51093fb6ca27 (from -r .cache/monai-wheels/resolved-requirements.txt (line 33))
+  Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 6.3 MB/s  0:00:01
+Collecting scikit-image @ https://files.pythonhosted.org/packages/f4/a2/70401a107d6d7466d64b466927e6b96fcefa99d57494b972608e2f8be50f/scikit_image-0.26.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl#sha256=7df650e79031634ac90b11e64a9eedaf5a5e06fcd09bcd03a34be01745744466 (from -r .cache/monai-wheels/resolved-requirements.txt (line 34))
+  Downloading scikit_image-0.26.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (13.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.6/13.6 MB 6.7 MB/s  0:00:02
+Collecting setuptools @ https://files.pythonhosted.org/packages/e1/e3/c164c88b2e5ce7b24d667b9bd83589cf4f3520d97cad01534cd3c4f55fdb/setuptools-81.0.0-py3-none-any.whl#sha256=fdd925d5c5d9f62e4b74b30d6dd7828ce236fd6ed998a08d81de62ce5a6310d6 (from -r .cache/monai-wheels/resolved-requirements.txt (line 35))
+  Downloading setuptools-81.0.0-py3-none-any.whl (1.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 4.1 MB/s  0:00:00
+Collecting pillow @ https://files.pythonhosted.org/packages/e6/99/fdf65cc539e266ab93546c261bdf98411fe165c6e4e13f9dbf597097192b/pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca (from -r .cache/monai-wheels/resolved-requirements.txt (line 36))
+  Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 6.7 MB/s  0:00:01
+Collecting pydicom @ https://files.pythonhosted.org/packages/46/e0/60466c6d712dad2cf807df315e39863e91609ffd1064ecb835994460bbda/pydicom-3.0.2-py3-none-any.whl#sha256=abf971a5440f84dbaf42c4b6758e30e62480902584f8b270b9a5d146e278a07b (from -r .cache/monai-wheels/resolved-requirements.txt (line 37))
+  Downloading pydicom-3.0.2-py3-none-any.whl (2.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 5.1 MB/s  0:00:00
+Collecting highdicom @ https://files.pythonhosted.org/packages/21/4c/9b9f09294af04c4528e5079f0681d490c8ac9bed3414b659e6e550ac9460/highdicom-0.29.1-py3-none-any.whl#sha256=ef1d4c4098363c5223a8ff0679f32bdc6e90bab2c21a82e6e0d532b5e5076477 (from -r .cache/monai-wheels/resolved-requirements.txt (line 38))
+  Downloading highdicom-0.29.1-py3-none-any.whl (1.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 4.6 MB/s  0:00:00
+Collecting simpleitk @ https://files.pythonhosted.org/packages/b8/be/66bb6a0119e86327e784fec32f586996760342d8cc53c3e5d143a8c34325/simpleitk-2.5.8-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=4c6e27e172daf8c4075b62c01c1b25e0fc69ef35a3453f23db031ab321a20cef (from -r .cache/monai-wheels/resolved-requirements.txt (line 39))
+  Downloading simpleitk-2.5.8-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (52.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 52.8/52.8 MB 4.0 MB/s  0:00:13
+Collecting certifi @ https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl#sha256=7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f (from -r .cache/monai-wheels/resolved-requirements.txt (line 40))
+  Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Collecting colorama @ https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl#sha256=4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6 (from -r .cache/monai-wheels/resolved-requirements.txt (line 41))
+  Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Collecting contourpy @ https://files.pythonhosted.org/packages/cc/8f/ec6289987824b29529d0dfda0d74a07cec60e54b9c92f3c9da4c0ac732de/contourpy-1.3.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=4d00e655fcef08aba35ec9610536bfe90267d7ab5ba944f7032549c55a146da1 (from -r .cache/monai-wheels/resolved-requirements.txt (line 42))
+  Downloading contourpy-1.3.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (362 kB)
+Collecting cycler @ https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl#sha256=85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30 (from -r .cache/monai-wheels/resolved-requirements.txt (line 43))
+  Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting fastrlock @ https://files.pythonhosted.org/packages/80/32/c4b8cc145dfe4ad9bc6cc433197d6da78e06e5b0825fd19516698418d820/fastrlock-0.8.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl#sha256=858d79547fe7a4248f7bbc38ee5e3e7f369120f2be3e254d52882da6f8625a67 (from -r .cache/monai-wheels/resolved-requirements.txt (line 44))
+  Downloading fastrlock-0.8.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (63 kB)
+Collecting fonttools @ https://files.pythonhosted.org/packages/ba/5e/f81d7eb69048a5216b28b32f24c85f4ec6d3502cef7e2ebcb968b6a8e1fb/fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=b5d90b9fac1989a85661c3e4b2a9d482f98b62b7fdc817178f117a26e7329118 (from -r .cache/monai-wheels/resolved-requirements.txt (line 45))
+  Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 5.3 MB/s  0:00:01
+Collecting ImageIO @ https://files.pythonhosted.org/packages/30/34/7fb055831d4dd5aa9994cc296b61e341f4cd5221c8119b15b0617c721c61/imageio-2.38.2-py3-none-any.whl#sha256=d71174e7af8369a4f73525c5b1c0d2621eb2827ed3cfd7327560be02ac1b4084 (from -r .cache/monai-wheels/resolved-requirements.txt (line 46))
+  Downloading imageio-2.38.2-py3-none-any.whl (328 kB)
+Collecting kiwisolver @ https://files.pythonhosted.org/packages/fc/f4/dadfec469313c7f428efa7e84b4aba9732f813c13ea7131a24b7b008ef57/kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=34633ecf50d16187ab8e5528b7a2530f2feb4e23f300db4672538b51cfc5cd38 (from -r .cache/monai-wheels/resolved-requirements.txt (line 47))
+  Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 4.3 MB/s  0:00:00
+Collecting lazy-loader @ https://files.pythonhosted.org/packages/23/93/4e45e37f26c820216704b36b8e67cc55c490a7abd287a78a26a2c0e21386/lazy_loader-0.6-py3-none-any.whl#sha256=77253be3391b06124a0e16105bd663b6c54470af1a9ca8e1cf026f38d58ed056 (from -r .cache/monai-wheels/resolved-requirements.txt (line 48))
+  Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Collecting MarkupSafe @ https://files.pythonhosted.org/packages/4f/a7/aeedb5140afa41fc74c225e9184ab96723a6e873b6ee1c9fede7283456d8/markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl#sha256=8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581 (from -r .cache/monai-wheels/resolved-requirements.txt (line 49))
+  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Collecting networkx @ https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl#sha256=e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0 (from -r .cache/monai-wheels/resolved-requirements.txt (line 50))
+  Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 5.0 MB/s  0:00:00
+Collecting pyjpegls @ https://files.pythonhosted.org/packages/de/6a/fb77db54cb32a5adcbed0176e20c4d6d970a29b28fc386d918c35ecfd3c8/pyjpegls-1.4.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl#sha256=e07b9fff4e0fc835342ed526cfc91de2b2466fd87ba897ec70fb52beeb068ed0 (from -r .cache/monai-wheels/resolved-requirements.txt (line 51))
+  Downloading pyjpegls-1.4.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 4.9 MB/s  0:00:00
+Collecting pyparsing @ https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl#sha256=ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4 (from -r .cache/monai-wheels/resolved-requirements.txt (line 52))
+  Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Collecting python-dateutil @ https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl#sha256=a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c (from -r .cache/monai-wheels/resolved-requirements.txt (line 53))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Collecting python-on-whales @ https://files.pythonhosted.org/packages/a9/cb/5049e041a1d0e6f6cb6ac8737a8215fb4e67cb147f140ef31e67361dc61a/python_on_whales-0.81.0-py3-none-any.whl#sha256=6d5f81f56d0f95fd311a7cce29a01a1a60841074e4936000dc5f2dc9a7ffafac (from -r .cache/monai-wheels/resolved-requirements.txt (line 54))
+  Downloading python_on_whales-0.81.0-py3-none-any.whl (119 kB)
+Collecting pydantic @ https://files.pythonhosted.org/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl#sha256=653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc (from -r .cache/monai-wheels/resolved-requirements.txt (line 55))
+  Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Collecting pydantic_core @ https://files.pythonhosted.org/packages/be/5b/897bf2e3cc5f65dc01507d90323c13cab659c0432cc3c70b353e5be40f2f/pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d (from -r .cache/monai-wheels/resolved-requirements.txt (line 56))
+  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 5.4 MB/s  0:00:00
+Collecting annotated-types @ https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl#sha256=f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0 (from -r .cache/monai-wheels/resolved-requirements.txt (line 57))
+  Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Collecting scipy @ https://files.pythonhosted.org/packages/01/8e/1e35281b8ab6d5d72ebe9911edcdffa3f36b04ed9d51dec6dd140396e220/scipy-1.17.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=02ae3b274fde71c5e92ac4d54bc06c42d80e399fec704383dcd99b301df37458 (from -r .cache/monai-wheels/resolved-requirements.txt (line 58))
+  Downloading scipy-1.17.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.2/35.2 MB 6.5 MB/s  0:00:05
+Collecting sympy @ https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl#sha256=e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5 (from -r .cache/monai-wheels/resolved-requirements.txt (line 59))
+  Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 7.0 MB/s  0:00:00
+Collecting mpmath @ https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl#sha256=a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c (from -r .cache/monai-wheels/resolved-requirements.txt (line 60))
+  Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 3.6 MB/s  0:00:00
+Collecting tifffile @ https://files.pythonhosted.org/packages/1a/e4/e804505f87627cd8cdae9c010c47c4485fd8c1ce31a7dd0ab7fcc4707377/tifffile-2026.3.3-py3-none-any.whl#sha256=e8be15c94273113d31ecb7aa3a39822189dd11c4967e3cc88c178f1ad2fd1170 (from -r .cache/monai-wheels/resolved-requirements.txt (line 61))
+  Downloading tifffile-2026.3.3-py3-none-any.whl (243 kB)
+Collecting tritonclient @ https://files.pythonhosted.org/packages/51/9a/ed772828209b80f4bf72db2767b5502d912e9bd5e7cd776f8b65491877f4/tritonclient-2.75.0-py3-none-any.whl#sha256=ccd947c1b9972b845db3e482d5f884fb60b2b2cef66e1c1933962a1f985ca008 (from -r .cache/monai-wheels/resolved-requirements.txt (line 62))
+  Downloading tritonclient-2.75.0-py3-none-any.whl (109 kB)
+Collecting ml_dtypes @ https://files.pythonhosted.org/packages/3a/cb/28ce52eb94390dda42599c98ea0204d74799e4d8047a0eb559b6fd648056/ml_dtypes-0.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl#sha256=9ad459e99793fa6e13bd5b7e6792c8f9190b4e5a1b45c63aba14a4d0a7f1d5ff (from -r .cache/monai-wheels/resolved-requirements.txt (line 63))
+  Downloading ml_dtypes-0.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (5.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 6.9 MB/s  0:00:00
+Collecting python-rapidjson @ https://files.pythonhosted.org/packages/5f/68/a847224f2a1e52c373e4ae5aaf7dad77965ef86c0769e8ebf6c9b25ae6a4/python_rapidjson-1.26-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl#sha256=5cd0096f6f5be204d53c140fc831e166f8005e4015d9208258041c3931ece4e3 (from -r .cache/monai-wheels/resolved-requirements.txt (line 64))
+  Downloading python_rapidjson-1.26-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (1.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 7.8 MB/s  0:00:00
+Collecting aiohttp @ https://files.pythonhosted.org/packages/da/e4/aa172eb534b7f02f1f8ff1c3213347eaf3cf218db91a727c6863c22f1035/aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl#sha256=20f085697d7e911f1f73c43ed03fafbed1e7121797e2eb5428efa80398060584 (from -r .cache/monai-wheels/resolved-requirements.txt (line 65))
+  Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 7.4 MB/s  0:00:00
+Collecting greenlet @ https://files.pythonhosted.org/packages/50/1f/5155f55bd71cabd03765a4aac9ac446be129895271f73872c36ebd4b04b6/greenlet-3.3.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl#sha256=43e99d1749147ac21dde49b99c9abffcbc1e2d55c67501465ef0930d6e78e070 (from -r .cache/monai-wheels/resolved-requirements.txt (line 66))
+  Downloading greenlet-3.3.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (613 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 613.9/613.9 kB 3.9 MB/s  0:00:00
+Collecting multidict @ https://files.pythonhosted.org/packages/43/50/6bd8600b4843f0a9d939e0cc0f4160f4c727bd6c69e4f7e294a1caa93db8/multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl#sha256=1fb8c1a3480c130c3a6422d5f16f3cad6552bf08c2089dd288ba7134649183b5 (from -r .cache/monai-wheels/resolved-requirements.txt (line 67))
+  Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+Collecting protobuf @ https://files.pythonhosted.org/packages/16/92/d1e32e3e0d894fe00b15ce28ad4944ab692713f2e7f0a99787405e43533a/protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl#sha256=e9db7e292e0ab79dd108d7f1a94fe31601ce1ee3f7b79e0692043423020b0593 (from -r .cache/monai-wheels/resolved-requirements.txt (line 68))
+  Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+Collecting yarl @ https://files.pythonhosted.org/packages/bc/7b/ca212cbe170ac8b96e45317ecbcf9c3c3ecf0cdec98d5b088a9c4088929b/yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl#sha256=c6f117789d22dce188e5754e8bc65b7e6ebf8cb73963b9fa761f672a5883769d (from -r .cache/monai-wheels/resolved-requirements.txt (line 69))
+  Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+Collecting aiohappyeyeballs @ https://files.pythonhosted.org/packages/71/43/1947f06babed6b3f1d7f38b0c767f52df66bfb2bc10b468c4a7de9eceff2/aiohappyeyeballs-2.7.1-py3-none-any.whl#sha256=9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472 (from -r .cache/monai-wheels/resolved-requirements.txt (line 70))
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Collecting aiosignal @ https://files.pythonhosted.org/packages/fb/76/641ae371508676492379f16e2fa48f4e2c11741bd63c48be4b12a6b09cba/aiosignal-1.4.0-py3-none-any.whl#sha256=053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e (from -r .cache/monai-wheels/resolved-requirements.txt (line 71))
+  Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Collecting attrs @ https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl#sha256=c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309 (from -r .cache/monai-wheels/resolved-requirements.txt (line 72))
+  Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Collecting frozenlist @ https://files.pythonhosted.org/packages/6a/bd/d91c5e39f490a49df14320f4e8c80161cfcce09f1e2cde1edd16a551abb3/frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl#sha256=494a5952b1c597ba44e0e78113a7266e656b9794eec897b19ead706bd7074383 (from -r .cache/monai-wheels/resolved-requirements.txt (line 73))
+  Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+Collecting geventhttpclient @ https://files.pythonhosted.org/packages/73/2b/6a437e338cce5c3331da4eeacc01f6a150b0df3c407d5cc6c72834b54b8e/geventhttpclient-2.6.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl#sha256=6724d3b7716021f4677b1f981dde5c5e9e6e35fccd8b37fb118adefb2303c1d2 (from -r .cache/monai-wheels/resolved-requirements.txt (line 74))
+  Downloading geventhttpclient-2.6.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (164 kB)
+Collecting gevent @ https://files.pythonhosted.org/packages/05/89/c07717de442a898229a5e8ec6fbaf878e4d328868362c905fe14c5a72521/gevent-26.9.0-cp312-cp312-manylinux_2_28_x86_64.whl#sha256=c59d95daacf71dfb763824b85a89b06ca4faa74b2e7df926714d439d5a47ee26 (from -r .cache/monai-wheels/resolved-requirements.txt (line 75))
+  Downloading gevent-26.9.0-cp312-cp312-manylinux_2_28_x86_64.whl (2.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 7.1 MB/s  0:00:00
+Collecting grpcio @ https://files.pythonhosted.org/packages/6b/c1/042dcf2faeaf9f70b1e0b6a5aaf98e91b3da3399791bec09ddfff3567036/grpcio-1.86.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=89c611fed8c28cc7963d92ce5364f4f380c8928186db90b636046aa52944cd5c (from -r .cache/monai-wheels/resolved-requirements.txt (line 76))
+  Downloading grpcio-1.86.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 5.7 MB/s  0:00:01
+Collecting typing_extensions @ https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl#sha256=481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 (from -r .cache/monai-wheels/resolved-requirements.txt (line 77))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting propcache @ https://files.pythonhosted.org/packages/85/9f/83a07b6ec0e043c050cfdd35fb0cf1b7897b91d554d6eea293740309afe7/propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl#sha256=2814ecd8e818f487bee4b0f921bc4d1c176cc5fc71ac0f072d0fa67eda4ac14b (from -r .cache/monai-wheels/resolved-requirements.txt (line 78))
+  Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+Collecting typeguard @ https://files.pythonhosted.org/packages/d3/1e/c766744774d5cdf7733f183b52941ca80e201e9f523900aceb00d832bdb1/typeguard-4.7.0-py3-none-any.whl#sha256=18464521f97ed12123218be0feaa0ede5ec4e55c09ee30ebe3ada7b2266d5674 (from -r .cache/monai-wheels/resolved-requirements.txt (line 79))
+  Downloading typeguard-4.7.0-py3-none-any.whl (38 kB)
+Collecting typing-inspection @ https://files.pythonhosted.org/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl#sha256=bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39 (from -r .cache/monai-wheels/resolved-requirements.txt (line 80))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Collecting brotli @ https://files.pythonhosted.org/packages/b6/cc/b0b5b6b1ff4544bec3a702d5ad2e0badf22db296d16277a6ee59dabaffdc/brotli-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=4b9dd0173ca5e01d1eb307d3c184fe8c09bdc168ede560889b1018d216d38c61 (from -r .cache/monai-wheels/resolved-requirements.txt (line 81))
+  Downloading brotli-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 3.1 MB/s  0:00:00
+Collecting cuda-python @ https://files.pythonhosted.org/packages/6d/95/ccafaacb611941b32e0d8fbf28fae2ad3802b19f947c9548a13cc313b5a0/cuda_python-13.5.1-py3-none-any.whl#sha256=daa778797f40ecaf4a311dabbf989bceb3e11a2da656ef99f4e857c4d636d9fa (from -r .cache/monai-wheels/resolved-requirements.txt (line 82))
+  Downloading cuda_python-13.5.1-py3-none-any.whl (7.6 kB)
+Collecting cuda-bindings @ https://files.pythonhosted.org/packages/84/66/e9c8ab43f7ebeeb0dadf575f76d3a277b7b52157c88c0e1e74a0d9a61611/cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl#sha256=fb2dc7ec757658eaa49cabb6cc940fef6c52e896dfd1c26e13f34f389240e31b (from -r .cache/monai-wheels/resolved-requirements.txt (line 83))
+  Downloading cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (8.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 5.0 MB/s  0:00:01
+Collecting cuda-core @ https://files.pythonhosted.org/packages/85/b3/e6fd847fd26ca09e8c655a2328bca6ae70c3e2c28a6e43a42872ecf1bfa2/cuda_core-1.3.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl#sha256=20860d7953dcdf8c01c649f0b3f89d06b0d8ecd20937075f35df61e75af597f5 (from -r .cache/monai-wheels/resolved-requirements.txt (line 84))
+  Downloading cuda_core-1.3.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (7.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 5.4 MB/s  0:00:01
+Collecting cuda-pathfinder @ https://files.pythonhosted.org/packages/62/8e/e6101ff068e7e78b362879ffc0c7cbfe68c9742943c9b034f009fe19f88f/cuda_pathfinder-1.9.1-py3-none-any.whl#sha256=b743c132f90ad2d1e71d43fd28f31ebcde518f943e50fd44aca62b2a80d5230d (from -r .cache/monai-wheels/resolved-requirements.txt (line 85))
+  Downloading cuda_pathfinder-1.9.1-py3-none-any.whl (63 kB)
+Collecting filelock @ https://files.pythonhosted.org/packages/89/27/26e0ff3ad56081f0b33527ca308ff7ca75bbb6783013f63ba4f1f6cfa894/filelock-4.3.3-py3-none-any.whl#sha256=a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3 (from -r .cache/monai-wheels/resolved-requirements.txt (line 86))
+  Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+Collecting fsspec @ https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl#sha256=8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f (from -r .cache/monai-wheels/resolved-requirements.txt (line 87))
+  Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Collecting perf-analyzer @ https://files.pythonhosted.org/packages/7f/17/a4c74942d3b23aa396076682cd62cfb42b32a37977f3c3dd7ab89ae933fa/perf_analyzer-2.61.0-py3-none-manylinux_2_39_x86_64.whl#sha256=d6c299e139ed81f074a47fbd5aa890cd0139c4b19d58f66fd745704e71c04734 (from -r .cache/monai-wheels/resolved-requirements.txt (line 88))
+  Downloading perf_analyzer-2.61.0-py3-none-manylinux_2_39_x86_64.whl (9.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 1.7 MB/s  0:00:05
+Collecting tzdata @ https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl#sha256=0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec (from -r .cache/monai-wheels/resolved-requirements.txt (line 89))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Collecting zope.event @ https://files.pythonhosted.org/packages/9e/33/848922889e946d4befc415c219fe516af75c49555d8e736e183bfd30db42/zope_event-6.2-py3-none-any.whl#sha256=5e755153ac4faf64c10a4b6dd3307680166a3edf65b38df22df592610f8fa874 (from -r .cache/monai-wheels/resolved-requirements.txt (line 90))
+  Downloading zope_event-6.2-py3-none-any.whl (6.5 kB)
+Collecting zope.interface @ https://files.pythonhosted.org/packages/54/af/0eddc2dd0fcfa3da3a6256c4f58278729076c77296b6f00567b03718026d/zope_interface-8.7-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl#sha256=90aef6e0a9924af18f60528895f2fc50cb634191939d65b10a96d9ced05030b5 (from -r .cache/monai-wheels/resolved-requirements.txt (line 91))
+  Downloading zope_interface-8.7-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl (284 kB)
+Requirement already satisfied: pip>22.0.2 in ./.venv/lib/python3.12/site-packages (from holoscan-cu12 @ https://files.pythonhosted.org/packages/0a/3e/97a08e37c9efefefb1e7b48f8da707efc69d21ee94914fa249c422a1b383/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl#sha256=d9734c1a7ea1ae745089b927f80585bd62d367aa56f1ab40c525780a92c95673->-r .cache/monai-wheels/resolved-requirements.txt (line 18)) (26.3)
+Installing collected packages: simpleitk, nvidia-cusparselt-cu12, mpmath, fastrlock, brotli, zope.interface, zope.event, urllib3, tzdata, typing_extensions, sympy, setuptools, PyYAML, python-rapidjson, pyparsing, pydicom, psutil, protobuf, propcache, pillow, perf-analyzer, packaging, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, multidict, MarkupSafe, kiwisolver, idna, greenlet, fsspec, frozenlist, fonttools, filelock, cycler, cuda-pathfinder, colorama, cloudpickle, charset-normalizer, certifi, attrs, annotated-types, aiohappyeyeballs, yarl, wheel-axle-runtime, typing-inspection, typeguard, triton, tifffile, scipy, requests, python-dateutil, pyjpegls, pydantic_core, nvidia-cusparse-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, ml_dtypes, lazy-loader, Jinja2, ImageIO, grpcio, gevent, cupy-cuda12x, cuda-core, cuda-bindings, contourpy, aiosignal, tritonclient, scikit-image, pydantic, nvidia-cusolver-cu12, matplotlib, holoscan-cu12, highdicom, geventhttpclient, cuda-python, aiohttp, torch, python-on-whales, monai, holoscan-cli, monai-deploy-app-sdk
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 84.2.1
+    Uninstalling setuptools-84.2.1:
+      Successfully uninstalled setuptools-84.2.1
+  Attempting uninstall: packaging
+    Found existing installation: packaging 26.4
+    Uninstalling packaging-26.4:
+      Successfully uninstalled packaging-26.4

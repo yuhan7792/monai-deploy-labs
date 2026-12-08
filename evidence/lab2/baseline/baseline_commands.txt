@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Course slide 22 (relative to the official repository root):
+# APP=examples/apps/mednist_classifier_monaideploy
+# export HOLOSCAN_INPUT_PATH=./input/sample.jpeg
+# export HOLOSCAN_MODEL_PATH=./classifier.zip
+# export HOLOSCAN_OUTPUT_PATH=./out_lab2
+# python "$APP/mednist_classifier_monaideploy.py"
+# cat out_lab2/output.json
+
+evidence_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+project=$(cd -- "$evidence_dir/../../.." && pwd -P)
+repo="$project/upstream/monai-deploy-app-sdk"
+expected=b37d0946c9b2d2e8d52e7a85134599e07e2079cf
+source "$project/.venv/bin/activate"
+ulimit -c 0
+ulimit -S -s 32768
+export PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR="$project/.cache/matplotlib"
+export LD_LIBRARY_PATH="$project/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+cd "$repo"
+APP=examples/apps/mednist_classifier_monaideploy
+# Use the original files from the official notebook archive and save output outside upstream.
+export HOLOSCAN_INPUT_PATH="$project/assets/mednist/input/AbdomenCT_007000.jpeg"
+export HOLOSCAN_MODEL_PATH="$project/assets/mednist/model/classifier.zip"
+export HOLOSCAN_OUTPUT_PATH="$evidence_dir/output"
+
+{
+    set -x
+    date -Is
+    pwd -P
+    git remote get-url origin
+    git rev-parse HEAD 'refs/tags/3.5.0^{commit}'
+    test "$(git rev-parse HEAD)" = "$expected"
+    test "$(git rev-parse 'refs/tags/3.5.0^{commit}')" = "$expected"
+    git --no-optional-locks status --porcelain=v1 --untracked-files=all | tee "$evidence_dir/upstream_status_before.txt"
+    git diff --exit-code HEAD
+    hash_log="$project/evidence/lab2/assets/asset_provenance.json"
+    "$project/.venv/bin/python" -c 'import hashlib,json,sys; from pathlib import Path; p=Path(sys.argv[1]); d=json.loads(p.read_text()); [print(k, d[k]["path"], str(d[k]["sha256"])) for k in ("model","image")]; assert all(hashlib.sha256((p.parents[3]/d[k]["path"]).read_bytes()).hexdigest()==d[k]["sha256"] for k in ("model","image"))' "$hash_log"
+    for file in output baseline_stdout.log baseline_stderr.log baseline_timing.txt operator_events.jsonl baseline_output.json input; do
+        test ! -e "$evidence_dir/$file"
+        test ! -L "$evidence_dir/$file"
+    done
+    set +x
+} 2>&1 | tee -a "$evidence_dir/baseline_git_status.txt"
+
+{
+    set -x
+    command -v python
+    python -V
+    python -c 'import torch; assert torch.cuda.is_available(); print("PyTorch", torch.__version__, torch.version.cuda, torch.cuda.device_count(), torch.cuda.get_device_name(0))'
+    printf 'APP=%s\nHOLOSCAN_INPUT_PATH=%s\nHOLOSCAN_MODEL_PATH=%s\nHOLOSCAN_OUTPUT_PATH=%s\n' "$APP" "$HOLOSCAN_INPUT_PATH" "$HOLOSCAN_MODEL_PATH" "$HOLOSCAN_OUTPUT_PATH"
+    printf 'LD_LIBRARY_PATH=%s\n' "$LD_LIBRARY_PATH"
+    set +x
+} 2>&1 | tee -a "$evidence_dir/baseline_execution.log"
+
+TIMEFORMAT='Wall clock: %3R seconds | User CPU: %3U seconds | System CPU: %3S seconds'
+printf '\n$ LAB2_OPERATOR_EVENTS=<evidence>/operator_events.jsonl PYTHONPATH=<evidence>/observer python "%s/mednist_classifier_monaideploy.py"\nStarted: %s\n' "$APP" "$(date -Is)" | tee -a "$evidence_dir/baseline_execution.log"
+if { time env LAB2_OPERATOR_EVENTS="$evidence_dir/operator_events.jsonl" PYTHONPATH="$evidence_dir/observer${PYTHONPATH:+:$PYTHONPATH}" python "$APP/mednist_classifier_monaideploy.py" >"$evidence_dir/baseline_stdout.log" 2>"$evidence_dir/baseline_stderr.log"; } 2>"$evidence_dir/baseline_timing.txt"; then
+    status=0
+else
+    status=$?
+fi
+{
+    printf 'Finished: %s\nExit Code: %s\n' "$(date -Is)" "$status"
+    cat "$evidence_dir/baseline_timing.txt"
+    printf '\n--- stdout ---\n'
+    cat "$evidence_dir/baseline_stdout.log"
+    printf '\n--- stderr ---\n'
+    cat "$evidence_dir/baseline_stderr.log"
+} | tee -a "$evidence_dir/baseline_execution.log"
+if [ "$status" -eq 135 ] || rg -qi 'Bus error|Input/output error|No space left on device|Errno 5\]|Errno 28\]' "$evidence_dir"/baseline_{stdout,stderr}.log "$evidence_dir/baseline_timing.txt"; then
+    echo 'STOP: Bus error or storage failure' | tee -a "$evidence_dir/baseline_execution.log"
+    exit 135
+fi
+if [ "$status" -ne 0 ]; then exit "$status"; fi
+
+{
+    set -x
+    find "$HOLOSCAN_OUTPUT_PATH" -maxdepth 1 -type f -printf '%f (%s bytes)\n' | sort
+    cat "$HOLOSCAN_OUTPUT_PATH/output.json"
+    printf '\n'
+    mkdir "$evidence_dir/input"
+    cp -a "$HOLOSCAN_INPUT_PATH" "$evidence_dir/input/"
+    cp -a "$HOLOSCAN_OUTPUT_PATH/output.json" "$evidence_dir/baseline_output.json"
+    cmp "$HOLOSCAN_OUTPUT_PATH/output.json" "$evidence_dir/baseline_output.json"
+    cat "$evidence_dir/operator_events.jsonl"
+    set +x
+} 2>&1 | tee -a "$evidence_dir/baseline_execution.log"
+{
+    set -x
+    git rev-parse HEAD
+    git --no-optional-locks status --porcelain=v1 --untracked-files=all | tee "$evidence_dir/upstream_status_after.txt"
+    cmp "$evidence_dir/upstream_status_before.txt" "$evidence_dir/upstream_status_after.txt"
+    git diff --exit-code HEAD
+    set +x
+} 2>&1 | tee -a "$evidence_dir/baseline_git_status.txt"
+{
+    set -x
+    if python -u -X faulthandler "$evidence_dir/validate_model_output.py"; then
+        echo 'Independent inference and JSON agreement Exit Code: 0'
+    else
+        diagnostic_status=$?
+        echo "Independent inference and JSON agreement Exit Code: $diagnostic_status"
+        exit "$diagnostic_status"
+    fi
+} 2>&1 | tee -a "$evidence_dir/model_output_validation.log"

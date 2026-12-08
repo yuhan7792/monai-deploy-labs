@@ -1,0 +1,166 @@
++ python -u -X faulthandler /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/validate_model_output.py
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Traceback (most recent call last):
+  File "/home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/validate_model_output.py", line 46, in <module>
+    assert "aten::linear" in layer_graph
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
++ diagnostic_status=1
++ echo 'Independent inference and JSON agreement Exit Code: 1'
+Independent inference and JSON agreement Exit Code: 1
++ exit 1
++ ulimit -c 0
++ ulimit -S -s 32768
++ export PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/home/nicole819021/projects/monai-deploy-labs/.cache/matplotlib
++ PYTHONDONTWRITEBYTECODE=1
++ MPLCONFIGDIR=/home/nicole819021/projects/monai-deploy-labs/.cache/matplotlib
++ export LD_LIBRARY_PATH=/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
++ LD_LIBRARY_PATH=/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib
++ export HOLOSCAN_INPUT_PATH=/home/nicole819021/projects/monai-deploy-labs/assets/mednist/input/AbdomenCT_007000.jpeg
++ HOLOSCAN_INPUT_PATH=/home/nicole819021/projects/monai-deploy-labs/assets/mednist/input/AbdomenCT_007000.jpeg
++ export HOLOSCAN_MODEL_PATH=/home/nicole819021/projects/monai-deploy-labs/assets/mednist/model/classifier.zip
++ HOLOSCAN_MODEL_PATH=/home/nicole819021/projects/monai-deploy-labs/assets/mednist/model/classifier.zip
++ export HOLOSCAN_OUTPUT_PATH=/home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output
++ HOLOSCAN_OUTPUT_PATH=/home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/output
++ cd /home/nicole819021/projects/monai-deploy-labs/upstream/monai-deploy-app-sdk
++ /home/nicole819021/projects/monai-deploy-labs/.venv/bin/python -u -X faulthandler /home/nicole819021/projects/monai-deploy-labs/evidence/lab2/baseline/validate_model_output.py
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Verified serialized classifier head is a final linear layer: graph(%self.1 : __torch__.torch.nn.modules.linear.Linear,
+      %input.1 : Tensor):
+  %7 : Function = prim::Constant[name="linear"]()
+  %weight : Tensor = prim::GetAttr[name="weight"](%self.1)
+  %bias : Tensor = prim::GetAttr[name="bias"](%self.1)
+  %8 : Tensor = prim::CallFunction(%7, %input.1, %weight, %bias) # /home/gbae/miniconda3/envs/monai/lib/python3.6/site-packages/torch/nn/modules/linear.py:96:15
+  return (%8)
+
+/home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/monai/data/meta_tensor.py:117: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  return torch.as_tensor(x, *args, **_kwargs).as_subclass(cls)
+{
+  "official_json": "AbdomenCT",
+  "official_operator_counts": {
+    "LoadPILOperator": 1,
+    "MedNISTClassifierOperator": 1,
+    "DICOMTextSRWriterOperator": 1
+  },
+  "official_classifier_event": {
+    "operator_type": "MedNISTClassifierOperator",
+    "name": "classifier_op",
+    "input_tensor": {
+      "shape": [
+        1,
+        1,
+        64,
+        64
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0"
+    },
+    "output_tensor": {
+      "shape": [
+        1,
+        6
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0"
+    }
+  },
+  "decoded_image": {
+    "shape": [
+      64,
+      64
+    ],
+    "dtype": "uint8"
+  },
+  "post_transform": {
+    "shape": [
+      1,
+      64,
+      64
+    ],
+    "dtype": "torch.float32"
+  },
+  "model_input": {
+    "shape": [
+      1,
+      1,
+      64,
+      64
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "min": 0.0,
+    "max": 1.0
+  },
+  "model_output": {
+    "type": "logits (verified final Linear head with no softmax)",
+    "shape": [
+      1,
+      6
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0"
+  },
+  "model_loading": {
+    "format": "TorchScript via SDK ModelFactory",
+    "in_eval_mode": true,
+    "gradient_context": "torch.no_grad"
+  },
+  "classes": [
+    {
+      "index": 0,
+      "label": "AbdomenCT",
+      "logit": 0.1399252861738205,
+      "probability": 0.19368872818556734
+    },
+    {
+      "index": 1,
+      "label": "BreastMRI",
+      "logit": 0.029880383983254433,
+      "probability": 0.17350518339307933
+    },
+    {
+      "index": 2,
+      "label": "CXR",
+      "logit": -0.07934166491031647,
+      "probability": 0.15555283137298043
+    },
+    {
+      "index": 3,
+      "label": "ChestCT",
+      "logit": -0.13700249791145325,
+      "probability": 0.1468372150416053
+    },
+    {
+      "index": 4,
+      "label": "Hand",
+      "logit": 0.1308049112558365,
+      "probability": 0.19193024556689198
+    },
+    {
+      "index": 5,
+      "label": "HeadCT",
+      "logit": -0.1955593228340149,
+      "probability": 0.13848579643987563
+    }
+  ],
+  "prediction_index": 0,
+  "prediction_label": "AbdomenCT",
+  "confidence": 0.19368872818556734,
+  "probability_sum": 1.0,
+  "finite_scores": true,
+  "baseline_agreement": true,
+  "diagnostic_single_forward_ms": 705.0516839999545,
+  "diagnostic_timing_method": "One forward, no warm-up; excludes model loading and preprocessing; CUDA synchronized before and after.",
+  "dicom_sr": {
+    "filename": "1.2.826.0.1.3680043.8.498.98290780752383428247226205072065232318.dcm",
+    "modality": "SR"
+  }
+}
+1.2.826.0.1.3680043.8.498.98290780752383428247226205072065232318.dcm 1452 ed3998f0f7f8bdbcb0749c573b627ee201e67ad7a051eee99626337acb8b1ee8
+output.json 11 71d549675be4d48329662adefbbcf4b5a9c35b6890fb93bc44bb51118cf052fd
++ status=0
++ echo 'Independent inference retry Exit Code: 0'
+Independent inference retry Exit Code: 0
++ exit 0

@@ -1,0 +1,144 @@
++ .venv/bin/python evidence/environment/audit_installation.py holoscan --wheel .cache/monai-wheels/holoscan_cu12-3.10.0-cp312-cp312-manylinux_2_35_x86_64.whl
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan_cu12-3.10.0.pth missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/decorator.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/cli/__main__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/conditions/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/conditions/_conditions.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/core/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/core/_core.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/data_loggers/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/data_loggers/async_console_logger/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/data_loggers/async_console_logger/_async_console_logger.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/data_loggers/basic_console_logger/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/data_loggers/basic_console_logger/_basic_console_logger.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/executors/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/executors/_executors.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/graphs/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/graphs/_graphs.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/gxf/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/gxf/_gxf.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgdrapi.so.2.5 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgxf_app.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgxf_core.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgxf_cuda.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgxf_logger.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgxf_multimedia.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgxf_rmm.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgxf_sample.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgxf_serialization.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgxf_std.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libgxf_ucx.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoinfer_utils.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_core.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_data_loggers_async_console_logger.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_data_loggers_basic_console_logger.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_onnx_runtime.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_torch.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_infer_utils.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_logger.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_async_ping_rx.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_async_ping_tx.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_bayer_demosaic.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_format_converter.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_gxf_codelet.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_holoviz.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_inference.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_inference_processor.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_rx.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tensor_rx.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tensor_tx.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_ping_tx.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_segmentation_postprocessor.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_test_ops.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_v4l2.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_video_stream_recorder.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_op_video_stream_replayer.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_pose_tree.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_profiler.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_spdlog_logger.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_viz.so.3.10.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/librapids_logger.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/librmm.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucm.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucp.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucs.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucs_signal.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libuct.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libucxx.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/gxf_extensions/libgxf_ucx_holoscan.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/gxf_extensions/libgxf_ucx_holoscan_lib.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libucm_cuda.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cma.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cuda.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_cuda_gdrcopy.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib_efa.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_ib_mlx5.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libuct_rdmacm.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/lib/ucx/libucx_perftest_cuda.so.0.0.0 missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/logger/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/logger/_logger.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/network_contexts/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/network_contexts/_network_contexts.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/bayer_demosaic/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/bayer_demosaic/_bayer_demosaic.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/format_converter/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/format_converter/_format_converter.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/gxf_codelet/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/gxf_codelet/_gxf_codelet.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/holoviz/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/holoviz/_holoviz.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/inference/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/inference/_inference.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/inference_processor/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/inference_processor/_inference_processor.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/ping_rx/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/ping_tensor_rx/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/ping_tensor_rx/_ping_tensor_rx.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/ping_tensor_tx/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/ping_tensor_tx/_ping_tensor_tx.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/ping_tx/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/segmentation_postprocessor/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/segmentation_postprocessor/_segmentation_postprocessor.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/test_ops/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/test_ops/_test_ops.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/v4l2_camera_passthrough/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/v4l2_camera_passthrough/_v4l2_camera_passthrough.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/v4l2_video_capture/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/v4l2_video_capture/_v4l2_video_capture.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/video_stream_recorder/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/video_stream_recorder/_video_stream_recorder.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/video_stream_replayer/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/operators/video_stream_replayer/_video_stream_replayer.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/pose_tree/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/pose_tree/_pose_tree.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/resources/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/resources/_resources.cpython-312-x86_64-linux-gnu.so missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/schedulers/__init__.py missing
+FAIL holoscan_cu12-3.10.0.data/purelib/holoscan/schedulers/_schedulers.cpython-312-x86_64-linux-gnu.so missing
+PASS holoscan_cu12-3.10.0.dist-info/LICENSE.txt size=11358 sha256=z8d0m5b2O9McPEK1xHG_dWgUBT6EfBDz6wA0F7xSPTA
+FAIL holoscan_cu12-3.10.0.dist-info/METADATA size=6843, expected_size=6864; sha256=JhOiVKsIgJumDh_bXiO4l7GabHWC1XbUM8xrkoJqnOo, expected_sha256=mndeH3uDlA2hn6rLi1w-UCga2lisJANHLguuzqBUBgU
+PASS holoscan_cu12-3.10.0.dist-info/NOTICE.txt size=9794 sha256=ri1KTYvWCGKgNeQvchF5R1gY_zGIW55Y3i2yJgTY10I
+PASS holoscan_cu12-3.10.0.dist-info/NVIDIA-AI-PRODUCT-EULA.txt size=45182 sha256=pjny6z_1CYvPHuWXq6XxCcwgLmJtd3-HAR5EGnfoBHc
+PASS holoscan_cu12-3.10.0.dist-info/README.md size=2160 sha256=vPEDZYfgKVz5xKOBtIpBb22-xNT7mOcVYNVoNMRAsxU
+PASS holoscan_cu12-3.10.0.dist-info/WHEEL size=112 sha256=sKnnV-lscFKJrHFbtSypLh0uWkbRdQb1sUfo6ZHM9cs
+PASS holoscan_cu12-3.10.0.dist-info/axle.lck size=0 sha256=47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU
+FAIL holoscan_cu12-3.10.0.dist-info/symlinks.txt size=9670, expected_size=11560; sha256=OXEs-JLq578qK466m8sgG6lJ1NSUfrDR_9WwX5QMtns, expected_sha256=uvrfJ6B0FqJPdzcnX9D9q5l7HedOC3aF-RsRkpfxcfM
+PASS holoscan_cu12-3.10.0.dist-info/top_level.txt size=9 sha256=wDsfPlaBf3MKZnQIkhKbsFAe2nDgXsB0HCmxZOUDqSs
+SKIP holoscan_cu12-3.10.0.dist-info/RECORD (no wheel hash)
+Holoscan wheel RECORD: checked=129 damaged=122
++ echo 'Before audit exit code: 1'
+Before audit exit code: 1
+
+稽核更正：第一段沒有把 wheel 的 .data/purelib 映射到安裝後的 site-packages，122 個差異包含路徑誤判。以下為修復前的有效證據，保留先前輸出供追溯。
+SIZE MISMATCH holoscan/lib/libholoscan_core.so.3.10.0 actual 16777216 expected 26592448
+SIZE MISMATCH holoscan_cu12-3.10.0.dist-info/METADATA actual 6843 expected 6864
+SIZE MISMATCH holoscan_cu12-3.10.0.dist-info/symlinks.txt actual 9670 expected 11560
+Holoscan wheel RECORD verified files: 131 issues: 3
+FAIL holoscan_cu12-3.10.0.dist-info/METADATA size=6843, expected_size=6864; sha256=JhOiVKsIgJumDh_bXiO4l7GabHWC1XbUM8xrkoJqnOo, expected_sha256=mndeH3uDlA2hn6rLi1w-UCga2lisJANHLguuzqBUBgU
+FAIL holoscan_cu12-3.10.0.dist-info/symlinks.txt size=9670, expected_size=11560; sha256=OXEs-JLq578qK466m8sgG6lJ1NSUfrDR_9WwX5QMtns, expected_sha256=uvrfJ6B0FqJPdzcnX9D9q5l7HedOC3aF-RsRkpfxcfM
+Core expected: wheel path=holoscan_cu12-3.10.0.data/purelib/holoscan/lib/libholoscan_core.so.3.10.0 size=26592448 sha256=9vXZ7iTpWRTYloriuhb2g7_mx0KANFH0c5pB5fkC8c8
+Core before repair: size mismatch recorded; actual digest not captured before reinstallation.

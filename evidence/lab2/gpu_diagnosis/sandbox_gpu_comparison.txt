@@ -1,0 +1,32 @@
+
+--- evidence/lab2/gpu_diagnosis/gpu_environment.txt ---
+Mode: sandbox
+$ ls -l /dev/dxg /usr/lib/wsl/lib/libcuda.so.1 /usr/lib/wsl/lib/libdxcore.so
+ls: cannot access '/dev/dxg': No such file or directory
+Failed to initialize NVML: GPU access blocked by the operating system
+torch.cuda.is_available(): False
+torch.cuda.device_count(): 0
+Holoscan native core: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/core/_core.cpython-312-x86_64-linux-gnu.so
+[warning] [gxf_cuda.cpp:45] Initializing CudaObjectHandler with support for CPU data only
+Holoscan graph probe executed once.
+cuInit(0): 100
+cuDriverGetVersion status=100 version=-1
+cuDeviceGetCount status=100 count=-1
+cudaRuntimeGetVersion status=0 version=12080
+cudaGetDeviceCount status=35 count=-1
+
+--- evidence/lab2/gpu_diagnosis/outside_sandbox_gpu.log ---
+Mode: outside-sandbox
+$ ls -l /dev/dxg /usr/lib/wsl/lib/libcuda.so.1 /usr/lib/wsl/lib/libdxcore.so
+crw-rw-rw- 1 root root 10, 258 Dec  8 15:58 /dev/dxg
+torch.cuda.is_available(): True
+torch.cuda.device_count(): 1
+GPU name: NVIDIA GeForce RTX 4060 Laptop GPU
+CUDA tensor: tensor([5., 7., 9.], device='cuda:0')
+Holoscan native core: /home/nicole819021/projects/monai-deploy-labs/.venv/lib/python3.12/site-packages/holoscan/core/_core.cpython-312-x86_64-linux-gnu.so
+Holoscan graph probe executed once.
+cuInit(0): 0
+cuDriverGetVersion status=0 version=13010
+cuDeviceGetCount status=0 count=1
+cudaRuntimeGetVersion status=0 version=12080
+cudaGetDeviceCount status=0 count=1
